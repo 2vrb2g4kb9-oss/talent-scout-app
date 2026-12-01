@@ -299,6 +299,48 @@
     }
     .chart-wrap svg { width: 100%; height: 110px; display: block; }
 
+    .sparkline-box {
+      width: 96px;
+      height: 34px;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .sparkline-box svg { width: 100%; height: 100%; display: block; }
+
+    .invested-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .invested-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .invested-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .invested-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
     .target-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 
     .target-item {
@@ -431,6 +473,11 @@
     <div id="paypalMessage" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></div>
   </div>
 
+  <div class="panel">
+    <h2 id="myPlayersTitle">👤 I tuoi giocatori (BitGoal + Crediti) (<span id="myPlayersCount">0</span>)</h2>
+    <div class="invested-grid" id="myPlayersGrid"></div>
+  </div>
+
   <div class="league-tabs" id="leagueTabs">
     <button class="tab-btn active" data-league="ALL">🌍 Tutti</button>
     <button class="tab-btn" data-league="Serie A">🇮🇹 Serie A</button>
@@ -535,6 +582,9 @@
       walletDesc: "Usa i Crediti per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i BitGoal per comprare o vendere le Azioni Giocatore.",
       creditsHint: "Saldo disponibile per puntate sulle quote live.",
       bitgoalsHint: "Valuta azioni stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.",
+      myPlayersTitle: "👤 I tuoi giocatori (BitGoal + Crediti)",
+      noMyPlayers: "Non hai ancora investito in nessun giocatore (usa BitGoal per le azioni o Crediti per i target).",
+      manageBtn: "📈 Grafico & Gestisci",
       adBtn: "📺 +15 Crediti (Pubblicità)",
       convToBg: "🔄 10 Crediti → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Crediti",
@@ -558,6 +608,9 @@
       walletDesc: "Use Credits for live targets across League, UCL, UEL, UECL, Coppa Italia and National Teams, and BitGoal to trade Player Shares.",
       creditsHint: "Balance available for live target bets.",
       bitgoalsHint: "Share currency: moves with cups, national teams, form, goals, assists and injuries.",
+      myPlayersTitle: "👤 Your Invested Players (BitGoal + Credits)",
+      noMyPlayers: "You haven't invested in any player yet (use BitGoal for shares or Credits for targets).",
+      manageBtn: "📈 Chart & Manage",
       adBtn: "📺 +15 Credits (Ad)",
       convToBg: "🔄 10 Credits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Credits",
@@ -581,6 +634,9 @@
       walletDesc: "Usa Créditos para objetivos en vivo (Liga, Champions, Europa League, Conference, Coppa, Selecciones) y BitGoal para Acciones.",
       creditsHint: "Saldo disponible para pronósticos en vivo.",
       bitgoalsHint: "Moneda de acciones: sube o baja según copas, selecciones, forma, goles, asistencias y lesiones.",
+      myPlayersTitle: "👤 Tus Jugadores (BitGoal + Créditos)",
+      noMyPlayers: "Aún no has invertido en ningún jugador.",
+      manageBtn: "📈 Gráfico y Gestionar",
       adBtn: "📺 +15 Créditos (Anuncio)",
       convToBg: "🔄 10 Créditos → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Créditos",
@@ -604,6 +660,9 @@
       walletDesc: "Utilisez les Crédits pour les cibles live (Ligue, LDC, C3, C4, Coupe, Sélections) et les BitGoal pour les Actions.",
       creditsHint: "Solde pour les pronostics en direct.",
       bitgoalsHint: "Devise des actions : varie selon coupes, sélections, forme, buts, passes et blessures.",
+      myPlayersTitle: "👤 Vos Joueurs (BitGoal + Crédits)",
+      noMyPlayers: "Vous n'avez encore investi sur aucun joueur.",
+      manageBtn: "📈 Graphique & Gérer",
       adBtn: "📺 +15 Crédits (Pub)",
       convToBg: "🔄 10 Crédits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Crédits",
@@ -627,6 +686,9 @@
       walletDesc: "Nutze Credits für Live-Ziele (Liga, CL, EL, Conference, Pokal, Nationalteams) und BitGoal für Spieler-Aktien.",
       creditsHint: "Guthaben für Live-Quoten.",
       bitgoalsHint: "Aktienwährung: reagiert auf Pokale, Nationalteams, Form, Tore, Vorlagen und Verletzungen.",
+      myPlayersTitle: "👤 Deine Spieler (BitGoal + Credits)",
+      noMyPlayers: "Noch in keinen Spieler investiert.",
+      manageBtn: "📈 Chart & Verwalten",
       adBtn: "📺 +15 Credits (Werbung)",
       convToBg: "🔄 10 Credits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Credits",
@@ -650,6 +712,9 @@
       walletDesc: "リーグ・CL・EL・ECL・カップ戦・代表戦のライブ目標にクレジット、選手株取引にBitGoalを使用します。",
       creditsHint: "ライブターゲット賭け用の残高。",
       bitgoalsHint: "カップ戦・代表戦・調子・得点・アシスト・怪我で変動する株式通貨。",
+      myPlayersTitle: "👤 保有・投資中の選手（BitGoal + クレジット）",
+      noMyPlayers: "まだ投資している選手はいません。",
+      manageBtn: "📈 チャート＆管理",
       adBtn: "📺 +15 クレジット（広告）",
       convToBg: "🔄 10 クレジット → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 クレジット",
@@ -673,6 +738,9 @@
       walletDesc: "联赛、欧冠、欧联、欧协联、杯赛及国家队实时目标用积分；球员股票交易用 BitGoal。",
       creditsHint: "用于实时目标预测的余额。",
       bitgoalsHint: "球员股票货币：随杯赛、国家队、状态、进球、助攻和伤病动态波动。",
+      myPlayersTitle: "👤 已投资球员（BitGoal + 积分）",
+      noMyPlayers: "暂未投资任何球员。",
+      manageBtn: "📈 走势图与管理",
       adBtn: "📺 +15 积分（广告）",
       convToBg: "🔄 10 积分 → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 积分",
@@ -776,6 +844,7 @@
     localStorage.setItem("ts_live_stats", JSON.stringify(liveStatsMap));
     applyLanguageUI();
     renderWallets();
+    renderMyInvestedPlayers();
     renderPlayers();
     renderShares();
     renderBets();
@@ -799,6 +868,8 @@
     document.getElementById("walletPanelDesc").textContent = t("walletDesc");
     document.getElementById("creditsHint").textContent = t("creditsHint");
     document.getElementById("bitgoalsHint").textContent = t("bitgoalsHint");
+    const countVal = document.getElementById("myPlayersCount").textContent;
+    document.getElementById("myPlayersTitle").innerHTML = `${t("myPlayersTitle")} (<span id="myPlayersCount">${countVal}</span>)`;
     document.getElementById("openAdBtn").textContent = t("adBtn");
     document.getElementById("convertToBgBtn").textContent = t("convToBg");
     document.getElementById("convertToCrBtn").textContent = t("convToCr");
@@ -930,7 +1001,6 @@
     return COMPETITIONS.find(c => c.code === code) || COMPETITIONS[5];
   }
 
-  // --- MOTORE LIVE: CAMPIONATO, UCL, UEL, UECL, COPPA ITALIA & NAZIONALI ---
   function applyLiveDeltaToPlayer(player, delta) {
     const st = ensurePlayerStats(player);
     const comp = COMPETITIONS.find(c => c.code === delta.compCode) || pickCompetitionForPlayer(player);
@@ -1175,14 +1245,14 @@
     showToast(`💰 -1 ${player.name} (+${price} BG)`);
   }
 
-  function buildChartSVG(history, isUp) {
+  function buildChartSVG(history, isUp, compact = false) {
     const pts = Array.isArray(history) && history.length > 1 ? history : [10, 10];
     const minV = Math.min(...pts);
     const maxV = Math.max(...pts);
     const span = Math.max(0.5, maxV - minV);
-    const w = 480;
-    const h = 100;
-    const pad = 10;
+    const w = compact ? 120 : 480;
+    const h = compact ? 36 : 100;
+    const pad = compact ? 4 : 10;
 
     const coords = pts.map((val, idx) => {
       const x = pad + (idx / Math.max(1, pts.length - 1)) * (w - pad * 2);
@@ -1196,7 +1266,7 @@
     return `
       <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
         <polygon points="${areaPoints}" fill="${stroke}" fill-opacity="0.16"></polygon>
-        <polyline fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}"></polyline>
+        <polyline fill="none" stroke="${stroke}" stroke-width="${compact ? 2.2 : 3}" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}"></polyline>
       </svg>
     `;
   }
@@ -1415,7 +1485,7 @@
     { name: "Gaetano Castrovilli", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
     { name: "Reda Belahyane", team: "Lazio", league: "Serie A", role: "CEN", face: "👦🏾", badge: "🇲🇦", bg: "#0ea5e9" },
     { name: "Fisayo Dele-Bashiru", team: "Lazio", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#0284c7" },
-    { name: "Danilo Cataldi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
+    { name: "Danilo Cataldi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0ea5e9" },
     { name: "Mattia Zaccagni", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "©️", bg: "#0ea5e9" },
     { name: "Albert Guðmundsson", team: "Lazio", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🪄", bg: "#0284c7" },
     { name: "Andrea Pinamonti", team: "Lazio", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#0ea5e9" },
@@ -1816,6 +1886,90 @@
 
   rosterCounter.textContent = `(${PLAYERS.length})`;
 
+  function renderMyInvestedPlayers() {
+    const map = new Map();
+
+    Object.entries(portfolioShares).forEach(([key, pos]) => {
+      if (!pos || pos.qty <= 0) return;
+      const p = PLAYERS.find(x => playerKey(x) === key) || {
+        name: pos.playerName,
+        team: pos.team,
+        league: pos.league || "Serie A",
+        role: "ATT",
+        face: pos.face || "⚽",
+        badge: "📈",
+        bg: "#1e3a8a"
+      };
+      map.set(key, {
+        player: p,
+        sharePos: pos,
+        bets: []
+      });
+    });
+
+    activeBets.forEach(b => {
+      const p = PLAYERS.find(x => x.name === b.player && x.team === b.team) ||
+                PLAYERS.find(x => x.name === b.player) || {
+                  name: b.player,
+                  team: b.team,
+                  league: "Serie A",
+                  role: "ATT",
+                  face: b.face || "⚽",
+                  badge: "🎟️",
+                  bg: "#1e3a8a"
+                };
+      const key = playerKey(p);
+      if (!map.has(key)) {
+        map.set(key, { player: p, sharePos: null, bets: [] });
+      }
+      map.get(key).bets.push(b);
+    });
+
+    const items = [...map.values()];
+    document.getElementById("myPlayersCount").textContent = items.length;
+    const grid = document.getElementById("myPlayersGrid");
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">${t("noMyPlayers")}</div>`;
+      return;
+    }
+
+    grid.innerHTML = "";
+    items.forEach(({ player, sharePos, bets }) => {
+      const st = ensurePlayerStats(player);
+      const isUp = st.trendPct >= 0;
+      const shareVal = sharePos ? Math.round(sharePos.qty * st.sharePrice * 10) / 10 : 0;
+      const sharePnl = sharePos ? Math.round((st.sharePrice - sharePos.avgPrice) * sharePos.qty * 10) / 10 : 0;
+      const crStaked = Math.round(bets.reduce((acc, b) => acc + Number(b.stake || 0), 0) * 10) / 10;
+      const crWin = Math.round(bets.reduce((acc, b) => acc + Number(b.win || 0), 0) * 10) / 10;
+
+      const card = document.createElement("div");
+      card.className = "invested-card";
+      card.innerHTML = `
+        <div class="invested-top">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div class="avatar-box" style="width:42px; height:42px; font-size:1.25rem; background:${player.bg};">
+              <span>${player.face}</span>
+              <span class="avatar-sub">${player.badge}</span>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:0.94rem;">${player.name}</div>
+              <div style="font-size:0.75rem; color:var(--muted);">${player.team} • ${st.lastComp || "LGA"} • ${st.sharePrice} BG <span class="${isUp ? "badge-up" : "badge-down"}">(${isUp ? "+" : ""}${st.trendPct}%)</span></div>
+            </div>
+          </div>
+          <div class="sparkline-box">${buildChartSVG(st.history, isUp, true)}</div>
+        </div>
+        <div class="invested-metrics">
+          ${sharePos ? `<span class="badge badge-share">🪙 ${sharePos.qty} az. = ${shareVal} BG (${sharePnl >= 0 ? "+" : ""}${sharePnl})</span>` : ""}
+          ${bets.length > 0 ? `<span class="badge" style="border:1px solid var(--accent-2); color:#bfdbfe;">🎟️ ${bets.length} target • ${crStaked} CR → ${crWin} CR</span>` : ""}
+        </div>
+        <button class="btn-green" style="width:100%; padding:7px 10px; font-size:0.82rem;">${t("manageBtn")}</button>
+      `;
+      card.querySelector("button").addEventListener("click", () => openPlayerModal(player));
+      grid.appendChild(card);
+    });
+  }
+
   function populateTeamFilter() {
     const prev = teamFilter.value || "ALL";
     const teams = [...new Set(
@@ -1938,7 +2092,7 @@
           <button class="btn-blue" id="modalSellShareBtn" style="padding:6px 10px; font-size:0.8rem;" ${pos.qty <= 0 ? "disabled" : ""}>- BG (${st.sharePrice})</button>
         </div>
       </div>
-      <div class="chart-wrap">${buildChartSVG(st.history, st.trendPct >= 0)}</div>
+      <div class="chart-wrap">${buildChartSVG(st.history, st.trendPct >= 0, false)}</div>
     `;
     document.getElementById("modalBuyShareBtn").addEventListener("click", () => buyShare(player));
     document.getElementById("modalSellShareBtn").addEventListener("click", () => sellShare(player));
@@ -2066,6 +2220,7 @@
 
   applyLanguageUI();
   renderWallets();
+  renderMyInvestedPlayers();
   renderPlayers();
   renderShares();
   renderBets();
