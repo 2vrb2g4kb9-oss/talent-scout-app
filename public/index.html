@@ -73,6 +73,16 @@
       font-size: 0.92rem;
     }
 
+    .live-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--accent);
+      color: #bbf7d0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
     .container { max-width: 1100px; margin: 18px auto; padding: 0 14px; }
 
     .panel {
@@ -83,7 +93,7 @@
       margin-bottom: 18px;
     }
 
-    .panel h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .panel h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .visual-wallet {
       display: flex;
@@ -202,6 +212,15 @@
       color: #cbd5e1;
       font-weight: 700;
     }
+    .badge-share {
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      color: #bfdbfe;
+    }
+    .badge-up { color: #86efac; }
+    .badge-down { color: #fca5a5; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
     .modal-backdrop {
       position: fixed;
@@ -220,7 +239,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
@@ -235,6 +254,27 @@
       padding-bottom: 10px;
     }
 
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .share-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
     .target-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 
     .target-item {
@@ -247,6 +287,7 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .target-item.locked { opacity: 0.55; border-style: dashed; }
 
     .target-title { font-size: 0.9rem; font-weight: 700; }
     .target-sub { font-size: 0.76rem; color: var(--muted); }
@@ -320,6 +361,7 @@
   <div class="top-bar">
     <div class="logo">⚽ Talent<span>Scout</span> <small id="rosterCounter" style="font-size:0.75rem; color:var(--accent);"></small></div>
     <div class="controls">
+      <span class="live-pill" id="liveStatusBadge">📡 Live Sync: attivo</span>
       <select id="langSelect" aria-label="Lingua">
         <option value="it">🇮🇹 Italiano</option>
         <option value="en">🇬🇧 English</option>
@@ -335,7 +377,7 @@
   <div class="panel">
     <h2>💼 Il tuo Portafoglio BitGoal</h2>
     <p style="font-size:0.85rem; color:var(--muted);">
-      Stagione <strong>2026/27</strong> • Serie A, Serie B, Serie C, Under 23 e Primavera. Punta i tuoi <strong>BitGoal</strong>, guarda una pubblicità completa o ricarica con PayPal.
+      Stagione <strong>2026/27</strong> • Serie A, Serie B, Serie C, Under 23 e Primavera. Punta i tuoi <strong>BitGoal</strong>, investi in <strong>Azioni Giocatore</strong>, guarda una pubblicità completa o ricarica con PayPal.
     </p>
 
     <div class="visual-wallet" id="visualWallet"></div>
@@ -344,6 +386,7 @@
       <button class="btn-blue" id="openAdBtn">📺 Guarda Pubblicità (+10 BitGoal)</button>
       <button class="btn-gold" id="buyPackSmall">💳 +50 BitGoal (1,99 €)</button>
       <button class="btn-green" id="buyPackBig">💎 +150 BitGoal (4,99 €)</button>
+      <button id="syncLiveBtn">🔄 Aggiorna Match Live</button>
     </div>
     <div id="paypalMessage" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></div>
   </div>
@@ -374,6 +417,13 @@
   <div class="players-grid" id="playersGrid"></div>
 
   <div class="panel" style="margin-top:22px;">
+    <h2>📈 Il tuo Portafoglio Azioni Giocatore (<span id="sharesCount">0</span> quote)</h2>
+    <div class="bets-history" id="sharesHistory">
+      <div style="color:var(--muted); font-size:0.85rem;">Nessuna quota acquistata. Apri un giocatore per comprare azioni in crescita!</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:22px;">
     <h2>🎟️ Le tue Schede Scouting Attive (<span id="betsCount">0</span>)</h2>
     <div class="bets-history" id="betsHistory">
       <div style="color:var(--muted); font-size:0.85rem;">Nessuna puntata ancora effettuata. Scegli un giocatore qui sopra!</div>
@@ -394,6 +444,10 @@
       </div>
       <button id="closeTargetModal" style="padding:6px 10px;">✖</button>
     </div>
+
+    <div class="stats-bar" id="modalLiveStats"></div>
+
+    <div class="share-box" id="shareBox"></div>
 
     <div style="font-size:0.84rem; color:var(--muted);">Scegli quanti <strong>BitGoal</strong> puntare per singolo target:</div>
     <div class="stake-selector" id="stakeSelector">
@@ -442,14 +496,68 @@
 <script>
   let bitgoals = Number(localStorage.getItem("ts_bitgoals") || 25);
   let activeBets = JSON.parse(localStorage.getItem("ts_bets") || "[]");
+  let portfolioShares = JSON.parse(localStorage.getItem("ts_shares") || "{}");
+  let liveStatsMap = JSON.parse(localStorage.getItem("ts_live_stats") || "{}");
   let selectedStake = 1;
   let currentLeague = "ALL";
   let currentPlayer = null;
 
+  function playerKey(player) {
+    return `${player.name}__${player.team}__${player.league}`;
+  }
+
+  function getBaseSharePrice(player) {
+    const leagueBase = {
+      "Serie A": 14,
+      "Serie B": 8,
+      "Serie C": 4,
+      "Under 23": 5,
+      "Primavera": 3
+    }[player.league] || 5;
+
+    const roleMod = {
+      "ATT": 1.25,
+      "CEN": 1.05,
+      "DIF": 0.95,
+      "POR": 0.85
+    }[player.role] || 1;
+
+    return Math.max(2, Math.round(leagueBase * roleMod * 10) / 10);
+  }
+
+  function ensurePlayerStats(player) {
+    const key = playerKey(player);
+    if (!liveStatsMap[key]) {
+      const basePrice = getBaseSharePrice(player);
+      const isAtt = player.role === "ATT";
+      const isCen = player.role === "CEN";
+      const isDif = player.role === "DIF";
+      const isPor = player.role === "POR";
+
+      liveStatsMap[key] = {
+        goals: isAtt ? 2 : isCen ? 1 : isDif ? 0 : 0,
+        assists: isCen ? 2 : isAtt ? 1 : isDif ? 1 : 0,
+        cleanSheets: isPor ? 3 : isDif ? 2 : 0,
+        saves: isPor ? 14 : 0,
+        penSaves: 0,
+        mvp: 0,
+        sharePrice: basePrice,
+        basePrice: basePrice,
+        trendPct: 0,
+        lastMatch: "In attesa sync"
+      };
+    }
+    return liveStatsMap[key];
+  }
+
   function saveState() {
     localStorage.setItem("ts_bitgoals", String(bitgoals));
     localStorage.setItem("ts_bets", JSON.stringify(activeBets));
+    localStorage.setItem("ts_shares", JSON.stringify(portfolioShares));
+    localStorage.setItem("ts_live_stats", JSON.stringify(liveStatsMap));
     renderWallet();
+    renderPlayers();
+    renderShares();
     renderBets();
   }
 
@@ -581,34 +689,243 @@
   document.getElementById("buyPackSmall").addEventListener("click", () => startPayPalCheckout(50, "1.99"));
   document.getElementById("buyPackBig").addEventListener("click", () => startPayPalCheckout(150, "4.99"));
 
+  // --- MOTORE AGGIORNAMENTO LIVE (API REALE + FALLBACK SIMULAZIONE MATCH) ---
+  function applyLiveDeltaToPlayer(player, delta) {
+    const st = ensurePlayerStats(player);
+    st.goals = Math.max(0, st.goals + (delta.goals || 0));
+    st.assists = Math.max(0, st.assists + (delta.assists || 0));
+    st.cleanSheets = Math.max(0, st.cleanSheets + (delta.cleanSheets || 0));
+    st.saves = Math.max(0, st.saves + (delta.saves || 0));
+    st.penSaves = Math.max(0, st.penSaves + (delta.penSaves || 0));
+    st.mvp = Math.max(0, st.mvp + (delta.mvp || 0));
+
+    // Crescita stile "azione / bitcoin": chi parte da leghe minori ha salti percentuali più marcati
+    const growthFactor = {
+      "Primavera": 0.16,
+      "Under 23": 0.14,
+      "Serie C": 0.13,
+      "Serie B": 0.09,
+      "Serie A": 0.06
+    }[player.league] || 0.08;
+
+    const perfScore =
+      (delta.goals || 0) * 1.35 +
+      (delta.assists || 0) * 0.9 +
+      (delta.cleanSheets || 0) * 0.8 +
+      (delta.penSaves || 0) * 1.4 +
+      (delta.mvp || 0) * 0.75 +
+      ((delta.saves || 0) >= 4 ? 0.45 : 0);
+
+    const noise = (Math.random() - 0.46) * 0.35;
+    const rawChangePct = (perfScore + noise) * growthFactor * 100;
+    const clampedPct = Math.max(-18, Math.min(45, Math.round(rawChangePct * 10) / 10));
+
+    st.sharePrice = Math.max(1, Math.round(st.sharePrice * (1 + clampedPct / 100) * 10) / 10);
+    st.trendPct = Math.round(((st.sharePrice - st.basePrice) / st.basePrice) * 1000) / 10;
+    st.lastMatch = delta.label || `Live ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
+  }
+
+  async function syncLiveMatches(silent = false) {
+    const badge = document.getElementById("liveStatusBadge");
+    try {
+      // Prova eventuale endpoint /api/live-matches se presente sul server
+      const res = await fetch("/api/live-matches", { cache: "no-store" });
+      if (res.ok) {
+        const payload = await res.json();
+        if (Array.isArray(payload.events)) {
+          payload.events.forEach(ev => {
+            const p = PLAYERS.find(x => x.name.toLowerCase() === String(ev.player || "").toLowerCase());
+            if (p) applyLiveDeltaToPlayer(p, ev);
+          });
+          badge.textContent = `📡 Live Sync: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
+          saveState();
+          if (currentPlayer) openPlayerModal(currentPlayer);
+          if (!silent) showToast("📡 Dati live sincronizzati dal server!");
+          return;
+        }
+      }
+    } catch (_) {
+      // Fallback locale per simulazione match in diretta
+    }
+
+    // Aggiorna un sottoinsieme casuale di giocatori simulando eventi di partita in corso
+    const sampleCount = 8;
+    for (let i = 0; i < sampleCount; i++) {
+      const p = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
+      const roll = Math.random();
+      const delta = { goals: 0, assists: 0, cleanSheets: 0, saves: 0, penSaves: 0, mvp: 0 };
+
+      if (p.role === "ATT") {
+        if (roll < 0.35) delta.goals = 1;
+        else if (roll < 0.6) delta.assists = 1;
+        if (roll > 0.85) delta.mvp = 1;
+      } else if (p.role === "CEN") {
+        if (roll < 0.35) delta.assists = 1;
+        else if (roll < 0.55) delta.goals = 1;
+        if (roll > 0.88) delta.mvp = 1;
+      } else if (p.role === "DIF") {
+        if (roll < 0.4) delta.cleanSheets = 1;
+        else if (roll < 0.55) delta.assists = 1;
+        else if (roll < 0.65) delta.goals = 1;
+      } else if (p.role === "POR") {
+        delta.saves = 1 + Math.floor(Math.random() * 4);
+        if (roll < 0.4) delta.cleanSheets = 1;
+        if (roll > 0.9) delta.penSaves = 1;
+      }
+
+      delta.label = `Match Live (${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })})`;
+      applyLiveDeltaToPlayer(p, delta);
+    }
+
+    badge.textContent = `📡 Live Sync: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
+    saveState();
+    if (currentPlayer) openPlayerModal(currentPlayer);
+    if (!silent) showToast("🔄 Aggiornamento match live completato: quote e target ricalcolati!");
+  }
+
+  document.getElementById("syncLiveBtn").addEventListener("click", () => syncLiveMatches(false));
+
+  // Auto-sync live ogni 60 secondi quando la pagina è visibile
+  setInterval(() => {
+    if (!document.hidden) syncLiveMatches(true);
+  }, 60000);
+
+  // --- TARGET PERSONALIZZATI PER RUOLO + AGGIORNAMENTO IN DIRETTA ---
+  function adjustTargetForLiveStat(rawTarget, currentVal) {
+    const req = rawTarget.reqStat;
+    if (typeof req !== "number" || typeof currentVal !== "number") {
+      return { ...rawTarget, locked: false, reason: "" };
+    }
+
+    // Se ha già raggiunto o superato la soglia
+    if (currentVal >= req) {
+      return {
+        ...rawTarget,
+        locked: true,
+        mult: 1.0,
+        reason: `Già raggiunto (${currentVal}/${req}) — target bloccato in diretta`
+      };
+    }
+
+    // Se è molto vicino (es. 4 gol su soglia 5), abbassa notevolmente la quota
+    const remaining = req - currentVal;
+    let mult = rawTarget.baseMult;
+    let note = "";
+
+    if (remaining === 1) {
+      mult = Math.max(1.12, Math.round(rawTarget.baseMult * 0.42 * 100) / 100);
+      note = ` • A -1 dal target (${currentVal}/${req}): quota ridotta!`;
+    } else if (remaining === 2 && req >= 5) {
+      mult = Math.max(1.25, Math.round(rawTarget.baseMult * 0.65 * 100) / 100);
+      note = ` • Vicino (${currentVal}/${req}): quota adeguata`;
+    }
+
+    return {
+      ...rawTarget,
+      locked: false,
+      mult,
+      sub: `${rawTarget.labelType} • Quota ${mult.toFixed(2)}x${note}`
+    };
+  }
+
   function getTargetsForPlayer(player) {
-    const base = [
-      { id: "g5", emoji: "⚽", title: "Segna almeno 5 gol in stagione", sub: "Target Base • Quota 1.85x", mult: 1.85 },
-      { id: "g10", emoji: "🔥", title: "Doppia cifra: 10+ gol in campionato", sub: "Target Base • Quota 2.70x", mult: 2.70 },
-      { id: "a5", emoji: "🎯", title: "Almeno 5 assist decisivi", sub: "Target Base • Quota 2.10x", mult: 2.10 },
-      { id: "mvp", emoji: "🏆", title: "Vince almeno 3 premi MVP della partita", sub: "Target Base • Quota 2.40x", mult: 2.40 },
-      { id: "bicycle", emoji: "🤸‍♂️", title: "Segna un gol in rovesciata o sforbiciata", sub: "Target Spettacolo • Quota 9.50x", mult: 9.50 },
-      { id: "head2", emoji: "🗣️", title: "Segna almeno 2 gol di testa in stagione", sub: "Target Aereo • Quota 3.20x", mult: 3.20 },
-      { id: "outside", emoji: "🚀", title: "Missile da fuori area (oltre 25 metri)", sub: "Target Bomba • Quota 4.10x", mult: 4.10 },
-      { id: "heel", emoji: "👠", title: "Gol o assist di tacco", sub: "Target Classe • Quota 6.50x", mult: 6.50 },
-      { id: "woodwork", emoji: "🪵", title: "Colpisce almeno 3 pali o traverse", sub: "Target Sfortuna • Quota 3.40x", mult: 3.40 },
-      { id: "shirt", emoji: "👕", title: "Si toglie la maglia esultando (giallo)", sub: "Target Follia • Quota 4.80x", mult: 4.80 },
-      { id: "nutmeg", emoji: "🥜", title: "Fa un tunnel virale in area di rigore", sub: "Target Trick • Quota 3.90x", mult: 3.90 },
-      { id: "min90", emoji: "⏱️", title: "Gol decisivo dopo il 90' (Zona Cesarini)", sub: "Target Cuore • Quota 5.20x", mult: 5.20 },
-      { id: "redcard", emoji: "🟥", title: "Prende un cartellino rosso diretto", sub: "Target Nervoso • Quota 5.50x", mult: 5.50 },
-      { id: "hattrick", emoji: "🎩", title: "Firma una tripletta in una sola gara", sub: "Target Leggenda • Quota 8.00x", mult: 8.00 }
-    ];
+    const st = ensurePlayerStats(player);
 
     if (player.role === "POR") {
-      return [
-        { id: "cs8", emoji: "🧤", title: "Almeno 8 Clean Sheet in stagione", sub: "Target Portiere • Quota 2.00x", mult: 2.00 },
-        { id: "pen_save", emoji: "🧱", title: "Para almeno 2 calci di rigore", sub: "Target Muro • Quota 3.60x", mult: 3.60 },
-        { id: "gk_assist", emoji: "🎯", title: "Fa un assist con rinvio lungo", sub: "Target Regista • Quota 7.50x", mult: 7.50 },
-        { id: "gk_goal", emoji: "🤯", title: "Sale al 95' e segna di testa!", sub: "Target Miracolo • Quota 25.00x", mult: 25.00 },
-        { id: "double_save", emoji: "⚡", title: "Doppia parata ravvicinata nella stessa azione", sub: "Target Riflessi • Quota 2.90x", mult: 2.90 }
+      const porList = [
+        { id: "cs5", emoji: "🧤", title: "Almeno 5 Clean Sheet stagionali", labelType: "Target Portiere", baseMult: 1.75, reqStat: 5, curStat: st.cleanSheets },
+        { id: "cs8", emoji: "🧱", title: "Almeno 8 Clean Sheet in stagione", labelType: "Target Portiere", baseMult: 2.35, reqStat: 8, curStat: st.cleanSheets },
+        { id: "saves25", emoji: "⚡", title: "Almeno 25 parate totali", labelType: "Target Riflessi", baseMult: 1.95, reqStat: 25, curStat: st.saves },
+        { id: "pen_save", emoji: "🛑", title: "Para almeno 2 calci di rigore", labelType: "Target Muro", baseMult: 3.80, reqStat: 2, curStat: st.penSaves },
+        { id: "gk_assist", emoji: "🎯", title: "Fa un assist con rinvio lungo", labelType: "Target Regista", baseMult: 7.50 },
+        { id: "gk_goal", emoji: "🤯", title: "Sale al 95' e segna un gol!", labelType: "Target Miracolo", baseMult: 25.00 }
       ];
+      return porList.map(t => adjustTargetForLiveStat(t, t.curStat));
     }
-    return base;
+
+    if (player.role === "DIF") {
+      const difList = [
+        { id: "cs6", emoji: "🛡️", title: "6 gare con porta inviolata quando gioca", labelType: "Target Difensore", baseMult: 1.90, reqStat: 6, curStat: st.cleanSheets },
+        { id: "d_goal2", emoji: "🗣️", title: "Almeno 2 gol (anche di testa/piazzato)", labelType: "Target Difensore", baseMult: 2.60, reqStat: 2, curStat: st.goals },
+        { id: "d_goal5", emoji: "⚔️", title: "Almeno 5 gol in stagione", labelType: "Target Difensore", baseMult: 5.40, reqStat: 5, curStat: st.goals },
+        { id: "d_ass3", emoji: "🎯", title: "Almeno 3 assist decisivi", labelType: "Target Spinta", baseMult: 2.45, reqStat: 3, curStat: st.assists },
+        { id: "d_red", emoji: "🟥", title: "Riceve un cartellino rosso diretto", labelType: "Target Rischio", baseMult: 5.20 }
+      ];
+      return difList.map(t => adjustTargetForLiveStat(t, t.curStat));
+    }
+
+    if (player.role === "CEN") {
+      const cenList = [
+        { id: "c_ass5", emoji: "🎯", title: "Almeno 5 assist stagionali", labelType: "Target Centrocampista", baseMult: 2.05, reqStat: 5, curStat: st.assists },
+        { id: "c_goal5", emoji: "⚽", title: "Almeno 5 gol in stagione", labelType: "Target Centrocampista", baseMult: 2.20, reqStat: 5, curStat: st.goals },
+        { id: "c_goal8", emoji: "🔥", title: "Almeno 8 gol in stagione", labelType: "Target Inserimenti", baseMult: 3.50, reqStat: 8, curStat: st.goals },
+        { id: "c_outside", emoji: "🚀", title: "Gol da fuori area (>20 metri)", labelType: "Target Bomba", baseMult: 4.10 },
+        { id: "c_mvp2", emoji: "🏆", title: "Almeno 2 premi MVP", labelType: "Target Qualità", baseMult: 2.50, reqStat: 2, curStat: st.mvp }
+      ];
+      return cenList.map(t => adjustTargetForLiveStat(t, t.curStat));
+    }
+
+    // ATT
+    const attList = [
+      { id: "a_goal5", emoji: "⚽", title: "Almeno 5 gol in stagione", labelType: "Target Attaccante", baseMult: 1.75, reqStat: 5, curStat: st.goals },
+      { id: "a_goal10", emoji: "🔥", title: "Doppia cifra: 10+ gol in stagione", labelType: "Target Attaccante", baseMult: 2.80, reqStat: 10, curStat: st.goals },
+      { id: "a_ass5", emoji: "🎯", title: "Almeno 5 assist decisivi", labelType: "Target Attaccante", baseMult: 2.25, reqStat: 5, curStat: st.assists },
+      { id: "a_bicycle", emoji: "🤸‍♂️", title: "Gol in rovesciata o sforbiciata", labelType: "Target Spettacolo", baseMult: 9.50 },
+      { id: "a_min90", emoji: "⏱️", title: "Gol decisivo dopo il 90'", labelType: "Target Cuore", baseMult: 5.20 },
+      { id: "a_hattrick", emoji: "🎩", title: "Tripletta in una singola partita", labelType: "Target Leggenda", baseMult: 8.00 }
+    ];
+    return attList.map(t => adjustTargetForLiveStat(t, t.curStat));
+  }
+
+  // --- COMPRAVENDITA AZIONI / QUOTE GIOCATORE ---
+  function buyShare(player) {
+    const st = ensurePlayerStats(player);
+    const key = playerKey(player);
+    const price = st.sharePrice;
+    const pos = portfolioShares[key] || { qty: 0, avgPrice: price, playerName: player.name, team: player.team, league: player.league, face: player.face };
+
+    if (pos.qty >= 10) {
+      showToast("⚠️ Hai già raggiunto il limite massimo di 10 quote su questo giocatore!");
+      return;
+    }
+    if (bitgoals < price) {
+      showToast(`⚠️ Servono ${price} BitGoal per 1 quota di ${player.name}.`);
+      return;
+    }
+
+    const totalCostPrev = pos.qty * pos.avgPrice;
+    const newQty = pos.qty + 1;
+    pos.qty = newQty;
+    pos.avgPrice = Math.round(((totalCostPrev + price) / newQty) * 10) / 10;
+    portfolioShares[key] = pos;
+    bitgoals = Math.round((bitgoals - price) * 10) / 10;
+
+    saveState();
+    if (currentPlayer) openPlayerModal(currentPlayer);
+    showToast(`📈 Comprata 1 quota di ${player.name} a ${price} BitGoal!`);
+  }
+
+  function sellShare(player) {
+    const st = ensurePlayerStats(player);
+    const key = playerKey(player);
+    const pos = portfolioShares[key];
+    if (!pos || pos.qty <= 0) {
+      showToast("⚠️ Non hai quote di questo giocatore da vendere.");
+      return;
+    }
+
+    const price = st.sharePrice;
+    pos.qty -= 1;
+    if (pos.qty === 0) {
+      delete portfolioShares[key];
+    } else {
+      portfolioShares[key] = pos;
+    }
+    bitgoals = Math.round((bitgoals + price) * 10) / 10;
+
+    saveState();
+    if (currentPlayer) openPlayerModal(currentPlayer);
+    showToast(`💰 Venduta 1 quota di ${player.name} per ${price} BitGoal!`);
   }
 
   const PLAYERS = [
@@ -1216,6 +1533,8 @@
     { name: "Alfonso Montero", team: "Juventus Primavera", league: "Primavera", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#334155" }
   ];
 
+  PLAYERS.forEach(p => ensurePlayerStats(p));
+
   const playersGrid = document.getElementById("playersGrid");
   const searchInput = document.getElementById("searchInput");
   const roleFilter = document.getElementById("roleFilter");
@@ -1257,6 +1576,10 @@
     }
 
     filtered.forEach(p => {
+      const st = ensurePlayerStats(p);
+      const trendClass = st.trendPct >= 0 ? "badge-up" : "badge-down";
+      const trendSign = st.trendPct >= 0 ? "+" : "";
+
       const card = document.createElement("div");
       card.className = "player-card";
       card.innerHTML = `
@@ -1267,16 +1590,22 @@
           </div>
           <div class="player-info">
             <h3>${p.name}</h3>
-            <div class="player-meta">${p.team}</div>
+            <div class="player-meta">${p.team} • ⚽${st.goals} 🎯${st.assists}</div>
             <div class="badge-row">
               <span class="badge">${p.league}</span>
               <span class="badge">${p.role}</span>
+              <span class="badge badge-share">📈 ${st.sharePrice} BG <span class="${trendClass}">(${trendSign}${st.trendPct}%)</span></span>
             </div>
           </div>
         </div>
-        <button class="btn-green" style="width:100%;">🎯 Scegli Target & Punta BitGoal</button>
+        <div class="card-actions">
+          <button class="btn-green">🎯 Target & Quote</button>
+          <button class="btn-blue" title="Compra 1 azione">+1 Azione</button>
+        </div>
       `;
-      card.querySelector("button").addEventListener("click", () => openPlayerModal(p));
+      const btns = card.querySelectorAll("button");
+      btns[0].addEventListener("click", () => openPlayerModal(p));
+      btns[1].addEventListener("click", () => buyShare(p));
       playersGrid.appendChild(card);
     });
   }
@@ -1300,11 +1629,41 @@
 
   function openPlayerModal(player) {
     currentPlayer = player;
+    const st = ensurePlayerStats(player);
+    const key = playerKey(player);
+    const pos = portfolioShares[key] || { qty: 0, avgPrice: st.sharePrice };
+
     const av = document.getElementById("modalAvatar");
     av.style.background = player.bg;
     av.innerHTML = `<span>${player.face}</span><span class="avatar-sub">${player.badge}</span>`;
     document.getElementById("modalPlayerName").textContent = player.name;
     document.getElementById("modalPlayerMeta").textContent = `${player.team} • ${player.league} • ${player.role}`;
+
+    document.getElementById("modalLiveStats").innerHTML = `
+      <span>⚽ Gol: <strong>${st.goals}</strong></span>
+      <span>🎯 Assist: <strong>${st.assists}</strong></span>
+      <span>🧤 Clean Sheet: <strong>${st.cleanSheets}</strong></span>
+      <span>🛑 Parate: <strong>${st.saves}</strong></span>
+      <span style="color:#86efac;">📡 ${st.lastMatch}</span>
+    `;
+
+    const pnl = Math.round((st.sharePrice - pos.avgPrice) * pos.qty * 10) / 10;
+    document.getElementById("shareBox").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.9rem; font-weight:800;">📈 Azione ${player.name}: <span style="color:#fde68a;">${st.sharePrice} BitGoal</span></div>
+          <div style="font-size:0.76rem; color:var(--muted);">
+            In portafoglio: <strong>${pos.qty}/10</strong> quote • PMC: <strong>${pos.avgPrice} BG</strong> • P&L: <strong>${pnl >= 0 ? "+" : ""}${pnl} BG</strong>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-blue" id="modalBuyShareBtn" style="padding:6px 10px; font-size:0.8rem;">Compra (${st.sharePrice})</button>
+          <button class="btn-gold" id="modalSellShareBtn" style="padding:6px 10px; font-size:0.8rem;" ${pos.qty <= 0 ? "disabled" : ""}>Vendi (${st.sharePrice})</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("modalBuyShareBtn").addEventListener("click", () => buyShare(player));
+    document.getElementById("modalSellShareBtn").addEventListener("click", () => sellShare(player));
 
     const targets = getTargetsForPlayer(player);
     targetList.innerHTML = "";
@@ -1312,15 +1671,21 @@
     targets.forEach(t => {
       const potentialWin = Math.round(selectedStake * t.mult * 10) / 10;
       const row = document.createElement("div");
-      row.className = "target-item";
+      row.className = `target-item ${t.locked ? "locked" : ""}`;
       row.innerHTML = `
         <div>
           <div class="target-title">${t.emoji} ${t.title}</div>
-          <div class="target-sub">${t.sub} • Vincita: <strong style="color:#fde68a;">${potentialWin} BitGoal</strong></div>
+          <div class="target-sub">
+            ${t.locked ? t.reason : `${t.sub} • Vincita: <strong style="color:#fde68a;">${potentialWin} BitGoal</strong>`}
+          </div>
         </div>
-        <button class="btn-gold" style="white-space:nowrap;">Punta ${selectedStake} BG</button>
+        <button class="btn-gold" style="white-space:nowrap;" ${t.locked ? "disabled" : ""}>
+          ${t.locked ? "Bloccato" : `Punta ${selectedStake} BG`}
+        </button>
       `;
-      row.querySelector("button").addEventListener("click", () => placeBet(player, t));
+      if (!t.locked) {
+        row.querySelector("button").addEventListener("click", () => placeBet(player, t));
+      }
       targetList.appendChild(row);
     });
 
@@ -1364,6 +1729,39 @@
     showToast(`✅ Puntati ${selectedStake} BitGoal su ${player.name}!`);
   }
 
+  function renderShares() {
+    const entries = Object.entries(portfolioShares).filter(([, v]) => v && v.qty > 0);
+    const totalQty = entries.reduce((acc, [, v]) => acc + v.qty, 0);
+    document.getElementById("sharesCount").textContent = totalQty;
+    const box = document.getElementById("sharesHistory");
+
+    if (entries.length === 0) {
+      box.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">Nessuna quota acquistata. Apri un giocatore per comprare azioni in crescita!</div>`;
+      return;
+    }
+
+    box.innerHTML = "";
+    entries.forEach(([key, pos]) => {
+      const p = PLAYERS.find(x => playerKey(x) === key);
+      const curPrice = p ? ensurePlayerStats(p).sharePrice : pos.avgPrice;
+      const valueNow = Math.round(pos.qty * curPrice * 10) / 10;
+      const diff = Math.round((curPrice - pos.avgPrice) * pos.qty * 10) / 10;
+
+      box.innerHTML += `
+        <div class="bet-row">
+          <div>
+            <strong>${pos.face || "⚽"} ${pos.playerName}</strong> <span style="color:var(--muted);">(${pos.team} • ${pos.league})</span><br/>
+            <span>Quote possedute: <strong>${pos.qty}</strong> • PMC: ${pos.avgPrice} BG • Attuale: ${curPrice} BG</span>
+          </div>
+          <div style="text-align:right; white-space:nowrap;">
+            <span style="color:#fde68a; font-weight:800;">Valore: ${valueNow} BG</span><br/>
+            <span style="color:${diff >= 0 ? "var(--accent)" : "#fca5a5"}; font-size:0.78rem;">${diff >= 0 ? "+" : ""}${diff} BG</span>
+          </div>
+        </div>
+      `;
+    });
+  }
+
   function renderBets() {
     document.getElementById("betsCount").textContent = activeBets.length;
     const box = document.getElementById("betsHistory");
@@ -1391,6 +1789,7 @@
   populateTeamFilter();
   renderWallet();
   renderPlayers();
+  renderShares();
   renderBets();
 </script>
 </body>
