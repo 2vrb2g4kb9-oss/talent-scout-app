@@ -3,494 +3,928 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talent Scout</title>
-  
-  <script src="https://www.paypal.com/sdk/js?client-id=AaIR3vqhZ_5GG8WgWIXOR5pZfe1zH4NaBQOd1aiTYSXRTXJ2qDQuVH7XE9zaqcRBzdfqJBOylrv6NUEs
- &currency=EUR"></script>
+  <title>Talent Scout App — BitGoal Edition</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 14px; background: #0b1120; color: #f8fafc; }
-    .wrap { max-width: 520px; margin: 0 auto; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .brand { font-size: 20px; font-weight: 800; color: #38bdf8; }
-    select, input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 14px;
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1a2642;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263452;
     }
-    .lang-select { width: auto; min-width: 125px; }
-    .card {
-      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
-      padding: 14px; margin-bottom: 14px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .card h2 { margin: 0 0 10px; font-size: 16px; color: #e2e8f0; }
-    .wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .balance { font-size: 26px; font-weight: 800; color: #22c55e; }
-    .btn-ad {
-      background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
-      padding: 10px 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+
+    .top-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .visual-money {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px;
-      border-top: 1px solid #334155; min-height: 36px;
+
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: var(--accent); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    select, input, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 0.9rem;
     }
-    .coin {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 34px; height: 34px; border-radius: 50%; font-size: 11px; font-weight: 800;
-      background: #eab308; color: #1e293b; border: 2px solid #fef08a;
+
+    button { cursor: pointer; font-weight: 700; transition: 0.15s ease; }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-green { background: var(--accent); color: #052e16; border: none; }
+    .btn-blue { background: var(--accent-2); color: #fff; border: none; }
+    .btn-gold { background: var(--gold); color: #1f1300; border: none; }
+    .btn-danger { background: var(--danger); color: #fff; border: none; }
+
+    .wallet-badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
     }
-    .bill {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      background: #166534; color: #dcfce7; border: 1px solid #4ade80;
+
+    .container { max-width: 1100px; margin: 18px auto; padding: 0 14px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
-    .lira {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      background: #7c2d12; color: #ffedd5; border: 1px solid #fb923c;
+
+    .panel h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+    .visual-wallet {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      min-height: 52px;
+      align-items: center;
     }
-    .player-preview {
-      display: flex; align-items: center; gap: 12px; background: #0f172a;
-      border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-top: 10px;
+
+    .money-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 5px; }
-    .summary {
-      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
-      padding: 10px 12px; margin-top: 12px; font-size: 13px;
+    .chip-coin { background: #78350f; color: #fef3c7; border: 1px solid #f59e0b; }
+    .chip-note { background: #064e3b; color: #d1fae5; border: 1px solid #10b981; }
+    .chip-lira { background: #312e81; color: #e0e7ff; border: 1px solid #818cf8; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .summary div { display: flex; justify-content: space-between; margin-bottom: 4px; }
-    .summary div:last-child { margin-bottom: 0; font-weight: 800; color: #38bdf8; }
-    .btn-primary {
-      width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 12px;
-      background: #22c55e; color: #052e16; font-weight: 800; font-size: 15px; cursor: pointer;
+    @media (max-width: 680px) { .filters { grid-template-columns: 1fr; } }
+
+    .league-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
     }
-    .packs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .pack {
-      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
-      padding: 10px; color: #f8fafc; text-align: left; cursor: pointer;
+
+    .tab-btn {
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
     }
-    .pack.active { border-color: #38bdf8; background: #082f49; }
-    .pack-title { font-weight: 800; color: #38bdf8; font-size: 14px; }
-    .pack-sub { font-size: 13px; font-weight: 700; margin-top: 3px; }
-    .strike { text-decoration: line-through; color: #94a3b8; font-size: 11px; }
-    .msg { margin-top: 10px; font-size: 13px; font-weight: 700; min-height: 18px; }
-    .bet-card {
-      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
-      padding: 10px; margin-bottom: 8px; font-size: 13px;
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
     }
-    .bet-row { display: flex; justify-content: space-between; font-weight: 700; }
-    .bet-actions { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-sm { flex: 1; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .win-btn { background: #38bdf8; color: #082f49; }
-    .lose-btn { background: #334155; color: #f8fafc; }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.15s ease;
+    }
+    .player-card:hover { border-color: var(--accent-2); }
+
+    .player-header { display: flex; align-items: center; gap: 12px; }
+
+    .avatar-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      border: 2px solid rgba(255,255,255,0.14);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar-sub {
+      font-size: 0.72rem;
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 4px;
+    }
+
+    .player-info h3 { font-size: 1rem; font-weight: 800; }
+    .player-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card-2);
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    /* Modali */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .target-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+    .target-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .target-title { font-size: 0.9rem; font-weight: 700; }
+    .target-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .stake-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .stake-btn { background: var(--card-2); font-size: 0.82rem; padding: 6px 10px; }
+    .stake-btn.selected { background: var(--gold); color: #1f1300; border-color: var(--gold); }
+
+    /* Schermata Pubblicità Obbligatoria */
+    .ad-screen {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 2px solid var(--accent-2);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.25s linear;
+    }
+
+    .bets-history { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .bet-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 200;
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <div class="brand">⚽ Talent Scout</div>
-      <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
+
+<header>
+  <div class="top-bar">
+    <div class="logo">⚽ Talent<span>Scout</span></div>
+    <div class="controls">
+      <select id="langSelect" aria-label="Lingua">
         <option value="it">🇮🇹 Italiano</option>
         <option value="en">🇬🇧 English</option>
         <option value="es">🇪🇸 Español</option>
-        <option value="zh">🇨🇳 中文</option>
       </select>
+      <div class="wallet-badge">🪙 <span id="balanceDisplay">25</span> BitGoal</div>
     </div>
+  </div>
+</header>
 
-    <div class="card">
-      <div class="wallet-top">
-        <div>
-          <div style="font-size:11px;color:#94a3b8;" data-i18n="balanceLabel">SALDO CREDITI</div>
-          <div class="balance" id="balanceText">100</div>
-        </div>
-        <button class="btn-ad" onclick="claimAd()" data-i18n="adBtn">📺 +10 Adv</button>
-      </div>
-      <div class="visual-money" id="visualMoney"></div>
+<div class="container">
+
+  <!-- Portafoglio & Ricarica -->
+  <div class="panel">
+    <h2 id="walletTitle">💼 Il tuo Portafoglio BitGoal</h2>
+    <p style="font-size:0.85rem; color:var(--muted);" id="walletDesc">
+      Usa i tuoi <strong>BitGoal</strong> per puntare sugli obiettivi dei talenti italiani. Guarda una pubblicità completa o ricarica con PayPal.
+    </p>
+
+    <div class="visual-wallet" id="visualWallet"></div>
+
+    <div class="actions-row">
+      <button class="btn-blue" id="openAdBtn">📺 Guarda Pubblicità (+10 BitGoal)</button>
+      <button class="btn-gold" id="buyPackSmall">💳 +50 BitGoal (1,99 €)</button>
+      <button class="btn-green" id="buyPackBig">💎 +150 BitGoal (4,99 €)</button>
     </div>
+    <div id="paypalMessage" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></div>
+  </div>
 
-    <div class="card">
-      <h2 data-i18n="betTitle">Nuova Puntata (Min. 50)</h2>
+  <!-- Filtri Campionati -->
+  <div class="league-tabs" id="leagueTabs">
+    <button class="tab-btn active" data-league="ALL">🌍 Tutti</button>
+    <button class="tab-btn" data-league="Serie A">🇮🇹 Serie A (20 Squadre)</button>
+    <button class="tab-btn" data-league="Serie B">🥈 Serie B (20 Squadre)</button>
+    <button class="tab-btn" data-league="Serie C">🥉 Serie C Top</button>
+    <button class="tab-btn" data-league="Under 23">⚡ Under 23 (Next Gen / Futuro / Atalanta)</button>
+    <button class="tab-btn" data-league="Primavera">🌱 Primavera Talenti</button>
+  </div>
 
-      <label for="categorySelect" data-i18n="catLabel">Categoria</label>
-      <select id="categorySelect" onchange="onCategoryChange()">
-        <option value="all" data-i18n="catAll">Tutte (A, B, C, Primavera)</option>
-        <option value="primavera">Primavera</option>
-        <option value="serie_a">Serie A</option>
-        <option value="serie_b">Serie B</option>
-        <option value="serie_c">Serie C</option>
-      </select>
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="🔍 Cerca giocatore o squadra (es. Lautaro, Inter, Camarda, Juve Next Gen)..." />
+    <select id="roleFilter">
+      <option value="ALL">Tutti i ruoli</option>
+      <option value="POR">🧤 Portieri (POR)</option>
+      <option value="DIF">🛡️ Difensori (DIF)</option>
+      <option value="CEN">🎯 Centrocampisti (CEN)</option>
+      <option value="ATT">🔥 Attaccanti (ATT)</option>
+    </select>
+    <select id="teamFilter">
+      <option value="ALL">Tutte le squadre</option>
+    </select>
+  </div>
 
-      <label for="playerSelect" data-i18n="playerLabel">Giocatore</label>
-      <select id="playerSelect" onchange="onPlayerChange()"></select>
+  <!-- Griglia Giocatori -->
+  <div class="players-grid" id="playersGrid"></div>
 
-      <div class="player-preview">
-        <svg id="cartoonAvatar" width="54" height="54" viewBox="0 0 64 64">
-          <circle cx="32" cy="32" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="32" cy="26" r="11" fill="#fcd34d"/>
-          <circle cx="28" cy="25" r="2" fill="#0f172a"/>
-          <circle cx="36" cy="25" r="2" fill="#0f172a"/>
-          <path d="M27 31 Q32 35 37 31" stroke="#0f172a" stroke-width="2" fill="none"/>
-          <path id="jerseyPath" d="M16 56 Q32 42 48 56 Z" fill="#ef4444"/>
-        </svg>
-        <div>
-          <div id="playerNameOut" style="font-weight:800;font-size:15px;">-</div>
-          <div id="playerInfoOut" style="font-size:12px;color:#94a3b8;">-</div>
-        </div>
-      </div>
-
-      <label for="targetSelect" data-i18n="targetLabel">Target</label>
-      <select id="targetSelect" onchange="updateQuote()"></select>
-
-      <label for="stakeInput" data-i18n="stakeLabel">Puntata (minimo 50 crediti)</label>
-      <input type="number" id="stakeInput" value="50" min="50" step="10" oninput="updateQuote()" />
-
-      <div class="summary">
-        <div><span data-i18n="multLabel">Moltiplicatore:</span><span id="multOut">1.0x</span></div>
-        <div><span data-i18n="winLabel">Vincita stimata:</span><span id="winOut">50</span></div>
-      </div>
-
-      <button class="btn-primary" onclick="placeBet()" data-i18n="confirmBet">Conferma Puntata</button>
-      <div class="msg" id="gameMsg"></div>
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="shopTitle">Pacchetti Crediti (PayPal)</h2>
-      <div class="packs">
-        <button class="pack active" onclick="selectPack('500', this)">
-          <div class="pack-title">500 <span data-i18n="creditsWord">Crediti</span></div>
-          <div class="pack-sub">€2,99</div>
-        </button>
-        <button class="pack" onclick="selectPack('1000', this)">
-          <div class="pack-title">1.000 <span data-i18n="creditsWord">Crediti</span></div>
-          <div class="pack-sub">€5,00</div>
-        </button>
-        <button class="pack" onclick="selectPack('5000', this)">
-          <div class="pack-title">5.000 <span data-i18n="creditsWord">Crediti</span></div>
-          <div class="pack-sub">€6,99</div>
-        </button>
-        <button class="pack" onclick="selectPack('10000', this)">
-          <div class="pack-title">10.000 <span data-i18n="creditsWord">Crediti</span></div>
-          <div class="pack-sub">€8,99 <span class="strike">€9,99</span></div>
-        </button>
-      </div>
-      <div id="paypal-button-container" style="margin-top:12px;"></div>
-      <div class="msg" id="payMsg"></div>
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="activeBetsTitle">Puntate</h2>
-      <div id="betsContainer"></div>
+  <!-- Le tue puntate attive -->
+  <div class="panel" style="margin-top:22px;">
+    <h2>🎟️ Le tue Schede Scouting Attive (<span id="betsCount">0</span>)</h2>
+    <div class="bets-history" id="betsHistory">
+      <div style="color:var(--muted); font-size:0.85rem;">Nessuna puntata ancora effettuata. Scegli un giocatore qui sopra!</div>
     </div>
   </div>
 
-  <script>
-    const I18N = {
-      it: {
-        balanceLabel: "SALDO CREDITI", adBtn: "📺 +10 Adv", betTitle: "Nuova Puntata (Min. 50)",
-        catLabel: "Categoria", catAll: "Tutte (A, B, C, Primavera)", playerLabel: "Giocatore",
-        targetLabel: "Target", stakeLabel: "Puntata (minimo 50 crediti)", multLabel: "Moltiplicatore:",
-        winLabel: "Vincita stimata:", confirmBet: "Conferma Puntata", shopTitle: "Pacchetti Crediti (PayPal)",
-        creditsWord: "Crediti", activeBetsTitle: "Puntate", minErr: "La puntata minima è 50 crediti.",
-        noFundsErr: "Crediti insufficienti.", adOk: "+10 crediti aggiunti!", betOk: "Puntata salvata!",
-        noBets: "Nessuna puntata ancora.", winBtn: "Centrato", loseBtn: "Non centrato",
-        wonTxt: "Centrato", lostTxt: "Non centrato", payCreating: "Creazione ordine PayPal...",
-        payVerifying: "Verifica pagamento...", paySuccess: "Pagamento confermato! Crediti aggiunti:",
-        payFail: "Pagamento non verificato."
-      },
-      en: {
-        balanceLabel: "CREDITS BALANCE", adBtn: "📺 +10 Ad", betTitle: "New Scout Bet (Min. 50)",
-        catLabel: "Category", catAll: "All (A, B, C, Youth/Primavera)", playerLabel: "Player",
-        targetLabel: "Target", stakeLabel: "Stake (minimum 50 credits)", multLabel: "Multiplier:",
-        winLabel: "Estimated payout:", confirmBet: "Place Bet", shopTitle: "Credit Packs (PayPal)",
-        creditsWord: "Credits", activeBetsTitle: "Bets", minErr: "Minimum stake is 50 credits.",
-        noFundsErr: "Not enough credits.", adOk: "+10 credits added!", betOk: "Bet placed!",
-        noBets: "No bets yet.", winBtn: "Hit", loseBtn: "Missed",
-        wonTxt: "Hit", lostTxt: "Missed", payCreating: "Creating PayPal order...",
-        payVerifying: "Verifying payment...", paySuccess: "Payment confirmed! Credits added:",
-        payFail: "Payment not verified."
-      },
-      es: {
-        balanceLabel: "SALDO DE CRÉDITOS", adBtn: "📺 +10 Anuncio", betTitle: "Nueva Apuesta (Mín. 50)",
-        catLabel: "Categoría", catAll: "Todas (A, B, C, Juvenil/Primavera)", playerLabel: "Jugador",
-        targetLabel: "Objetivo", stakeLabel: "Apuesta (mínimo 50 créditos)", multLabel: "Multiplicador:",
-        winLabel: "Ganancia estimada:", confirmBet: "Confirmar Apuesta", shopTitle: "Paquetes de Créditos (PayPal)",
-        creditsWord: "Créditos", activeBetsTitle: "Apuestas", minErr: "La apuesta mínima es de 50 créditos.",
-        noFundsErr: "Créditos insuficientes.", adOk: "+10 créditos añadidos!", betOk: "¡Apuesta registrada!",
-        noBets: "Aún no hay apuestas.", winBtn: "Cumplido", loseBtn: "Fallado",
-        wonTxt: "Cumplido", lostTxt: "Fallado", payCreating: "Creando orden de PayPal...",
-        payVerifying: "Verificando pago...", paySuccess: "¡Pago confirmado! Créditos añadidos:",
-        payFail: "Pago no verificado."
-      },
-      zh: {
-        balanceLabel: "积分余额", adBtn: "📺 +10 广告", betTitle: "新预测（最低 50）",
-        catLabel: "级别", catAll: "全部（意甲/意乙/意丙/青年队）", playerLabel: "球员",
-        targetLabel: "目标", stakeLabel: "投入积分（最低 50）", multLabel: "赔率倍数：",
-        winLabel: "预计返还：", confirmBet: "确认预测", shopTitle: "积分礼包（PayPal）",
-        creditsWord: "积分", activeBetsTitle: "预测记录", minErr: "最低投入为 50 积分。",
-        noFundsErr: "积分不足。", adOk: "已增加 +10 积分！", betOk: "预测已提交！",
-        noBets: "暂无预测记录。", winBtn: "达成", loseBtn: "未达成",
-        wonTxt: "达成", lostTxt: "未达成", payCreating: "正在创建 PayPal 订单...",
-        payVerifying: "正在核实付款...", paySuccess: "付款已确认！已增加积分：",
-        payFail: "付款未通过核实。"
-      }
-    };
+</div>
 
-    const TARGETS_GENERAL = [
-      { id: "g5", label: "5+ gol in stagione", mult: 1.5 },
-      { id: "g10", label: "10+ gol in stagione", mult: 2.3 },
-      { id: "g15", label: "15+ gol in stagione", mult: 3.6 },
-      { id: "g20", label: "20+ gol in stagione", mult: 5.5 },
-      { id: "a5", label: "5+ assist in stagione", mult: 1.6 },
-      { id: "a10", label: "10+ assist in stagione", mult: 2.6 },
-      { id: "a15", label: "15+ assist in stagione", mult: 4.2 },
-      { id: "a20", label: "20+ assist in stagione", mult: 6.5 },
-      { id: "capo", label: "Capocannoniere di categoria", mult: 7.0 },
-      { id: "coppa_it", label: "Vince la Coppa Italia", mult: 4.5 },
-      { id: "coppa_c", label: "Vince la Coppa Italia Serie C", mult: 4.0 },
-      { id: "coppe_eu", label: "Vince una coppa europea (entro 4 anni)", mult: 12.0 }
-    ];
-
-    const TARGETS_PRIMAVERA = [
-      { id: "prima_1s", label: "Esordio/presenze in Prima Squadra entro 1 stagione", mult: 2.4 },
-      { id: "prima_2s", label: "Esordio/presenze in Prima Squadra entro 2 stagioni", mult: 1.7 },
-      { id: "g10", label: "10+ gol in stagione", mult: 2.8 },
-      { id: "a10", label: "10+ assist in stagione", mult: 3.1 }
-    ];
-
-    const PLAYERS = [
-      { name: "Francesco Camarda", team: "Milan", cat: "serie_a", factor: 1.35, color: "#dc2626" },
-      { name: "Kenan Yildiz", team: "Juventus", cat: "serie_a", factor: 1.0, color: "#e2e8f0" },
-      { name: "Nico Paz", team: "Como", cat: "serie_a", factor: 1.15, color: "#2563eb" },
-      { name: "Pietro Comuzzo", team: "Fiorentina", cat: "serie_a", factor: 1.4, color: "#7c3aed" },
-      { name: "Matteo Prati", team: "Cagliari", cat: "serie_b", factor: 1.25, color: "#991b1b" },
-      { name: "Francesco Pio Esposito", team: "Spezia", cat: "serie_b", factor: 1.3, color: "#f8fafc" },
-      { name: "Simone Pafundi", team: "Losanna / Serie B", cat: "serie_b", factor: 1.35, color: "#0284c7" },
-      { name: "Emanuele Rao", team: "SPAL", cat: "serie_c", factor: 1.45, color: "#1d4ed8" },
-      { name: "Lorenzo Di Stefano", team: "Gubbio", cat: "serie_c", factor: 1.5, color: "#b91c1c" },
-      { name: "Mattia Liberali", team: "Milan Primavera", cat: "primavera", factor: 1.3, color: "#dc2626" },
-      { name: "Alex Perez", team: "Inter Primavera", cat: "primavera", factor: 1.35, color: "#1d4ed8" },
-      { name: "Lorenzo Anghelè", team: "Juventus Next Gen / Prim.", cat: "primavera", factor: 1.3, color: "#e2e8f0" }
-    ];
-
-    let lang = localStorage.getItem("ts_lang") || "it";
-    let credits = Number(localStorage.getItem("ts_credits") || 100);
-    let selectedPack = "500";
-    let bets = [];
-
-    function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.it[key] || key; }
-
-    function changeLang(newLang) {
-      lang = newLang;
-      localStorage.setItem("ts_lang", newLang);
-      document.documentElement.lang = newLang;
-      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-      renderBalance();
-      renderBets();
-    }
-
-    function renderVisualMoney(amount) {
-      const box = document.getElementById("visualMoney");
-      box.innerHTML = "";
-      let rem = Math.max(0, Math.floor(amount));
-      if (rem > 500) {
-        const extra = rem - 500;
-        let lRem = extra;
-        for (const l of [10000, 5000, 1000]) {
-          const count = Math.min(4, Math.floor(lRem / l));
-          for (let i = 0; i < count; i++) {
-            const span = document.createElement("span");
-            span.className = "lira";
-            span.textContent = `${l.toLocaleString("it-IT")} L.`;
-            box.appendChild(span);
-          }
-          lRem %= l;
-        }
-        if (lRem > 0) {
-          const span = document.createElement("span");
-          span.className = "lira";
-          span.textContent = `+${lRem} L.`;
-          box.appendChild(span);
-        }
-        rem = 500;
-      }
-      for (const b of [500, 200, 100, 50, 20, 10, 5]) {
-        const count = Math.min(4, Math.floor(rem / b));
-        for (let i = 0; i < count; i++) {
-          const span = document.createElement("span");
-          span.className = "bill";
-          span.textContent = `€${b}`;
-          box.appendChild(span);
-        }
-        rem %= b;
-      }
-      for (const c of [2, 1]) {
-        const count = Math.min(6, Math.floor(rem / c));
-        for (let i = 0; i < count; i++) {
-          const span = document.createElement("span");
-          span.className = "coin";
-          span.textContent = `€${c}`;
-          box.appendChild(span);
-        }
-        rem %= c;
-      }
-    }
-
-    function renderBalance() {
-      document.getElementById("balanceText").textContent = credits.toLocaleString("it-IT");
-      localStorage.setItem("ts_credits", String(credits));
-      renderVisualMoney(credits);
-    }
-
-    function claimAd() {
-      credits += 10;
-      renderBalance();
-      const msg = document.getElementById("gameMsg");
-      msg.textContent = t("adOk");
-      msg.style.color = "#f59e0b";
-    }
-
-    function filteredPlayers() {
-      const cat = document.getElementById("categorySelect").value;
-      return cat === "all" ? PLAYERS : PLAYERS.filter(p => p.cat === cat);
-    }
-
-    function onCategoryChange() {
-      const list = filteredPlayers();
-      const sel = document.getElementById("playerSelect");
-      sel.innerHTML = "";
-      list.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `${p.name} (${p.team})`;
-        sel.appendChild(opt);
-      });
-      onPlayerChange();
-    }
-
-    function onPlayerChange() {
-      const list = filteredPlayers();
-      const p = list[document.getElementById("playerSelect").value] || PLAYERS[0];
-      document.getElementById("playerNameOut").textContent = p.name;
-      document.getElementById("playerInfoOut").textContent = `${p.team} • ${p.cat.toUpperCase()}`;
-      document.getElementById("jerseyPath").setAttribute("fill", p.color || "#38bdf8");
-
-      const targetList = p.cat === "primavera" ? TARGETS_PRIMAVERA : TARGETS_GENERAL;
-      const tSel = document.getElementById("targetSelect");
-      tSel.innerHTML = "";
-      targetList.forEach((trg, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = trg.label;
-        tSel.appendChild(opt);
-      });
-      updateQuote();
-    }
-
-    function currentBetCalc() {
-      const list = filteredPlayers();
-      const p = list[document.getElementById("playerSelect").value] || PLAYERS[0];
-      const targetList = p.cat === "primavera" ? TARGETS_PRIMAVERA : TARGETS_GENERAL;
-      const trg = targetList[document.getElementById("targetSelect").value] || targetList[0];
-      const stake = parseInt(document.getElementById("stakeInput").value, 10) || 0;
-      const mult = +(trg.mult * p.factor).toFixed(2);
-      const payout = Math.round(stake * mult);
-      return { p, trg, stake, mult, payout };
-    }
-
-    function updateQuote() {
-      const { stake, mult, payout } = currentBetCalc();
-      document.getElementById("multOut").textContent = `${mult}x`;
-      document.getElementById("winOut").textContent = `${payout} ${t("creditsWord")}`;
-    }
-
-    function placeBet() {
-      const { p, trg, stake, mult, payout } = currentBetCalc();
-      const msg = document.getElementById("gameMsg");
-      if (stake < 50) { msg.textContent = t("minErr"); msg.style.color = "#f87171"; return; }
-      if (stake > credits) { msg.textContent = t("noFundsErr"); msg.style.color = "#f87171"; return; }
-      credits -= stake;
-      renderBalance();
-      bets.unshift({ id: Date.now(), player: p.name, target: trg.label, stake, mult, payout, status: "active" });
-      renderBets();
-      msg.textContent = t("betOk");
-      msg.style.color = "#22c55e";
-    }
-
-    function resolveBet(id, won) {
-      const b = bets.find(x => x.id === id);
-      if (!b || b.status !== "active") return;
-      b.status = won ? "won" : "lost";
-      if (won) { credits += b.payout; renderBalance(); }
-      renderBets();
-    }
-
-    function renderBets() {
-      const box = document.getElementById("betsContainer");
-      if (!bets.length) { box.innerHTML = `<div style="color:#94a3b8;font-size:13px;">${t("noBets")}</div>`; return; }
-      box.innerHTML = bets.map(b => `
-        <div class="bet-card">
-          <div class="bet-row"><span>${b.player}</span><span>${b.stake} → ${b.payout}</span></div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">${b.target} (${b.mult}x)</div>
-          ${b.status === "active"
-            ? `<div class="bet-actions">
-                 <button class="btn-sm win-btn" onclick="resolveBet(${b.id}, true)">${t("winBtn")}</button>
-                 <button class="btn-sm lose-btn" onclick="resolveBet(${b.id}, false)">${t("loseBtn")}</button>
-               </div>`
-            : `<div style="margin-top:6px;font-weight:700;color:${b.status === "won" ? "#22c55e" : "#f87171"}">
-                 ${b.status === "won" ? t("wonTxt") : t("lostTxt")}
-               </div>`
-          }
+<!-- MODALE TARGET GIOCATORE -->
+<div class="modal-backdrop" id="targetModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div id="modalAvatar" class="avatar-box" style="width:44px; height:44px; font-size:1.3rem;"></div>
+        <div>
+          <h3 id="modalPlayerName" style="font-size:1.05rem;">Giocatore</h3>
+          <div id="modalPlayerMeta" style="font-size:0.8rem; color:var(--muted);">Squadra • Lega</div>
         </div>
-      `).join("");
-    }
+      </div>
+      <button id="closeTargetModal" style="padding:6px 10px;">✖</button>
+    </div>
 
-    function selectPack(packId, el) {
-      selectedPack = packId;
-      document.querySelectorAll(".pack").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
-    }
+    <div style="font-size:0.84rem; color:var(--muted);">Scegli quanti <strong>BitGoal</strong> puntare per singolo target:</div>
+    <div class="stake-selector" id="stakeSelector">
+      <button class="stake-btn selected" data-stake="1">1 BitGoal</button>
+      <button class="stake-btn" data-stake="2">2 BitGoal</button>
+      <button class="stake-btn" data-stake="5">5 BitGoal</button>
+      <button class="stake-btn" data-stake="10">10 BitGoal</button>
+      <button class="stake-btn" data-stake="25">25 BitGoal</button>
+    </div>
 
-    if (window.paypal) {
-      paypal.Buttons({
-        createOrder: async () => {
-          const payMsg = document.getElementById("payMsg");
-          payMsg.textContent = t("payCreating");
-          payMsg.style.color = "#f59e0b";
-          const res = await fetch("/api/paypal/create-order", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ packId: selectedPack })
-          });
-          const data = await res.json();
-          if (!res.ok || !data.id) throw new Error("Order failed");
-          return data.id;
-        },
-        onApprove: async (data) => {
-          const payMsg = document.getElementById("payMsg");
-          payMsg.textContent = t("payVerifying");
-          payMsg.style.color = "#f59e0b";
-          const res = await fetch("/api/paypal/capture-order", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderID: data.orderID, packId: selectedPack })
-          });
-          const result = await res.json();
-          if (!res.ok || !result.success) {
-            payMsg.textContent = t("payFail");
-            payMsg.style.color = "#f87171";
-            return;
-          }
-          credits += Number(result.creditsAdded);
-          renderBalance();
-          payMsg.textContent = `${t("paySuccess")} +${Number(result.creditsAdded).toLocaleString("it-IT")}`;
-          payMsg.style.color = "#22c55e";
-        }
-      }).render("#paypal-button-container");
-    }
+    <div class="target-list" id="targetList"></div>
+  </div>
+</div>
 
-    document.getElementById("langSelect").value = lang;
-    changeLang(lang);
-    onCategoryChange();
+<!-- MODALE PUBBLICITÀ CON VERIFICA REALE DI VISIONE -->
+<div class="modal-backdrop" id="adModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📺 Sponsor Ufficiale — Guadagna +10 BitGoal</h3>
+      <button id="cancelAdBtn" class="btn-danger" style="padding:5px 10px; font-size:0.8rem;">Chiudi (0 BitGoal)</button>
+    </div>
+
+    <div class="ad-screen">
+      <div style="font-size:2.4rem; margin-bottom:8px;">⚽🏟️👟</div>
+      <h4 id="adHeadline" style="font-size:1.05rem; margin-bottom:6px;">Scouting Pro Boots & Analisi Match</h4>
+      <p id="adBody" style="font-size:0.84rem; color:#cbd5e1;">
+        Rimani su questa schermata fino al termine del conto alla rovescia. Se esci o cambi scheda, il timer si mette in pausa!
+      </p>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="adProgressBar"></div>
+      </div>
+
+      <div id="adTimerText" style="font-weight:800; color:#fde68a; font-size:0.95rem;">
+        Tempo rimanente: 15s
+      </div>
+    </div>
+
+    <button id="claimAdRewardBtn" class="btn-green" style="width:100%; padding:12px;" disabled>
+      ⏳ Guarda tutta la pubblicità per riscattare +10 BitGoal
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ==========================================
+  // 1. STATO & VALUTA BITGOAL
+  // ==========================================
+  let bitgoals = Number(localStorage.getItem("ts_bitgoals") || 25);
+  let activeBets = JSON.parse(localStorage.getItem("ts_bets") || "[]");
+  let selectedStake = 1;
+  let currentLeague = "ALL";
+  let currentPlayer = null;
+
+  function saveState() {
+    localStorage.setItem("ts_bitgoals", String(bitgoals));
+    localStorage.setItem("ts_bets", JSON.stringify(activeBets));
+    renderWallet();
     renderBets();
-  </script>
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2800);
+  }
+
+  function renderWallet() {
+    document.getElementById("balanceDisplay").textContent = bitgoals;
+    const box = document.getElementById("visualWallet");
+    box.innerHTML = "";
+
+    let rem = bitgoals;
+    const notes100 = Math.floor(rem / 100); rem %= 100;
+    const notes20 = Math.floor(rem / 20); rem %= 20;
+    const coins5 = Math.floor(rem / 5); rem %= 5;
+    const coins1 = rem;
+
+    if (bitgoals === 0) {
+      box.innerHTML = '<span style="color:var(--muted); font-size:0.82rem;">Portafoglio vuoto: guarda una pubblicità completa o ricarica BitGoal!</span>';
+      return;
+    }
+
+    for (let i = 0; i < Math.min(notes100, 4); i++) {
+      box.innerHTML += `<span class="money-chip chip-lira">🏛️ 100 BitGoal (100.000 £)</span>`;
+    }
+    for (let i = 0; i < Math.min(notes20, 5); i++) {
+      box.innerHTML += `<span class="money-chip chip-note">💵 20 BitGoal</span>`;
+    }
+    for (let i = 0; i < Math.min(coins5, 6); i++) {
+      box.innerHTML += `<span class="money-chip chip-coin">🪙 5 BitGoal</span>`;
+    }
+    for (let i = 0; i < Math.min(coins1, 8); i++) {
+      box.innerHTML += `<span class="money-chip chip-coin">🟡 1 BitGoal</span>`;
+    }
+  }
+
+  // ==========================================
+  // 2. PUBBLICITÀ CON CONTROLLO REALE DI VISIONE
+  // ==========================================
+  let adSecondsTotal = 15;
+  let adSecondsWatched = 0;
+  let adInterval = null;
+  let adCompleted = false;
+  let adSessionToken = null;
+
+  const adModal = document.getElementById("adModal");
+  const adProgressBar = document.getElementById("adProgressBar");
+  const adTimerText = document.getElementById("adTimerText");
+  const claimAdRewardBtn = document.getElementById("claimAdRewardBtn");
+
+  function startAdSession() {
+    adSecondsWatched = 0;
+    adCompleted = false;
+    adSessionToken = "AD_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    adProgressBar.style.width = "0%";
+    claimAdRewardBtn.disabled = true;
+    claimAdRewardBtn.textContent = "⏳ Guarda tutta la pubblicità per riscattare +10 BitGoal";
+    adTimerText.textContent = `Tempo rimanente: ${adSecondsTotal}s`;
+    adModal.classList.add("open");
+
+    clearInterval(adInterval);
+    adInterval = setInterval(() => {
+      // Se l'utente cambia scheda o minimizza il browser, NON avanza!
+      if (document.hidden || !adModal.classList.contains("open")) {
+        adTimerText.textContent = `⏸️ Pausa! Torna sulla pubblicità (${adSecondsTotal - adSecondsWatched}s rimanenti)`;
+        return;
+      }
+
+      adSecondsWatched += 1;
+      const pct = Math.min(100, Math.round((adSecondsWatched / adSecondsTotal) * 100));
+      adProgressBar.style.width = pct + "%";
+
+      if (adSecondsWatched < adSecondsTotal) {
+        adTimerText.textContent = `Tempo rimanente: ${adSecondsTotal - adSecondsWatched}s`;
+      } else {
+        clearInterval(adInterval);
+        adCompleted = true;
+        adTimerText.textContent = "✅ Visione completata al 100%!";
+        claimAdRewardBtn.disabled = false;
+        claimAdRewardBtn.textContent = "🎁 Riscatta ora +10 BitGoal";
+      }
+    }, 1000);
+  }
+
+  document.getElementById("openAdBtn").addEventListener("click", startAdSession);
+
+  document.getElementById("cancelAdBtn").addEventListener("click", () => {
+    clearInterval(adInterval);
+    adCompleted = false;
+    adSessionToken = null;
+    adModal.classList.remove("open");
+    showToast("❌ Pubblicità chiusa prima della fine: 0 BitGoal accreditati.");
+  });
+
+  claimAdRewardBtn.addEventListener("click", () => {
+    if (!adCompleted || !adSessionToken || adSecondsWatched < adSecondsTotal) {
+      showToast("⚠️ Devi guardare tutta la pubblicità prima di riscattare!");
+      return;
+    }
+    adCompleted = false;
+    adSessionToken = null;
+    bitgoals += 10;
+    saveState();
+    adModal.classList.remove("open");
+    showToast("🎉 Hai ricevuto +10 BitGoal per aver visto lo sponsor!");
+  });
+
+  // ==========================================
+  // 3. PAYPAL RICARICA BITGOAL
+  // ==========================================
+  async function startPayPalCheckout(bitgoalAmount, euroPrice) {
+    const msgEl = document.getElementById("paypalMessage");
+    msgEl.textContent = `⏳ Avvio pagamento PayPal per ${bitgoalAmount} BitGoal (${euroPrice} €)...`;
+    try {
+      const res = await fetch("/api/paypal/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: euroPrice, credits: bitgoalAmount, currency: "EUR" })
+      });
+      const data = await res.json();
+      if (data && data.approveUrl) {
+        window.location.href = data.approveUrl;
+      } else {
+        msgEl.textContent = "ℹ️ Ordine PayPal pronto: verifica che il server sia collegato alle chiavi Live/Sandbox.";
+      }
+    } catch (e) {
+      msgEl.textContent = "⚠️ Impossibile contattare il server PayPal in questo momento.";
+    }
+  }
+
+  document.getElementById("buyPackSmall").addEventListener("click", () => startPayPalCheckout(50, "1.99"));
+  document.getElementById("buyPackBig").addEventListener("click", () => startPayPalCheckout(150, "4.99"));
+
+  // ==========================================
+  // 4. TARGET BASE + DIVERTENTI CON EMOJI
+  // ==========================================
+  function getTargetsForPlayer(player) {
+    const base = [
+      { id: "g5", emoji: "⚽", title: "Segna almeno 5 gol in stagione", sub: "Target Base • Quota 1.85x", mult: 1.85 },
+      { id: "g10", emoji: "🔥", title: "Doppia cifra: 10+ gol in campionato", sub: "Target Base • Quota 2.70x", mult: 2.70 },
+      { id: "a5", emoji: "🎯", title: "Almeno 5 assist decisivi", sub: "Target Base • Quota 2.10x", mult: 2.10 },
+      { id: "mvp", emoji: "🏆", title: "Vince almeno 3 premi MVP della partita", sub: "Target Base • Quota 2.40x", mult: 2.40 },
+      { id: "bicycle", emoji: "🤸‍♂️", title: "Segna un gol in rovesciata o sforbiciata", sub: "Target Spettacolo • Quota 9.50x", mult: 9.50 },
+      { id: "head2", emoji: "🗣️", title: "Segna almeno 2 gol di testa in stagione", sub: "Target Aereo • Quota 3.20x", mult: 3.20 },
+      { id: "outside", emoji: "🚀", title: "Missile da fuori area (oltre 25 metri)", sub: "Target Bomba • Quota 4.10x", mult: 4.10 },
+      { id: "heel", emoji: "👠", title: "Gol o assist di tacco", sub: "Target Classe • Quota 6.50x", mult: 6.50 },
+      { id: "woodwork", emoji: "🪵", title: "Colpisce almeno 3 pali o traverse", sub: "Target Sfortuna • Quota 3.40x", mult: 3.40 },
+      { id: "shirt", emoji: "👕", title: "Si toglie la maglia esultando (giallo)", sub: "Target Follia • Quota 4.80x", mult: 4.80 },
+      { id: "nutmeg", emoji: "🥜", title: "Fa un tunnel virale in area di rigore", sub: "Target Trick • Quota 3.90x", mult: 3.90 },
+      { id: "min90", emoji: "⏱️", title: "Gol decisivo dopo il 90' (Zona Cesarini)", sub: "Target Cuore • Quota 5.20x", mult: 5.20 },
+      { id: "redcard", emoji: "🟥", title: "Prende un cartellino rosso diretto", sub: "Target Nervoso • Quota 5.50x", mult: 5.50 },
+      { id: "hattrick", emoji: "🎩", title: "Firma una tripletta in una sola gara", sub: "Target Leggenda • Quota 8.00x", mult: 8.00 }
+    ];
+
+    if (player.role === "POR") {
+      return [
+        { id: "cs8", emoji: "🧤", title: "Almeno 8 Clean Sheet in stagione", sub: "Target Portiere • Quota 2.00x", mult: 2.00 },
+        { id: "pen_save", emoji: "🧱", title: "Para almeno 2 calci di rigore", sub: "Target Muro • Quota 3.60x", mult: 3.60 },
+        { id: "gk_assist", emoji: "🎯", title: "Fa un assist con rinvio lungo", sub: "Target Regista • Quota 7.50x", mult: 7.50 },
+        { id: "gk_goal", emoji: "🤯", title: "Sale al 95' e segna di testa!", sub: "Target Miracolo • Quota 25.00x", mult: 25.00 },
+        { id: "double_save", emoji: "⚡", title: "Doppia parata ravvicinata nella stessa azione", sub: "Target Riflessi • Quota 2.90x", mult: 2.90 }
+      ];
+    }
+
+    return base;
+  }
+
+  // ==========================================
+  // 5. DATABASE GIOCATORI CON FACCINE SIMILI
+  // (Serie A 20 squadre, Serie B 20 squadre, Serie C, Under 23, Primavera)
+  // ==========================================
+  const PLAYERS = [
+    // --- SERIE A (Tutte le 20 squadre) ---
+    { name: "Lautaro Martínez", team: "Inter", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🐂", bg: "#1d4ed8" },
+    { name: "Marcus Thuram", team: "Inter", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#1e3a8a" },
+    { name: "Nicolò Barella", team: "Inter", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🔋", bg: "#1d4ed8" },
+    { name: "Rafael Leão", team: "Milan", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🏄🏾‍♂️", bg: "#b91c1c" },
+    { name: "Christian Pulisic", team: "Milan", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🇺🇸", bg: "#991b1b" },
+    { name: "Mike Maignan", team: "Milan", league: "Serie A", role: "POR", face: "👨🏾‍🦲", badge: "🦅", bg: "#7f1d1d" },
+    { name: "Dušan Vlahović", team: "Juventus", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#334155" },
+    { name: "Kenan Yıldız", team: "Juventus", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⭐", bg: "#1e293b" },
+    { name: "Teun Koopmeiners", team: "Juventus", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "💣", bg: "#334155" },
+    { name: "Khvicha Kvaratskhelia", team: "Napoli", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎨", bg: "#0284c7" },
+    { name: "Romelu Lukaku", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏿‍🦲", badge: "🦍", bg: "#0369a1" },
+    { name: "Scott McTominay", team: "Napoli", league: "Serie A", role: "CEN", face: "🧑🏻‍🦰", badge: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", bg: "#0284c7" },
+    { name: "Ademola Lookman", team: "Atalanta", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🔥", bg: "#1e40af" },
+    { name: "Mateo Retegui", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🏹", bg: "#1d4ed8" },
+    { name: "Paulo Dybala", team: "Roma", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💎", bg: "#9a3412" },
+    { name: "Artem Dovbyk", team: "Roma", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🚜", bg: "#7c2d12" },
+    { name: "Mattia Zaccagni", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🏹", bg: "#0ea5e9" },
+    { name: "Nuno Tavares", team: "Lazio", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🚄", bg: "#0284c7" },
+    { name: "Moise Kean", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🕺🏿", bg: "#6d28d9" },
+    { name: "Albert Guðmundsson", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "❄️", bg: "#5b21b6" },
+    { name: "Riccardo Orsolini", team: "Bologna", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🚪", bg: "#991b1b" },
+    { name: "Santiago Castro", team: "Bologna", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#1e3a8a" },
+    { name: "Duván Zapata", team: "Torino", league: "Serie A", role: "ATT", face: "👨🏿‍🦲", badge: "💪🏿", bg: "#7f1d1d" },
+    { name: "Samuele Ricci", team: "Torino", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#881337" },
+    { name: "Lorenzo Lucca", team: "Udinese", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🗼", bg: "#334155" },
+    { name: "Florian Thauvin", team: "Udinese", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇫🇷", bg: "#1e293b" },
+    { name: "Andrea Pinamonti", team: "Genoa", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚓", bg: "#991b1b" },
+    { name: "Roberto Piccoli", team: "Cagliari", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🏝️", bg: "#9f1239" },
+    { name: "Nikola Krstović", team: "Lecce", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🐺", bg: "#b45309" },
+    { name: "Dennis Man", team: "Parma", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "⚡", bg: "#ca8a04" },
+    { name: "Ange-Yoan Bonny", team: "Parma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🚀", bg: "#1d4ed8" },
+    { name: "Nico Paz", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "✨", bg: "#0369a1" },
+    { name: "Patrick Cutrone", team: "Como", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#0284c7" },
+    { name: "Casper Tengstedt", team: "Hellas Verona", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🛡️", bg: "#1e40af" },
+    { name: "Daniel Maldini", team: "Monza", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "👑", bg: "#dc2626" },
+    { name: "Sebastiano Esposito", team: "Empoli", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#2563eb" },
+    { name: "Joel Pohjanpalo", team: "Venezia", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🦁", bg: "#047857" },
+
+    // --- SERIE B (Tutte le 20 squadre) ---
+    { name: "Domenico Berardi", team: "Sassuolo", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "💚", bg: "#15803d" },
+    { name: "Armand Laurienté", team: "Sassuolo", league: "Serie B", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#166534" },
+    { name: "Matteo Tramoni", team: "Pisa", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🗼", bg: "#1d4ed8" },
+    { name: "Francesco Pio Esposito", team: "Spezia", league: "Serie B", role: "ATT", face: "👦🏻", badge: "🦅", bg: "#334155" },
+    { name: "Franco Vázquez", team: "Cremonese", league: "Serie B", role: "CEN", face: "🧔🏻‍♂️", badge: "🪄", bg: "#b91c1c" },
+    { name: "Pietro Iemmello", team: "Catanzaro", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "👑", bg: "#b45309" },
+    { name: "Matteo Brunori", team: "Palermo", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🦅", bg: "#be185d" },
+    { name: "Massimo Coda", team: "Sampdoria", league: "Serie B", role: "ATT", face: "🧔🏻‍♂️", badge: "💣", bg: "#1e40af" },
+    { name: "Gennaro Tutino", team: "Sampdoria", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#1d4ed8" },
+    { name: "Kevin Lasagna", team: "Bari", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🐓", bg: "#dc2626" },
+    { name: "Antonio Palumbo", team: "Modena", league: "Serie B", role: "CEN", face: "🧔🏻", badge: "🟡", bg: "#ca8a04" },
+    { name: "Gennaro Borrelli", team: "Brescia", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🦁", bg: "#1d4ed8" },
+    { name: "Daniele Verde", team: "Salernitana", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🌊", bg: "#7f1d1d" },
+    { name: "Giuseppe Ambrosino", team: "Frosinone", league: "Serie B", role: "ATT", face: "👦🏻", badge: "🦁", bg: "#ca8a04" },
+    { name: "Manolo Portanova", team: "Reggiana", league: "Serie B", role: "CEN", face: "🧑🏻", badge: "⚡", bg: "#991b1b" },
+    { name: "Cristian Shpendi", team: "Cesena", league: "Serie B", role: "ATT", face: "👦🏻", badge: "🐴", bg: "#334155" },
+    { name: "Leonardo Mancuso", team: "Mantova", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔴", bg: "#b91c1c" },
+    { name: "Andrea Adorante", team: "Juve Stabia", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🐝", bg: "#ca8a04" },
+    { name: "Tommaso Fumagalli", team: "Cosenza", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🐺", bg: "#991b1b" },
+    { name: "Raphael Odogwu", team: "Südtirol", league: "Serie B", role: "ATT", face: "👨🏿‍🦲", badge: "🏔️", bg: "#b91c1c" },
+    { name: "Simone Corazza", team: "Carrarese", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "⛏️", bg: "#1e40af" },
+    { name: "Ettore Gliozzi", team: "Cittadella", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🏰", bg: "#7f1d1d" },
+
+    // --- SERIE C (Giocatori più forti e noti) ---
+    { name: "Facundo Lescano", team: "Trapani", league: "Serie C", role: "ATT", face: "🧔🏻‍♂️", badge: "💣", bg: "#7f1d1d" },
+    { name: "Cosimo Patierno", team: "Avellino", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🐺", bg: "#15803d" },
+    { name: "Samuele Longo", team: "Antenucci / Spal", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
+    { name: "Mirco Antenucci", team: "SPAL", league: "Serie C", role: "ATT", face: "🧔🏻‍♂️", badge: "🐺", bg: "#0369a1" },
+    { name: "Franco Ferrari", team: "Vicenza", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🚂", bg: "#b91c1c" },
+    { name: "Claudio Morra", team: "Vicenza", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "⚽", bg: "#991b1b" },
+    { name: "Michael Liguori", team: "Padova", league: "Serie C", role: "ATT", face: "🧑🏻", badge: "🛡️", bg: "#dc2626" },
+    { name: "Roberto Inglese", team: "Catania", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🐘", bg: "#b91c1c" },
+    { name: "Stefano Sturaro", team: "Catania", league: "Serie C", role: "CEN", face: "🧔🏻‍♂️", badge: "⚔️", bg: "#1d4ed8" },
+    { name: "Eric Lanini", team: "Benevento", league: "Serie C", role: "ATT", face: "🧑🏻", badge: "🧙🏻‍♂️", bg: "#b45309" },
+    { name: "Pietro Cianci", team: "Ternana", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🐉", bg: "#15803d" },
+    { name: "Emanuele Cicerelli", team: "Ternana", league: "Serie C", role: "ATT", face: "🧑🏻", badge: "⚡", bg: "#b91c1c" },
+    { name: "Manuel Fischnaller", team: "Torres", league: "Serie C", role: "ATT", face: "🧔🏻‍♂️", badge: "🦅", bg: "#1e3a8a" },
+    { name: "Alexis Ferrante", team: "Pescara", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🐬", bg: "#0284c7" },
+    { name: "Giuseppe Fella", team: "Cavese", league: "Serie C", role: "ATT", face: "🧑🏻", badge: "🔥", bg: "#1e40af" },
+
+    // --- UNDER 23 (Milan Futuro, Juventus Next Gen, Atalanta U23) ---
+    { name: "Francesco Camarda", team: "Milan Futuro", league: "Under 23", role: "ATT", face: "👦🏻", badge: "🌟", bg: "#b91c1c" },
+    { name: "Kevin Zeroli", team: "Milan Futuro", league: "Under 23", role: "CEN", face: "🧑🏽‍🦱", badge: "©️", bg: "#991b1b" },
+    { name: "Álex Jiménez", team: "Milan Futuro", league: "Under 23", role: "DIF", face: "👦🏻", badge: "💨", bg: "#7f1d1d" },
+    { name: "Mattia Liberali", team: "Milan Futuro", league: "Under 23", role: "CEN", face: "👦🏻", badge: "🪄", bg: "#b91c1c" },
+    { name: "Vasilije Adžić", team: "Juventus Next Gen", league: "Under 23", role: "CEN", face: "👦🏻", badge: "💎", bg: "#334155" },
+    { name: "Simone Guerra", team: "Juventus Next Gen", league: "Under 23", role: "ATT", face: "🧔🏻", badge: "🧭", bg: "#1e293b" },
+    { name: "Luis Hasa", team: "Juventus Next Gen", league: "Under 23", role: "CEN", face: "🧑🏻", badge: "⚡", bg: "#334155" },
+    { name: "Vanja Vlahović", team: "Atalanta U23", league: "Under 23", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#1d4ed8" },
+    { name: "Dominic Vavassori", team: "Atalanta U23", league: "Under 23", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#1e40af" },
+    { name: "Marco Palestra", team: "Atalanta U23", league: "Under 23", role: "DIF", face: "👦🏻", badge: "🚄", bg: "#1d4ed8" },
+
+    // --- PRIMAVERA (Talenti più noti) ---
+    { name: "Thomas Berenbruch", team: "Inter Primavera", league: "Primavera", role: "CEN", face: "👱🏻‍♂️", badge: "⚡", bg: "#1d4ed8" },
+    { name: "Matteo Spinaccè", team: "Inter Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "⚽", bg: "#1e3a8a" },
+    { name: "Giacomo De Pieri", team: "Inter Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "✨", bg: "#1d4ed8" },
+    { name: "Giulio Misitano", team: "Roma Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "🐺", bg: "#9a3412" },
+    { name: "Mattia Mannini", team: "Roma Primavera", league: "Primavera", role: "CEN", face: "👦🏻", badge: "🎯", bg: "#7c2d12" },
+    { name: "Diego Sia", team: "Milan Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#b91c1c" },
+    { name: "Lorenzo Venturino", team: "Genoa Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "💎", bg: "#991b1b" },
+    { name: "Maat Daniel Caprini", team: "Fiorentina Primavera", league: "Primavera", role: "ATT", face: "🧑🏽‍🦱", badge: "⚜️", bg: "#6d28d9" },
+    { name: "Tommaso Rubino", team: "Fiorentina Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "🪄", bg: "#5b21b6" },
+    { name: "Alfonso Montero", team: "Juventus Primavera", league: "Primavera", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#334155" }
+  ];
+
+  // ==========================================
+  // 6. FILTRI, GRIGLIA GIOCATORI E SCHEDE
+  // ==========================================
+  const playersGrid = document.getElementById("playersGrid");
+  const searchInput = document.getElementById("searchInput");
+  const roleFilter = document.getElementById("roleFilter");
+  const teamFilter = document.getElementById("teamFilter");
+
+  function populateTeamFilter() {
+    const teams = [...new Set(
+      PLAYERS
+        .filter(p => currentLeague === "ALL" || p.league === currentLeague)
+        .map(p => p.team)
+    )].sort();
+
+    teamFilter.innerHTML = `<option value="ALL">Tutte le squadre (${teams.length})</option>`;
+    teams.forEach(t => {
+      teamFilter.innerHTML += `<option value="${t}">${t}</option>`;
+    });
+  }
+
+  function renderPlayers() {
+    const q = searchInput.value.trim().toLowerCase();
+    const role = roleFilter.value;
+    const team = teamFilter.value;
+
+    const filtered = PLAYERS.filter(p => {
+      const matchLeague = currentLeague === "ALL" || p.league === currentLeague;
+      const matchRole = role === "ALL" || p.role === role;
+      const matchTeam = team === "ALL" || p.team === team;
+      const matchText = !q || p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q) || p.league.toLowerCase().includes(q);
+      return matchLeague && matchRole && matchTeam && matchText;
+    });
+
+    playersGrid.innerHTML = "";
+    if (filtered.length === 0) {
+      playersGrid.innerHTML = `<div style="color:var(--muted); padding:16px;">Nessun giocatore trovato con questi filtri.</div>`;
+      return;
+    }
+
+    filtered.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "player-card";
+      card.innerHTML = `
+        <div class="player-header">
+          <div class="avatar-box" style="background:${p.bg};">
+            <span>${p.face}</span>
+            <span class="avatar-sub">${p.badge}</span>
+          </div>
+          <div class="player-info">
+            <h3>${p.name}</h3>
+            <div class="player-meta">${p.team}</div>
+            <div class="badge-row">
+              <span class="badge">${p.league}</span>
+              <span class="badge">${p.role}</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-green" style="width:100%;">🎯 Scegli Target & Punta BitGoal</button>
+      `;
+      card.querySelector("button").addEventListener("click", () => openPlayerModal(p));
+      playersGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById("leagueTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentLeague = btn.dataset.league;
+    populateTeamFilter();
+    renderPlayers();
+  });
+
+  searchInput.addEventListener("input", renderPlayers);
+  roleFilter.addEventListener("change", renderPlayers);
+  teamFilter.addEventListener("change", renderPlayers);
+
+  // ==========================================
+  // 7. MODALE PUNTATE BITGOAL
+  // ==========================================
+  const targetModal = document.getElementById("targetModal");
+  const targetList = document.getElementById("targetList");
+
+  function openPlayerModal(player) {
+    currentPlayer = player;
+    const av = document.getElementById("modalAvatar");
+    av.style.background = player.bg;
+    av.innerHTML = `<span>${player.face}</span><span class="avatar-sub">${player.badge}</span>`;
+    document.getElementById("modalPlayerName").textContent = player.name;
+    document.getElementById("modalPlayerMeta").textContent = `${player.team} • ${player.league} • ${player.role}`;
+
+    const targets = getTargetsForPlayer(player);
+    targetList.innerHTML = "";
+
+    targets.forEach(t => {
+      const potentialWin = Math.round(selectedStake * t.mult * 10) / 10;
+      const row = document.createElement("div");
+      row.className = "target-item";
+      row.innerHTML = `
+        <div>
+          <div class="target-title">${t.emoji} ${t.title}</div>
+          <div class="target-sub">${t.sub} • Vincita: <strong style="color:#fde68a;">${potentialWin} BitGoal</strong></div>
+        </div>
+        <button class="btn-gold" style="white-space:nowrap;">Punta ${selectedStake} BG</button>
+      `;
+      row.querySelector("button").addEventListener("click", () => placeBet(player, t));
+      targetList.appendChild(row);
+    });
+
+    targetModal.classList.add("open");
+  }
+
+  document.getElementById("stakeSelector").addEventListener("click", (e) => {
+    const btn = e.target.closest(".stake-btn");
+    if (!btn) return;
+    document.querySelectorAll(".stake-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedStake = Number(btn.dataset.stake);
+    if (currentPlayer) openPlayerModal(currentPlayer);
+  });
+
+  document.getElementById("closeTargetModal").addEventListener("click", () => {
+    targetModal.classList.remove("open");
+  });
+
+  function placeBet(player, target) {
+    if (bitgoals < selectedStake) {
+      showToast("⚠️ BitGoal insufficienti! Guarda una pubblicità completa o ricarica.");
+      return;
+    }
+
+    bitgoals -= selectedStake;
+    const winAmount = Math.round(selectedStake * target.mult * 10) / 10;
+
+    activeBets.unshift({
+      player: player.name,
+      team: player.team,
+      face: player.face,
+      target: `${target.emoji} ${target.title}`,
+      stake: selectedStake,
+      win: winAmount,
+      date: new Date().toLocaleDateString("it-IT")
+    });
+
+    saveState();
+    targetModal.classList.remove("open");
+    showToast(`✅ Puntati ${selectedStake} BitGoal su ${player.name}!`);
+  }
+
+  function renderBets() {
+    document.getElementById("betsCount").textContent = activeBets.length;
+    const box = document.getElementById("betsHistory");
+    if (activeBets.length === 0) {
+      box.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">Nessuna puntata ancora effettuata. Scegli un giocatore qui sopra!</div>`;
+      return;
+    }
+    box.innerHTML = "";
+    activeBets.forEach(b => {
+      box.innerHTML += `
+        <div class="bet-row">
+          <div>
+            <strong>${b.face} ${b.player}</strong> <span style="color:var(--muted);">(${b.team})</span><br/>
+            <span>${b.target}</span>
+          </div>
+          <div style="text-align:right; white-space:nowrap;">
+            <span style="color:#fde68a; font-weight:800;">${b.stake} BitGoal</span><br/>
+            <span style="color:var(--accent); font-size:0.78rem;">Potenziale: ${b.win} BG</span>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Avvio iniziale
+  populateTeamFilter();
+  renderWallet();
+  renderPlayers();
+  renderBets();
+</script>
 </body>
 </html>
+
+    
