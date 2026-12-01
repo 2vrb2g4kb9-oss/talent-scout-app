@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talent Scout App — BitGoal Edition 2026/27</title>
+  <title>Talent Scout App — BitGoal 2026/27</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -335,7 +335,7 @@
   <div class="panel">
     <h2>💼 Il tuo Portafoglio BitGoal</h2>
     <p style="font-size:0.85rem; color:var(--muted);">
-      Rose e campionati aggiornati alla stagione <strong>2026/27</strong>. Usa i tuoi <strong>BitGoal</strong> sui target dei giocatori, guarda una pubblicità completa o ricarica con PayPal.
+      Stagione <strong>2026/27</strong>. Punta i tuoi <strong>BitGoal</strong> sui target dei giocatori, guarda una pubblicità completa o ricarica con PayPal.
     </p>
 
     <div class="visual-wallet" id="visualWallet"></div>
@@ -358,7 +358,7 @@
   </div>
 
   <div class="filters">
-    <input type="text" id="searchInput" placeholder="🔍 Cerca giocatore o squadra (es. Esposito, Liberali, Como, Empoli)..." />
+    <input type="text" id="searchInput" placeholder="🔍 Cerca giocatore o squadra..." />
     <select id="roleFilter">
       <option value="ALL">Tutti i ruoli</option>
       <option value="POR">🧤 Portieri (POR)</option>
@@ -382,7 +382,6 @@
 
 </div>
 
-<!-- MODALE TARGET GIOCATORE -->
 <div class="modal-backdrop" id="targetModal">
   <div class="modal">
     <div class="modal-head">
@@ -409,7 +408,6 @@
   </div>
 </div>
 
-<!-- MODALE PUBBLICITÀ CON CONTROLLO REALE DI VISIONE -->
 <div class="modal-backdrop" id="adModal">
   <div class="modal">
     <div class="modal-head">
@@ -442,9 +440,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ==========================================
-  // 1. STATO & VALUTA BITGOAL
-  // ==========================================
   let bitgoals = Number(localStorage.getItem("ts_bitgoals") || 25);
   let activeBets = JSON.parse(localStorage.getItem("ts_bets") || "[]");
   let selectedStake = 1;
@@ -496,9 +491,6 @@
     }
   }
 
-  // ==========================================
-  // 2. PUBBLICITÀ CON CONTROLLO REALE DI VISIONE
-  // ==========================================
   const adSecondsTotal = 15;
   let adSecondsWatched = 0;
   let adInterval = null;
@@ -566,9 +558,6 @@
     showToast("🎉 Hai ricevuto +10 BitGoal per aver visto lo sponsor!");
   });
 
-  // ==========================================
-  // 3. PAYPAL RICARICA BITGOAL
-  // ==========================================
   async function startPayPalCheckout(bitgoalAmount, euroPrice) {
     const msgEl = document.getElementById("paypalMessage");
     msgEl.textContent = `⏳ Avvio pagamento PayPal per ${bitgoalAmount} BitGoal (${euroPrice} €)...`;
@@ -592,9 +581,6 @@
   document.getElementById("buyPackSmall").addEventListener("click", () => startPayPalCheckout(50, "1.99"));
   document.getElementById("buyPackBig").addEventListener("click", () => startPayPalCheckout(150, "4.99"));
 
-  // ==========================================
-  // 4. TARGET BASE + DIVERTENTI CON EMOJI
-  // ==========================================
   function getTargetsForPlayer(player) {
     const base = [
       { id: "g5", emoji: "⚽", title: "Segna almeno 5 gol in stagione", sub: "Target Base • Quota 1.85x", mult: 1.85 },
@@ -622,61 +608,59 @@
         { id: "double_save", emoji: "⚡", title: "Doppia parata ravvicinata nella stessa azione", sub: "Target Riflessi • Quota 2.90x", mult: 2.90 }
       ];
     }
-
     return base;
   }
 
-  // ==========================================
-  // 5. DATABASE AGGIORNATO STAGIONE 2026/27
-  // ==========================================
+  // Rose e categorie aggiornate per la stagione 2026/27
   const PLAYERS = [
-    // --- SERIE A (Stagione 2026/27) ---
+    // --- SERIE A (20 Squadre 2026/27) ---
     { name: "Lautaro Martínez", team: "Inter", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🐂", bg: "#1d4ed8" },
     { name: "Marcus Thuram", team: "Inter", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#1e3a8a" },
     { name: "Nicolò Barella", team: "Inter", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🔋", bg: "#1d4ed8" },
-    { name: "Rafael Leão", team: "Milan", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🏄🏾‍♂️", bg: "#b91c1c" },
+    { name: "Alessandro Bastoni", team: "Inter", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#1e3a8a" },
     { name: "Christian Pulisic", team: "Milan", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🇺🇸", bg: "#991b1b" },
-    { name: "Adrien Rabiot", team: "Milan", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🐎", bg: "#7f1d1d" },
+    { name: "Luka Modrić", team: "Milan", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🪄", bg: "#b91c1c" },
+    { name: "Gonçalo Ramos", team: "Milan", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#7f1d1d" },
     { name: "Mike Maignan", team: "Milan", league: "Serie A", role: "POR", face: "👨🏾‍🦲", badge: "🦅", bg: "#7f1d1d" },
     { name: "Randal Kolo Muani", team: "Juventus", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "⚡", bg: "#334155" },
     { name: "Kenan Yıldız", team: "Juventus", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⭐", bg: "#1e293b" },
-    { name: "Teun Koopmeiners", team: "Juventus", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "💣", bg: "#334155" },
-    { name: "Romelu Lukaku", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏿‍🦲", badge: "🦍", bg: "#0369a1" },
+    { name: "Gleison Bremer", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#334155" },
+    { name: "Kevin De Bruyne", team: "Napoli", league: "Serie A", role: "CEN", face: "🧑🏻‍🦰", badge: "🎯", bg: "#0284c7" },
+    { name: "Rasmus Højlund", team: "Napoli", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "⚡", bg: "#0369a1" },
     { name: "Scott McTominay", team: "Napoli", league: "Serie A", role: "CEN", face: "🧑🏻‍🦰", badge: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", bg: "#0284c7" },
-    { name: "Ademola Lookman", team: "Atalanta", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🔥", bg: "#1e40af" },
-    { name: "Mateo Retegui", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🏹", bg: "#1d4ed8" },
-    { name: "Donyell Malen", team: "Roma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🎯", bg: "#9a3412" },
+    { name: "Gianluca Scamacca", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#1d4ed8" },
+    { name: "Charles De Ketelaere", team: "Atalanta", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "✨", bg: "#1e40af" },
+    { name: "Éderson", team: "Atalanta", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#1d4ed8" },
+    { name: "Marco Carnesecchi", team: "Atalanta", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1e40af" },
+    { name: "Donyell Malen", team: "Roma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#9a3412" },
     { name: "Paulo Dybala", team: "Roma", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💎", bg: "#7c2d12" },
+    { name: "Santiago Castro", team: "Roma", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#9a3412" },
     { name: "Mattia Zaccagni", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🏹", bg: "#0ea5e9" },
-    { name: "Gustav Isaksen", team: "Lazio", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "⚡", bg: "#0284c7" },
+    { name: "Andrea Pinamonti", team: "Lazio", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#0284c7" },
     { name: "Moise Kean", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🕺🏿", bg: "#6d28d9" },
     { name: "Albert Guðmundsson", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "❄️", bg: "#5b21b6" },
     { name: "Riccardo Orsolini", team: "Bologna", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🚪", bg: "#991b1b" },
-    { name: "Santiago Castro", team: "Bologna", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#1e3a8a" },
+    { name: "Artem Dovbyk", team: "Bologna", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🚜", bg: "#1e3a8a" },
     { name: "Ché Adams", team: "Torino", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", bg: "#7f1d1d" },
-    { name: "Samuele Ricci", team: "Torino", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#881337" },
+    { name: "Giovanni Simeone", team: "Torino", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#881337" },
     { name: "Nicolò Zaniolo", team: "Udinese", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#334155" },
-    { name: "Lorenzo Lucca", team: "Udinese", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🗼", bg: "#1e293b" },
-    { name: "Andrea Pinamonti", team: "Genoa", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚓", bg: "#991b1b" },
-    { name: "Roberto Piccoli", team: "Cagliari", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🏝️", bg: "#9f1239" },
+    { name: "Lorenzo Colombo", team: "Genoa", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "⚽", bg: "#991b1b" },
+    { name: "Daniel Maldini", team: "Cagliari", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "👑", bg: "#9f1239" },
     { name: "Nikola Krstović", team: "Lecce", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🐺", bg: "#b45309" },
     { name: "Dennis Man", team: "Parma", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "⚡", bg: "#ca8a04" },
     { name: "Sebastiano Esposito", team: "Sassuolo", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#15803d" },
     { name: "Domenico Berardi", team: "Sassuolo", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "💚", bg: "#166534" },
     { name: "Mattia Liberali", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🪄", bg: "#0284c7" },
     { name: "Nico Paz", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "✨", bg: "#0369a1" },
-    { name: "Tasos Douvikas", team: "Como", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇬🇷", bg: "#0284c7" },
-    { name: "Patrick Cutrone", team: "Monza", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#dc2626" },
-    { name: "Cyril Ngonge", team: "Monza", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#b91c1c" },
+    { name: "Matteo Pessina", team: "Monza", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "©️", bg: "#dc2626" },
     { name: "Antonio Raimondo", team: "Frosinone", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🦁", bg: "#ca8a04" },
     { name: "Joel Pohjanpalo", team: "Venezia", league: "Serie A", role: "ATT", face: "🧔🏻‍♂️", badge: "🦁", bg: "#047857" },
 
-    // --- SERIE B (Stagione 2026/27 — includendo Empoli e Hellas Verona) ---
+    // --- SERIE B (20 Squadre 2026/27) ---
     { name: "Matteo Tramoni", team: "Empoli", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "🔵", bg: "#1d4ed8" },
     { name: "Casper Tengstedt", team: "Hellas Verona", league: "Serie B", role: "ATT", face: "👱🏻‍♂️", badge: "🟡", bg: "#ca8a04" },
     { name: "Matteo Brunori", team: "Palermo", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🦅", bg: "#be185d" },
     { name: "Massimo Coda", team: "Sampdoria", league: "Serie B", role: "ATT", face: "🧔🏻‍♂️", badge: "💣", bg: "#1e40af" },
-    { name: "Gennaro Tutino", team: "Sampdoria", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#1d4ed8" },
     { name: "Pietro Iemmello", team: "Catanzaro", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "👑", bg: "#b45309" },
     { name: "Cristian Shpendi", team: "Cesena", league: "Serie B", role: "ATT", face: "👦🏻", badge: "🐴", bg: "#334155" },
     { name: "Leonardo Mancuso", team: "Mantova", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔴", bg: "#b91c1c" },
@@ -691,7 +675,7 @@
     { name: "Mirco Antenucci", team: "SPAL", league: "Serie B", role: "ATT", face: "🧔🏻‍♂️", badge: "🐺", bg: "#0369a1" },
     { name: "Franco Vázquez", team: "Cremonese", league: "Serie B", role: "CEN", face: "🧔🏻‍♂️", badge: "🪄", bg: "#b91c1c" },
 
-    // --- SERIE C (Giocatori più noti) ---
+    // --- SERIE C TOP ---
     { name: "Facundo Lescano", team: "Trapani", league: "Serie C", role: "ATT", face: "🧔🏻‍♂️", badge: "💣", bg: "#7f1d1d" },
     { name: "Roberto Inglese", team: "Catania", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🐘", bg: "#b91c1c" },
     { name: "Stefano Sturaro", team: "Catania", league: "Serie C", role: "CEN", face: "🧔🏻‍♂️", badge: "⚔️", bg: "#1d4ed8" },
@@ -705,7 +689,7 @@
     { name: "Vasilije Adžić", team: "Juventus Next Gen", league: "Under 23", role: "CEN", face: "👦🏻", badge: "💎", bg: "#334155" },
     { name: "Simone Guerra", team: "Juventus Next Gen", league: "Under 23", role: "ATT", face: "🧔🏻", badge: "🧭", bg: "#1e293b" },
     { name: "Vanja Vlahović", team: "Atalanta U23", league: "Under 23", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#1d4ed8" },
-    { name: "Marco Palestra", team: "Atalanta U23", league: "Under 23", role: "DIF", face: "👦🏻", badge: "🚄", bg: "#1d4ed8" },
+    { name: "Dominic Vavassori", team: "Atalanta U23", league: "Under 23", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#1e40af" },
 
     // --- PRIMAVERA ---
     { name: "Thomas Berenbruch", team: "Inter Primavera", league: "Primavera", role: "CEN", face: "👱🏻‍♂️", badge: "⚡", bg: "#1d4ed8" },
@@ -716,9 +700,6 @@
     { name: "Alfonso Montero", team: "Juventus Primavera", league: "Primavera", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#334155" }
   ];
 
-  // ==========================================
-  // 6. FILTRI, GRIGLIA GIOCATORI E SCHEDE
-  // ==========================================
   const playersGrid = document.getElementById("playersGrid");
   const searchInput = document.getElementById("searchInput");
   const roleFilter = document.getElementById("roleFilter");
@@ -795,9 +776,6 @@
   roleFilter.addEventListener("change", renderPlayers);
   teamFilter.addEventListener("change", renderPlayers);
 
-  // ==========================================
-  // 7. MODALE PUNTATE BITGOAL
-  // ==========================================
   const targetModal = document.getElementById("targetModal");
   const targetList = document.getElementById("targetList");
 
