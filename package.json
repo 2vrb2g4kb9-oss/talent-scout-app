@@ -1,0 +1,14 @@
+{
+  "name": "talent-scout-server",
+  "version": "1.0.0",
+  "description": "Backend sicuro per pagamenti PayPal e web app Talent Scout",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "node-fetch": "^2.7.0"
+  }
+}
