@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Scout</title>
+  <!-- Metti qui il tuo Client ID al posto di TUO_PAYPAL_CLIENT_ID -->
+  <script src="https://www.paypal.com/sdk/js?client-id=TUO_PAYPAL_CLIENT_ID&currency=EUR"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 14px; background: #0b1120; color: #f8fafc; }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .brand { font-size: 20px; font-weight: 800; color: #38bdf8; }
+    select, input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 14px;
+    }
+    .lang-select { width: auto; min-width: 125px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; color: #e2e8f0; }
+    .wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .balance { font-size: 26px; font-weight: 800; color: #22c55e; }
+    .btn-ad {
+      background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
+      padding: 10px 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .visual-money {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid #334155; min-height: 36px;
+    }
+    .coin {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 11px; font-weight: 800;
+      background: #eab308; color: #1e293b; border: 2px solid #fef08a;
+    }
+    .bill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800;
+      background: #166534; color: #dcfce7; border: 1px solid #4ade80;
+    }
+    .lira {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800;
+      background: #7c2d12; color: #ffedd5; border: 1px solid #fb923c;
+    }
+    .player-preview {
+      display: flex; align-items: center; gap: 12px; background: #0f172a;
+      border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-top: 10px;
+    }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 5px; }
+    .summary {
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+      padding: 10px 12px; margin-top: 12px; font-size: 13px;
+    }
+    .summary div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .summary div:last-child { margin-bottom: 0; font-weight: 800; color: #38bdf8; }
+    .btn-primary {
+      width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 12px;
+      background: #22c55e; color: #052e16; font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+    .packs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pack {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      padding: 10px; color: #f8fafc; text-align: left; cursor: pointer;
+    }
+    .pack.active { border-color: #38bdf8; background: #082f49; }
+    .pack-title { font-weight: 800; color: #38bdf8; font-size: 14px; }
+    .pack-sub { font-size: 13px; font-weight: 700; margin-top: 3px; }
+    .strike { text-decoration: line-through; color: #94a3b8; font-size: 11px; }
+    .msg { margin-top: 10px; font-size: 13px; font-weight: 700; min-height: 18px; }
+    .bet-card {
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+      padding: 10px; margin-bottom: 8px; font-size: 13px;
+    }
+    .bet-row { display: flex; justify-content: space-between; font-weight: 700; }
+    .bet-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-sm { flex: 1; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .win-btn { background: #38bdf8; color: #082f49; }
+    .lose-btn { background: #334155; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">⚽ Talent Scout</div>
+      <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="zh">🇨🇳 中文</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="wallet-top">
+        <div>
+          <div style="font-size:11px;color:#94a3b8;" data-i18n="balanceLabel">SALDO CREDITI</div>
+          <div class="balance" id="balanceText">100</div>
+        </div>
+        <button class="btn-ad" onclick="claimAd()" data-i18n="adBtn">📺 +10 Adv</button>
+      </div>
+      <div class="visual-money" id="visualMoney"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="betTitle">Nuova Puntata (Min. 50)</h2>
+
+      <label for="categorySelect" data-i18n="catLabel">Categoria</label>
+      <select id="categorySelect" onchange="onCategoryChange()">
+        <option value="all" data-i18n="catAll">Tutte (A, B, C, Primavera)</option>
+        <option value="primavera">Primavera</option>
+        <option value="serie_a">Serie A</option>
+        <option value="serie_b">Serie B</option>
+        <option value="serie_c">Serie C</option>
+      </select>
+
+      <label for="playerSelect" data-i18n="playerLabel">Giocatore</label>
+      <select id="playerSelect" onchange="onPlayerChange()"></select>
+
+      <div class="player-preview">
+        <svg id="cartoonAvatar" width="54" height="54" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="32" cy="26" r="11" fill="#fcd34d"/>
+          <circle cx="28" cy="25" r="2" fill="#0f172a"/>
+          <circle cx="36" cy="25" r="2" fill="#0f172a"/>
+          <path d="M27 31 Q32 35 37 31" stroke="#0f172a" stroke-width="2" fill="none"/>
+          <path id="jerseyPath" d="M16 56 Q32 42 48 56 Z" fill="#ef4444"/>
+        </svg>
+        <div>
+          <div id="playerNameOut" style="font-weight:800;font-size:15px;">-</div>
+          <div id="playerInfoOut" style="font-size:12px;color:#94a3b8;">-</div>
+        </div>
+      </div>
+
+      <label for="targetSelect" data-i18n="targetLabel">Target</label>
+      <select id="targetSelect" onchange="updateQuote()"></select>
+
+      <label for="stakeInput" data-i18n="stakeLabel">Puntata (minimo 50 crediti)</label>
+      <input type="number" id="stakeInput" value="50" min="50" step="10" oninput="updateQuote()" />
+
+      <div class="summary">
+        <div><span data-i18n="multLabel">Moltiplicatore:</span><span id="multOut">1.0x</span></div>
+        <div><span data-i18n="winLabel">Vincita stimata:</span><span id="winOut">50</span></div>
+      </div>
+
+      <button class="btn-primary" onclick="placeBet()" data-i18n="confirmBet">Conferma Puntata</button>
+      <div class="msg" id="gameMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="shopTitle">Pacchetti Crediti (PayPal)</h2>
+      <div class="packs">
+        <button class="pack active" onclick="selectPack('500', this)">
+          <div class="pack-title">500 <span data-i18n="creditsWord">Crediti</span></div>
+          <div class="pack-sub">€2,99</div>
+        </button>
+        <button class="pack" onclick="selectPack('1000', this)">
+          <div class="pack-title">1.000 <span data-i18n="creditsWord">Crediti</span></div>
+          <div class="pack-sub">€5,00</div>
+        </button>
+        <button class="pack" onclick="selectPack('5000', this)">
+          <div class="pack-title">5.000 <span data-i18n="creditsWord">Crediti</span></div>
+          <div class="pack-sub">€6,99</div>
+        </button>
+        <button class="pack" onclick="selectPack('10000', this)">
+          <div class="pack-title">10.000 <span data-i18n="creditsWord">Crediti</span></div>
+          <div class="pack-sub">€8,99 <span class="strike">€9,99</span></div>
+        </button>
+      </div>
+      <div id="paypal-button-container" style="margin-top:12px;"></div>
+      <div class="msg" id="payMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="activeBetsTitle">Puntate</h2>
+      <div id="betsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      it: {
+        balanceLabel: "SALDO CREDITI", adBtn: "📺 +10 Adv", betTitle: "Nuova Puntata (Min. 50)",
+        catLabel: "Categoria", catAll: "Tutte (A, B, C, Primavera)", playerLabel: "Giocatore",
+        targetLabel: "Target", stakeLabel: "Puntata (minimo 50 crediti)", multLabel: "Moltiplicatore:",
+        winLabel: "Vincita stimata:", confirmBet: "Conferma Puntata", shopTitle: "Pacchetti Crediti (PayPal)",
+        creditsWord: "Crediti", activeBetsTitle: "Puntate", minErr: "La puntata minima è 50 crediti.",
+        noFundsErr: "Crediti insufficienti.", adOk: "+10 crediti aggiunti!", betOk: "Puntata salvata!",
+        noBets: "Nessuna puntata ancora.", winBtn: "Centrato", loseBtn: "Non centrato",
+        wonTxt: "Centrato", lostTxt: "Non centrato", payCreating: "Creazione ordine PayPal...",
+        payVerifying: "Verifica pagamento...", paySuccess: "Pagamento confermato! Crediti aggiunti:",
+        payFail: "Pagamento non verificato."
+      },
+      en: {
+        balanceLabel: "CREDITS BALANCE", adBtn: "📺 +10 Ad", betTitle: "New Scout Bet (Min. 50)",
+        catLabel: "Category", catAll: "All (A, B, C, Youth/Primavera)", playerLabel: "Player",
+        targetLabel: "Target", stakeLabel: "Stake (minimum 50 credits)", multLabel: "Multiplier:",
+        winLabel: "Estimated payout:", confirmBet: "Place Bet", shopTitle: "Credit Packs (PayPal)",
+        creditsWord: "Credits", activeBetsTitle: "Bets", minErr: "Minimum stake is 50 credits.",
+        noFundsErr: "Not enough credits.", adOk: "+10 credits added!", betOk: "Bet placed!",
+        noBets: "No bets yet.", winBtn: "Hit", loseBtn: "Missed",
+        wonTxt: "Hit", lostTxt: "Missed", payCreating: "Creating PayPal order...",
+        payVerifying: "Verifying payment...", paySuccess: "Payment confirmed! Credits added:",
+        payFail: "Payment not verified."
+      },
+      es: {
+        balanceLabel: "SALDO DE CRÉDITOS", adBtn: "📺 +10 Anuncio", betTitle: "Nueva Apuesta (Mín. 50)",
+        catLabel: "Categoría", catAll: "Todas (A, B, C, Juvenil/Primavera)", playerLabel: "Jugador",
+        targetLabel: "Objetivo", stakeLabel: "Apuesta (mínimo 50 créditos)", multLabel: "Multiplicador:",
+        winLabel: "Ganancia estimada:", confirmBet: "Confirmar Apuesta", shopTitle: "Paquetes de Créditos (PayPal)",
+        creditsWord: "Créditos", activeBetsTitle: "Apuestas", minErr: "La apuesta mínima es de 50 créditos.",
+        noFundsErr: "Créditos insuficientes.", adOk: "+10 créditos añadidos!", betOk: "¡Apuesta registrada!",
+        noBets: "Aún no hay apuestas.", winBtn: "Cumplido", loseBtn: "Fallado",
+        wonTxt: "Cumplido", lostTxt: "Fallado", payCreating: "Creando orden de PayPal...",
+        payVerifying: "Verificando pago...", paySuccess: "¡Pago confirmado! Créditos añadidos:",
+        payFail: "Pago no verificado."
+      },
+      zh: {
+        balanceLabel: "积分余额", adBtn: "📺 +10 广告", betTitle: "新预测（最低 50）",
+        catLabel: "级别", catAll: "全部（意甲/意乙/意丙/青年队）", playerLabel: "球员",
+        targetLabel: "目标", stakeLabel: "投入积分（最低 50）", multLabel: "赔率倍数：",
+        winLabel: "预计返还：", confirmBet: "确认预测", shopTitle: "积分礼包（PayPal）",
+        creditsWord: "积分", activeBetsTitle: "预测记录", minErr: "最低投入为 50 积分。",
+        noFundsErr: "积分不足。", adOk: "已增加 +10 积分！", betOk: "预测已提交！",
+        noBets: "暂无预测记录。", winBtn: "达成", loseBtn: "未达成",
+        wonTxt: "达成", lostTxt: "未达成", payCreating: "正在创建 PayPal 订单...",
+        payVerifying: "正在核实付款...", paySuccess: "付款已确认！已增加积分：",
+        payFail: "付款未通过核实。"
+      }
+    };
+
+    const TARGETS_GENERAL = [
+      { id: "g5", label: "5+ gol in stagione", mult: 1.5 },
+      { id: "g10", label: "10+ gol in stagione", mult: 2.3 },
+      { id: "g15", label: "15+ gol in stagione", mult: 3.6 },
+      { id: "g20", label: "20+ gol in stagione", mult: 5.5 },
+      { id: "a5", label: "5+ assist in stagione", mult: 1.6 },
+      { id: "a10", label: "10+ assist in stagione", mult: 2.6 },
+      { id: "a15", label: "15+ assist in stagione", mult: 4.2 },
+      { id: "a20", label: "20+ assist in stagione", mult: 6.5 },
+      { id: "capo", label: "Capocannoniere di categoria", mult: 7.0 },
+      { id: "coppa_it", label: "Vince la Coppa Italia", mult: 4.5 },
+      { id: "coppa_c", label: "Vince la Coppa Italia Serie C", mult: 4.0 },
+      { id: "coppe_eu", label: "Vince una coppa europea (entro 4 anni)", mult: 12.0 }
+    ];
+
+    const TARGETS_PRIMAVERA = [
+      { id: "prima_1s", label: "Esordio/presenze in Prima Squadra entro 1 stagione", mult: 2.4 },
+      { id: "prima_2s", label: "Esordio/presenze in Prima Squadra entro 2 stagioni", mult: 1.7 },
+      { id: "g10", label: "10+ gol in stagione", mult: 2.8 },
+      { id: "a10", label: "10+ assist in stagione", mult: 3.1 }
+    ];
+
+    const PLAYERS = [
+      { name: "Francesco Camarda", team: "Milan", cat: "serie_a", factor: 1.35, color: "#dc2626" },
+      { name: "Kenan Yildiz", team: "Juventus", cat: "serie_a", factor: 1.0, color: "#e2e8f0" },
+      { name: "Nico Paz", team: "Como", cat: "serie_a", factor: 1.15, color: "#2563eb" },
+      { name: "Pietro Comuzzo", team: "Fiorentina", cat: "serie_a", factor: 1.4, color: "#7c3aed" },
+      { name: "Matteo Prati", team: "Cagliari", cat: "serie_b", factor: 1.25, color: "#991b1b" },
+      { name: "Francesco Pio Esposito", team: "Spezia", cat: "serie_b", factor: 1.3, color: "#f8fafc" },
+      { name: "Simone Pafundi", team: "Losanna / Serie B", cat: "serie_b", factor: 1.35, color: "#0284c7" },
+      { name: "Emanuele Rao", team: "SPAL", cat: "serie_c", factor: 1.45, color: "#1d4ed8" },
+      { name: "Lorenzo Di Stefano", team: "Gubbio", cat: "serie_c", factor: 1.5, color: "#b91c1c" },
+      { name: "Mattia Liberali", team: "Milan Primavera", cat: "primavera", factor: 1.3, color: "#dc2626" },
+      { name: "Alex Perez", team: "Inter Primavera", cat: "primavera", factor: 1.35, color: "#1d4ed8" },
+      { name: "Lorenzo Anghelè", team: "Juventus Next Gen / Prim.", cat: "primavera", factor: 1.3, color: "#e2e8f0" }
+    ];
+
+    let lang = localStorage.getItem("ts_lang") || "it";
+    let credits = Number(localStorage.getItem("ts_credits") || 100);
+    let selectedPack = "500";
+    let bets = [];
+
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.it[key] || key; }
+
+    function changeLang(newLang) {
+      lang = newLang;
+      localStorage.setItem("ts_lang", newLang);
+      document.documentElement.lang = newLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      renderBalance();
+      renderBets();
+    }
+
+    function renderVisualMoney(amount) {
+      const box = document.getElementById("visualMoney");
+      box.innerHTML = "";
+      let rem = Math.max(0, Math.floor(amount));
+      if (rem > 500) {
+        const extra = rem - 500;
+        let lRem = extra;
+        for (const l of [10000, 5000, 1000]) {
+          const count = Math.min(4, Math.floor(lRem / l));
+          for (let i = 0; i < count; i++) {
+            const span = document.createElement("span");
+            span.className = "lira";
+            span.textContent = `${l.toLocaleString("it-IT")} L.`;
+            box.appendChild(span);
+          }
+          lRem %= l;
+        }
+        if (lRem > 0) {
+          const span = document.createElement("span");
+          span.className = "lira";
+          span.textContent = `+${lRem} L.`;
+          box.appendChild(span);
+        }
+        rem = 500;
+      }
+      for (const b of [500, 200, 100, 50, 20, 10, 5]) {
+        const count = Math.min(4, Math.floor(rem / b));
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement("span");
+          span.className = "bill";
+          span.textContent = `€${b}`;
+          box.appendChild(span);
+        }
+        rem %= b;
+      }
+      for (const c of [2, 1]) {
+        const count = Math.min(6, Math.floor(rem / c));
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement("span");
+          span.className = "coin";
+          span.textContent = `€${c}`;
+          box.appendChild(span);
+        }
+        rem %= c;
+      }
+    }
+
+    function renderBalance() {
+      document.getElementById("balanceText").textContent = credits.toLocaleString("it-IT");
+      localStorage.setItem("ts_credits", String(credits));
+      renderVisualMoney(credits);
+    }
+
+    function claimAd() {
+      credits += 10;
+      renderBalance();
+      const msg = document.getElementById("gameMsg");
+      msg.textContent = t("adOk");
+      msg.style.color = "#f59e0b";
+    }
+
+    function filteredPlayers() {
+      const cat = document.getElementById("categorySelect").value;
+      return cat === "all" ? PLAYERS : PLAYERS.filter(p => p.cat === cat);
+    }
+
+    function onCategoryChange() {
+      const list = filteredPlayers();
+      const sel = document.getElementById("playerSelect");
+      sel.innerHTML = "";
+      list.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.name} (${p.team})`;
+        sel.appendChild(opt);
+      });
+      onPlayerChange();
+    }
+
+    function onPlayerChange() {
+      const list = filteredPlayers();
+      const p = list[document.getElementById("playerSelect").value] || PLAYERS[0];
+      document.getElementById("playerNameOut").textContent = p.name;
+      document.getElementById("playerInfoOut").textContent = `${p.team} • ${p.cat.toUpperCase()}`;
+      document.getElementById("jerseyPath").setAttribute("fill", p.color || "#38bdf8");
+
+      const targetList = p.cat === "primavera" ? TARGETS_PRIMAVERA : TARGETS_GENERAL;
+      const tSel = document.getElementById("targetSelect");
+      tSel.innerHTML = "";
+      targetList.forEach((trg, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = trg.label;
+        tSel.appendChild(opt);
+      });
+      updateQuote();
+    }
+
+    function currentBetCalc() {
+      const list = filteredPlayers();
+      const p = list[document.getElementById("playerSelect").value] || PLAYERS[0];
+      const targetList = p.cat === "primavera" ? TARGETS_PRIMAVERA : TARGETS_GENERAL;
+      const trg = targetList[document.getElementById("targetSelect").value] || targetList[0];
+      const stake = parseInt(document.getElementById("stakeInput").value, 10) || 0;
+      const mult = +(trg.mult * p.factor).toFixed(2);
+      const payout = Math.round(stake * mult);
+      return { p, trg, stake, mult, payout };
+    }
+
+    function updateQuote() {
+      const { stake, mult, payout } = currentBetCalc();
+      document.getElementById("multOut").textContent = `${mult}x`;
+      document.getElementById("winOut").textContent = `${payout} ${t("creditsWord")}`;
+    }
+
+    function placeBet() {
+      const { p, trg, stake, mult, payout } = currentBetCalc();
+      const msg = document.getElementById("gameMsg");
+      if (stake < 50) { msg.textContent = t("minErr"); msg.style.color = "#f87171"; return; }
+      if (stake > credits) { msg.textContent = t("noFundsErr"); msg.style.color = "#f87171"; return; }
+      credits -= stake;
+      renderBalance();
+      bets.unshift({ id: Date.now(), player: p.name, target: trg.label, stake, mult, payout, status: "active" });
+      renderBets();
+      msg.textContent = t("betOk");
+      msg.style.color = "#22c55e";
+    }
+
+    function resolveBet(id, won) {
+      const b = bets.find(x => x.id === id);
+      if (!b || b.status !== "active") return;
+      b.status = won ? "won" : "lost";
+      if (won) { credits += b.payout; renderBalance(); }
+      renderBets();
+    }
+
+    function renderBets() {
+      const box = document.getElementById("betsContainer");
+      if (!bets.length) { box.innerHTML = `<div style="color:#94a3b8;font-size:13px;">${t("noBets")}</div>`; return; }
+      box.innerHTML = bets.map(b => `
+        <div class="bet-card">
+          <div class="bet-row"><span>${b.player}</span><span>${b.stake} → ${b.payout}</span></div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">${b.target} (${b.mult}x)</div>
+          ${b.status === "active"
+            ? `<div class="bet-actions">
+                 <button class="btn-sm win-btn" onclick="resolveBet(${b.id}, true)">${t("winBtn")}</button>
+                 <button class="btn-sm lose-btn" onclick="resolveBet(${b.id}, false)">${t("loseBtn")}</button>
+               </div>`
+            : `<div style="margin-top:6px;font-weight:700;color:${b.status === "won" ? "#22c55e" : "#f87171"}">
+                 ${b.status === "won" ? t("wonTxt") : t("lostTxt")}
+               </div>`
+          }
+        </div>
+      `).join("");
+    }
+
+    function selectPack(packId, el) {
+      selectedPack = packId;
+      document.querySelectorAll(".pack").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    if (window.paypal) {
+      paypal.Buttons({
+        createOrder: async () => {
+          const payMsg = document.getElementById("payMsg");
+          payMsg.textContent = t("payCreating");
+          payMsg.style.color = "#f59e0b";
+          const res = await fetch("/api/paypal/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ packId: selectedPack })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.id) throw new Error("Order failed");
+          return data.id;
+        },
+        onApprove: async (data) => {
+          const payMsg = document.getElementById("payMsg");
+          payMsg.textContent = t("payVerifying");
+          payMsg.style.color = "#f59e0b";
+          const res = await fetch("/api/paypal/capture-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderID: data.orderID, packId: selectedPack })
+          });
+          const result = await res.json();
+          if (!res.ok || !result.success) {
+            payMsg.textContent = t("payFail");
+            payMsg.style.color = "#f87171";
+            return;
+          }
+          credits += Number(result.creditsAdded);
+          renderBalance();
+          payMsg.textContent = `${t("paySuccess")} +${Number(result.creditsAdded).toLocaleString("it-IT")}`;
+          payMsg.style.color = "#22c55e";
+        }
+      }).render("#paypal-button-container");
+    }
+
+    document.getElementById("langSelect").value = lang;
+    changeLang(lang);
+    onCategoryChange();
+    renderBets();
+  </script>
+</body>
+</html>
