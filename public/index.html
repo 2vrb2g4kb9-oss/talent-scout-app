@@ -217,6 +217,11 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fde68a;
     }
+    .badge-comp {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
     .badge-inj {
       background: rgba(239, 68, 68, 0.2);
       border: 1px solid rgba(239, 68, 68, 0.6);
@@ -401,7 +406,7 @@
   <div class="panel">
     <h2 id="walletPanelTitle">💼 Portafoglio Doppio: Crediti (Target/Quote) & BitGoal (Azioni)</h2>
     <p id="walletPanelDesc" style="font-size:0.84rem; color:var(--muted);">
-      Usa i <strong>Crediti</strong> per giocare i target personalizzati sulle partite live e i <strong>BitGoal</strong> per comprare o vendere le <strong>Azioni Giocatore</strong> con grafici dinamici.
+      Usa i <strong>Crediti</strong> per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i <strong>BitGoal</strong> per comprare o vendere le <strong>Azioni Giocatore</strong>.
     </p>
 
     <div class="dual-wallet-grid">
@@ -411,17 +416,17 @@
       </div>
       <div class="wallet-box">
         <div style="font-weight:800; color:#fde68a; margin-bottom:4px;">🪙 <span class="lbl-bitgoals">BitGoal</span> (Mercato Azioni)</div>
-        <div style="font-size:0.8rem; color:var(--muted);" id="bitgoalsHint">Valuta azioni stile mercato: cresce o scende con forma, gol, assist e infortuni.</div>
+        <div style="font-size:0.8rem; color:var(--muted);" id="bitgoalsHint">Valuta azioni stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.</div>
       </div>
     </div>
 
     <div class="actions-row">
       <button class="btn-blue" id="openAdBtn">📺 +15 Crediti (Pubblicità)</button>
-      <button class="btn-gold" id="convertToBgBtn">🔄 Converti 10 Crediti → 10 BitGoal</button>
-      <button class="btn-purple" id="convertToCrBtn">🔄 Converti 10 BitGoal → 8 Crediti</button>
+      <button class="btn-gold" id="convertToBgBtn">🔄 10 Crediti → 10 BitGoal</button>
+      <button class="btn-purple" id="convertToCrBtn">🔄 10 BitGoal → 8 Crediti</button>
       <button class="btn-green" id="buyPackSmall">💳 +50 Crediti & +50 BitGoal (1,99 €)</button>
       <button class="btn-gold" id="buyPackBig">💎 +150 Crediti & +150 BitGoal (4,99 €)</button>
-      <button id="syncLiveBtn">🔄 Match Live & Dinamiche</button>
+      <button id="syncLiveBtn">🔄 Match Live (Campionato / Coppe / Nazionali)</button>
     </div>
     <div id="paypalMessage" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></div>
   </div>
@@ -527,13 +532,13 @@
       credits: "Crediti",
       bitgoals: "BitGoal",
       walletTitle: "💼 Portafoglio Doppio: Crediti (Target/Quote) & BitGoal (Azioni)",
-      walletDesc: "Usa i Crediti per giocare i target personalizzati sulle partite live e i BitGoal per comprare o vendere le Azioni Giocatore con grafici dinamici.",
+      walletDesc: "Usa i Crediti per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i BitGoal per comprare o vendere le Azioni Giocatore.",
       creditsHint: "Saldo disponibile per puntate sulle quote live.",
-      bitgoalsHint: "Valuta azioni stile mercato: cresce o scende con forma, gol, assist e infortuni.",
+      bitgoalsHint: "Valuta azioni stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.",
       adBtn: "📺 +15 Crediti (Pubblicità)",
       convToBg: "🔄 10 Crediti → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Crediti",
-      syncBtn: "🔄 Match Live & Dinamiche",
+      syncBtn: "🔄 Match Live (Coppe / Nazionali / Lega)",
       searchPh: "🔍 Cerca giocatore, squadra o ruolo...",
       allRoles: "Tutti i ruoli",
       allTeams: "Tutte le squadre",
@@ -550,13 +555,13 @@
       credits: "Credits",
       bitgoals: "BitGoal",
       walletTitle: "💼 Dual Wallet: Credits (Targets/Odds) & BitGoal (Shares)",
-      walletDesc: "Use Credits to play role-based live targets and BitGoal to buy or sell Player Shares with live charts.",
+      walletDesc: "Use Credits for live targets across League, UCL, UEL, UECL, Coppa Italia and National Teams, and BitGoal to trade Player Shares.",
       creditsHint: "Balance available for live target bets.",
-      bitgoalsHint: "Market currency for shares: moves with form, goals, assists and injuries.",
+      bitgoalsHint: "Share currency: moves with cups, national teams, form, goals, assists and injuries.",
       adBtn: "📺 +15 Credits (Ad)",
       convToBg: "🔄 10 Credits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Credits",
-      syncBtn: "🔄 Live Match & Dynamics",
+      syncBtn: "🔄 Live Match (Cups / NT / League)",
       searchPh: "🔍 Search player, team or position...",
       allRoles: "All positions",
       allTeams: "All teams",
@@ -573,13 +578,13 @@
       credits: "Créditos",
       bitgoals: "BitGoal",
       walletTitle: "💼 Doble Cartera: Créditos (Cuotas) y BitGoal (Acciones)",
-      walletDesc: "Usa Créditos para jugar objetivos en vivo y BitGoal para comprar o vender Acciones con gráficos dinámicos.",
+      walletDesc: "Usa Créditos para objetivos en vivo (Liga, Champions, Europa League, Conference, Coppa, Selecciones) y BitGoal para Acciones.",
       creditsHint: "Saldo disponible para pronósticos en vivo.",
-      bitgoalsHint: "Moneda de acciones: sube o baja según rendimiento, goles, asistencias y lesiones.",
+      bitgoalsHint: "Moneda de acciones: sube o baja según copas, selecciones, forma, goles, asistencias y lesiones.",
       adBtn: "📺 +15 Créditos (Anuncio)",
       convToBg: "🔄 10 Créditos → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Créditos",
-      syncBtn: "🔄 Partido en Vivo",
+      syncBtn: "🔄 Partido en Vivo (Copas / Selecciones)",
       searchPh: "🔍 Buscar jugador, equipo o rol...",
       allRoles: "Todos los roles",
       allTeams: "Todos los equipos",
@@ -596,13 +601,13 @@
       credits: "Crédits",
       bitgoals: "BitGoal",
       walletTitle: "💼 Double Portefeuille : Crédits (Cotes) & BitGoal (Actions)",
-      walletDesc: "Utilisez les Crédits pour les cibles live et les BitGoal pour acheter/vendre des Actions avec graphiques.",
+      walletDesc: "Utilisez les Crédits pour les cibles live (Ligue, LDC, C3, C4, Coupe, Sélections) et les BitGoal pour les Actions.",
       creditsHint: "Solde pour les pronostics en direct.",
-      bitgoalsHint: "Devise des actions : varie selon forme, buts, passes et blessures.",
+      bitgoalsHint: "Devise des actions : varie selon coupes, sélections, forme, buts, passes et blessures.",
       adBtn: "📺 +15 Crédits (Pub)",
       convToBg: "🔄 10 Crédits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Crédits",
-      syncBtn: "🔄 Match Live & Dynamique",
+      syncBtn: "🔄 Match Live (Coupes / Sélections)",
       searchPh: "🔍 Rechercher joueur, club ou poste...",
       allRoles: "Tous les postes",
       allTeams: "Toutes les équipes",
@@ -619,13 +624,13 @@
       credits: "Credits",
       bitgoals: "BitGoal",
       walletTitle: "💼 Doppel-Wallet: Credits (Quoten) & BitGoal (Aktien)",
-      walletDesc: "Nutze Credits für Live-Ziele und BitGoal für Spieler-Aktien mit dynamischen Charts.",
+      walletDesc: "Nutze Credits für Live-Ziele (Liga, CL, EL, Conference, Pokal, Nationalteams) und BitGoal für Spieler-Aktien.",
       creditsHint: "Guthaben für Live-Quoten.",
-      bitgoalsHint: "Aktienwährung: reagiert auf Form, Tore, Vorlagen und Verletzungen.",
+      bitgoalsHint: "Aktienwährung: reagiert auf Pokale, Nationalteams, Form, Tore, Vorlagen und Verletzungen.",
       adBtn: "📺 +15 Credits (Werbung)",
       convToBg: "🔄 10 Credits → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 Credits",
-      syncBtn: "🔄 Live-Spiel & Dynamik",
+      syncBtn: "🔄 Live-Spiel (Pokale / Nationalteams)",
       searchPh: "🔍 Spieler, Verein oder Position suchen...",
       allRoles: "Alle Positionen",
       allTeams: "Alle Vereine",
@@ -642,13 +647,13 @@
       credits: "クレジット",
       bitgoals: "BitGoal",
       walletTitle: "💼 デュアルウォレット：クレジット（オッズ）＆ BitGoal（株）",
-      walletDesc: "ライブ目標にはクレジット、動的チャート付きの選手株取引にはBitGoalを使用します。",
+      walletDesc: "リーグ・CL・EL・ECL・カップ戦・代表戦のライブ目標にクレジット、選手株取引にBitGoalを使用します。",
       creditsHint: "ライブターゲット賭け用の残高。",
-      bitgoalsHint: "調子・得点・アシスト・怪我で変動する株式通貨。",
+      bitgoalsHint: "カップ戦・代表戦・調子・得点・アシスト・怪我で変動する株式通貨。",
       adBtn: "📺 +15 クレジット（広告）",
       convToBg: "🔄 10 クレジット → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 クレジット",
-      syncBtn: "🔄 ライブ試合更新",
+      syncBtn: "🔄 ライブ試合（カップ戦・代表戦）",
       searchPh: "🔍 選手・クラブ・ポジションを検索...",
       allRoles: "全ポジション",
       allTeams: "全クラブ",
@@ -665,13 +670,13 @@
       credits: "积分",
       bitgoals: "BitGoal",
       walletTitle: "💼 双钱包：积分（赔率目标）与 BitGoal（球员股票）",
-      walletDesc: "使用积分参与实时目标，使用 BitGoal 买卖带动态走势图的球员股票。",
+      walletDesc: "联赛、欧冠、欧联、欧协联、杯赛及国家队实时目标用积分；球员股票交易用 BitGoal。",
       creditsHint: "用于实时目标预测的余额。",
-      bitgoalsHint: "球员股票货币：随状态、进球、助攻和伤病动态波动。",
+      bitgoalsHint: "球员股票货币：随杯赛、国家队、状态、进球、助攻和伤病动态波动。",
       adBtn: "📺 +15 积分（广告）",
       convToBg: "🔄 10 积分 → 10 BitGoal",
       convToCr: "🔄 10 BitGoal → 8 积分",
-      syncBtn: "🔄 实时比赛动态",
+      syncBtn: "🔄 实时比赛（杯赛/国家队/联赛）",
       searchPh: "🔍 搜索球员、球队或位置...",
       allRoles: "所有位置",
       allTeams: "所有球队",
@@ -696,6 +701,15 @@
   let selectedStake = 1;
   let currentLeague = "ALL";
   let currentPlayer = null;
+
+  const COMPETITIONS = [
+    { code: "UCL", name: "Champions League", weight: 1.45 },
+    { code: "UEL", name: "Europa League", weight: 1.25 },
+    { code: "UECL", name: "Conference League", weight: 1.15 },
+    { code: "CI", name: "Coppa Italia", weight: 1.20 },
+    { code: "NT", name: "Nazionale", weight: 1.40 },
+    { code: "LGA", name: "Campionato", weight: 1.00 }
+  ];
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.it[key] || key;
@@ -746,6 +760,7 @@
         basePrice: basePrice,
         trendPct: 0,
         history: [basePrice, Math.round(basePrice * 1.04 * 10) / 10, basePrice],
+        lastComp: "LGA",
         lastEvent: "Live ready"
       };
     }
@@ -827,7 +842,6 @@
     showToast("🔄 Convertiti 10 BitGoal in 8 Crediti per i target!");
   });
 
-  // Pubblicità -> accredita Crediti per giocare i target
   const adSecondsTotal = 15;
   let adSecondsWatched = 0;
   let adInterval = null;
@@ -900,9 +914,28 @@
   document.getElementById("buyPackSmall").addEventListener("click", () => startPayPalCheckout(50, "1.99"));
   document.getElementById("buyPackBig").addEventListener("click", () => startPayPalCheckout(150, "4.99"));
 
-  // --- MOTORE LIVE: AZIONI, GRAFICO, INFORTUNI, FORMA & TARGET ---
+  function pickCompetitionForPlayer(player) {
+    if (player.league === "Serie A") {
+      const pool = ["UCL", "UEL", "UECL", "CI", "NT", "LGA"];
+      const code = pool[Math.floor(Math.random() * pool.length)];
+      return COMPETITIONS.find(c => c.code === code) || COMPETITIONS[5];
+    }
+    if (player.league === "Serie B" || player.league === "Serie C") {
+      const pool = ["CI", "NT", "LGA"];
+      const code = pool[Math.floor(Math.random() * pool.length)];
+      return COMPETITIONS.find(c => c.code === code) || COMPETITIONS[5];
+    }
+    const pool = ["NT", "LGA"];
+    const code = pool[Math.floor(Math.random() * pool.length)];
+    return COMPETITIONS.find(c => c.code === code) || COMPETITIONS[5];
+  }
+
+  // --- MOTORE LIVE: CAMPIONATO, UCL, UEL, UECL, COPPA ITALIA & NAZIONALI ---
   function applyLiveDeltaToPlayer(player, delta) {
     const st = ensurePlayerStats(player);
+    const comp = COMPETITIONS.find(c => c.code === delta.compCode) || pickCompetitionForPlayer(player);
+    const compWeight = comp.weight;
+
     st.goals = Math.max(0, st.goals + (delta.goals || 0));
     st.assists = Math.max(0, st.assists + (delta.assists || 0));
     st.cleanSheets = Math.max(0, st.cleanSheets + (delta.cleanSheets || 0));
@@ -923,26 +956,27 @@
     }[player.league] || 0.08;
 
     const perfScore =
-      (delta.goals || 0) * 1.45 +
+      ((delta.goals || 0) * 1.45 +
       (delta.assists || 0) * 0.95 +
       (delta.cleanSheets || 0) * 0.85 +
       (delta.penSaves || 0) * 1.5 +
       (delta.mvp || 0) * 0.8 +
-      ((delta.saves || 0) >= 4 ? 0.5 : 0) -
-      (st.injured ? 1.6 : 0);
+      ((delta.saves || 0) >= 4 ? 0.5 : 0)) * compWeight -
+      (st.injured ? 1.65 * compWeight : 0);
 
     const noise = (Math.random() - 0.45) * 0.4;
-    const pct = Math.max(-22, Math.min(48, Math.round((perfScore + noise) * growthFactor * 1000) / 10));
+    const pct = Math.max(-25, Math.min(52, Math.round((perfScore + noise) * growthFactor * 1000) / 10));
 
     st.sharePrice = Math.max(1, Math.round(st.sharePrice * (1 + pct / 100) * 10) / 10);
     st.trendPct = Math.round(((st.sharePrice - st.basePrice) / st.basePrice) * 1000) / 10;
-    st.formBoost = st.injured ? 0.75 : Math.min(1.35, Math.max(0.85, Math.round((1 + pct / 140) * 100) / 100));
+    st.formBoost = st.injured ? 0.72 : Math.min(1.38, Math.max(0.84, Math.round((1 + pct / 135) * 100) / 100));
 
     if (!Array.isArray(st.history)) st.history = [st.basePrice];
     st.history.push(st.sharePrice);
     if (st.history.length > 18) st.history.shift();
 
-    st.lastEvent = delta.label || `Live ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
+    st.lastComp = comp.code;
+    st.lastEvent = delta.label || `${comp.code} ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
   }
 
   async function syncLiveMatches(silent = false) {
@@ -965,24 +999,25 @@
       }
     } catch (_) {}
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 12; i++) {
       const p = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
+      const comp = pickCompetitionForPlayer(p);
       const roll = Math.random();
-      const delta = { goals: 0, assists: 0, cleanSheets: 0, saves: 0, penSaves: 0, mvp: 0 };
+      const delta = { goals: 0, assists: 0, cleanSheets: 0, saves: 0, penSaves: 0, mvp: 0, compCode: comp.code };
 
       if (roll < 0.09) {
         delta.injured = true;
-        delta.label = "🚑 Infortunio live";
-      } else if (roll < 0.16) {
+        delta.label = `🚑 ${comp.code} Infortunio`;
+      } else if (roll < 0.15) {
         delta.injured = false;
-        delta.label = "✅ Rientro / OK";
+        delta.label = `✅ ${comp.code} OK`;
       } else if (p.role === "ATT") {
-        if (roll < 0.45) delta.goals = 1;
+        if (roll < 0.46) delta.goals = 1;
         else if (roll < 0.68) delta.assists = 1;
         if (roll > 0.85) delta.mvp = 1;
       } else if (p.role === "CEN") {
-        if (roll < 0.45) delta.assists = 1;
-        else if (roll < 0.65) delta.goals = 1;
+        if (roll < 0.46) delta.assists = 1;
+        else if (roll < 0.66) delta.goals = 1;
         if (roll > 0.86) delta.mvp = 1;
       } else if (p.role === "DIF") {
         if (roll < 0.48) delta.cleanSheets = 1;
@@ -995,7 +1030,7 @@
       }
 
       if (!delta.label) {
-        delta.label = `⚽ ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
+        delta.label = `${comp.code} • ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
       }
       applyLiveDeltaToPlayer(p, delta);
     }
@@ -1003,7 +1038,7 @@
     badge.textContent = `📡 Live ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`;
     saveState();
     if (currentPlayer) openPlayerModal(currentPlayer);
-    if (!silent) showToast("🔄 Live aggiornato!");
+    if (!silent) showToast("🔄 Live Coppe/Nazionali/Lega aggiornato!");
   }
 
   document.getElementById("syncLiveBtn").addEventListener("click", () => syncLiveMatches(false));
@@ -1096,7 +1131,6 @@
     ].map(item => adjustTargetForLiveStat(item, item.curStat, st));
   }
 
-  // Azioni in BitGoal
   function buyShare(player) {
     const st = ensurePlayerStats(player);
     const key = playerKey(player);
@@ -1381,7 +1415,7 @@
     { name: "Gaetano Castrovilli", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
     { name: "Reda Belahyane", team: "Lazio", league: "Serie A", role: "CEN", face: "👦🏾", badge: "🇲🇦", bg: "#0ea5e9" },
     { name: "Fisayo Dele-Bashiru", team: "Lazio", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#0284c7" },
-    { name: "Danilo Cataldi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0ea5e9" },
+    { name: "Danilo Cataldi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
     { name: "Mattia Zaccagni", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "©️", bg: "#0ea5e9" },
     { name: "Albert Guðmundsson", team: "Lazio", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🪄", bg: "#0284c7" },
     { name: "Andrea Pinamonti", team: "Lazio", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#0ea5e9" },
@@ -1834,6 +1868,7 @@
             <div class="badge-row">
               <span class="badge">${p.league}</span>
               <span class="badge">${p.role}</span>
+              <span class="badge badge-comp">${st.lastComp || "LGA"}</span>
               ${statusBadge}
               <span class="badge badge-share">📈 ${st.sharePrice} BG <span class="${isUp ? "badge-up" : "badge-down"}">(${isUp ? "+" : ""}${st.trendPct}%)</span></span>
             </div>
@@ -1881,6 +1916,7 @@
     document.getElementById("modalPlayerMeta").textContent = `${player.team} • ${player.league} • ${player.role}`;
 
     document.getElementById("modalLiveStats").innerHTML = `
+      <span>🏆 ${st.lastComp || "LGA"}</span>
       <span>⚽ ${st.goals}</span>
       <span>🎯 ${st.assists}</span>
       <span>🧤 ${st.cleanSheets}</span>
