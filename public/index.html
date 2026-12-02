@@ -312,14 +312,14 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.86);
+      background: rgba(2, 6, 23, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 999;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex !important; }
 
     .modal {
       background: var(--card);
@@ -330,6 +330,9 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
+      position: relative;
+      z-index: 1000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .modal-head {
@@ -474,6 +477,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .toast {
@@ -488,8 +492,9 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.88rem;
-      z-index: 200;
+      z-index: 1200;
       display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
@@ -520,27 +525,27 @@
   <div class="panel">
     <h2 id="walletPanelTitle">💼 Portafoglio Doppio: Crediti (Target/Quote) & BitGoal (Azioni)</h2>
     <p id="walletPanelDesc" style="font-size:0.84rem; color:var(--muted);">
-      Usa i <strong>Crediti</strong> per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i <strong>BitGoal</strong> per comprare o vendere le <strong>Azioni Giocatore</strong>.
+      Usa i <strong>Crediti</strong> per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i <strong>BitGoal</strong> per comprare o vendere i <strong>BitGoal Giocatore</strong>.
     </p>
 
     <div class="dual-wallet-grid">
       <div class="wallet-box">
         <div style="font-weight:800; color:#93c5fd; margin-bottom:4px;">🎟️ <span class="lbl-credits">Crediti</span> (Target & Quote)</div>
-        <div style="font-size:0.8rem; color:var(--muted);" id="creditsHint">Saldo disponibile per puntate sulle quote live.</div>
+        <div style="font-size:0.8rem; color:var(--muted);" id="creditsHint">Saldo disponibile per puntate sulle quote live e sfide con gli amici.</div>
       </div>
       <div class="wallet-box">
-        <div style="font-weight:800; color:#fde68a; margin-bottom:4px;">🪙 <span class="lbl-bitgoals">BitGoal</span> (Mercato Azioni)</div>
-        <div style="font-size:0.8rem; color:var(--muted);" id="bitgoalsHint">Valuta azioni stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.</div>
+        <div style="font-weight:800; color:#fde68a; margin-bottom:4px;">🪙 <span class="lbl-bitgoals">BitGoal</span> (Mercato Giocatori)</div>
+        <div style="font-size:0.8rem; color:var(--muted);" id="bitgoalsHint">Valuta BitGoal stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.</div>
       </div>
     </div>
 
     <div class="actions-row">
-      <button class="btn-blue" id="openAdBtn">📺 +15 Crediti (Pubblicità)</button>
-      <button class="btn-gold" id="convertToBgBtn">🔄 10 Crediti → 10 BitGoal</button>
-      <button class="btn-purple" id="convertToCrBtn">🔄 10 BitGoal → 8 Crediti</button>
-      <button class="btn-green" id="buyPackSmall">💳 +50 Crediti & +50 BitGoal (1,99 €)</button>
-      <button class="btn-gold" id="buyPackBig">💎 +150 Crediti & +150 BitGoal (4,99 €)</button>
-      <button id="syncLiveBtn">🔄 Match Live (Campionato / Coppe / Nazionali)</button>
+      <button type="button" class="btn-blue" id="openAdBtn">📺 +15 Crediti (Pubblicità)</button>
+      <button type="button" class="btn-gold" id="convertToBgBtn">🔄 10 Crediti → 10 BitGoal</button>
+      <button type="button" class="btn-purple" id="convertToCrBtn">🔄 10 BitGoal → 8 Crediti</button>
+      <button type="button" class="btn-green" id="buyPackSmall">💳 +50 Crediti & +50 BitGoal (1,99 €)</button>
+      <button type="button" class="btn-gold" id="buyPackBig">💎 +150 Crediti & +150 BitGoal (4,99 €)</button>
+      <button type="button" id="syncLiveBtn">🔄 Match Live (Campionato / Coppe / Nazionali)</button>
     </div>
     <div id="paypalMessage" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></div>
   </div>
@@ -549,7 +554,7 @@
   <div class="panel" id="friendsSection">
     <h2>👥 Amici & Sfida Giocatore vs Giocatore</h2>
     <p style="font-size:0.84rem; color:var(--muted);">
-      Condividi il tuo codice amico, cerca il codice di un altro giocatore per inviare/accettare amicizia, poi metti a confronto <strong>due giocatori sullo stesso obiettivo</strong>: chi lo raggiunge per primo vince la <strong>quota d'improbabilità</strong> dell'evento più i <strong>Crediti messi dall'amico</strong>.
+      Condividi il tuo codice amico, cerca il codice di un altro giocatore per inviare/accettare amicizia, poi metti a confronto <strong>due giocatori sullo stesso obiettivo</strong>: chi lo raggiunge per primo vince la <strong>quota d'improbabilità</strong> dell'evento più i <strong>Crediti messi dall'amico</strong> (sottratti automaticamente al perdente e accreditati al vincitore).
     </p>
 
     <div class="friends-top-grid">
@@ -557,18 +562,18 @@
         <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Il tuo codice amico personale:</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="friend-code-pill" id="myFriendCodeDisplay">TS-0000-IT</span>
-          <button class="btn-blue" id="copyMyCodeBtn" style="padding:7px 11px; font-size:0.82rem;">📋 Copia codice</button>
+          <button type="button" class="btn-blue" id="copyMyCodeBtn" style="padding:7px 11px; font-size:0.82rem;">📋 Copia codice</button>
         </div>
         <div style="font-size:0.75rem; color:var(--muted); margin-top:8px;">
-          Codici amici test pronti: <code>TS-4821-BR</code> (Marco), <code>TS-2759-RM</code> (Giulia), <code>TS-9104-MI</code> (Luca).
+          Codici amici pronti: <code>TS-4821-BR</code> (Marco), <code>TS-2759-RM</code> (Giulia), <code>TS-9104-MI</code> (Luca), <code>TS-6318-TO</code> (Sofia) — oppure qualsiasi codice <code>TS-XXXX-XX</code>.
         </div>
       </div>
 
       <div class="wallet-box">
         <div style="font-size:0.82rem; color:var(--muted);">Cerca codice amico e invia richiesta:</div>
         <div class="search-code-row">
-          <input type="text" id="friendSearchInput" placeholder="🔍 Inserisci codice (es. TS-4821-BR)..." maxlength="16" />
-          <button class="btn-green" id="sendFriendReqBtn">➕ Invia richiesta</button>
+          <input type="text" id="friendSearchInput" placeholder="🔍 Inserisci codice (es. TS-9104-MI)..." maxlength="16" />
+          <button type="button" class="btn-green" id="sendFriendReqBtn">➕ Invia richiesta</button>
         </div>
         <div id="friendRequestsBox" style="margin-top:10px; font-size:0.8rem;"></div>
       </div>
@@ -611,8 +616,8 @@
       <div class="duel-preview" id="duelPreviewBox"></div>
 
       <div class="actions-row" style="margin-top:10px;">
-        <button class="btn-purple" id="startDuelBtn">⚔️ Avvia Sfida (Quota Improbabilità + Crediti Amico)</button>
-        <button class="btn-gold" id="simulateDuelTickBtn">⚡ Simula Progresso Sfide Live</button>
+        <button type="button" class="btn-purple" id="startDuelBtn">⚔️ Invia Richiesta & Gioca Subito</button>
+        <button type="button" class="btn-gold" id="simulateDuelTickBtn">⚡ Gioca Turno Sfida Live</button>
       </div>
     </div>
 
@@ -628,12 +633,12 @@
   </div>
 
   <div class="league-tabs" id="leagueTabs">
-    <button class="tab-btn active" data-league="ALL">🌍 Tutti</button>
-    <button class="tab-btn" data-league="Serie A">🇮🇹 Serie A</button>
-    <button class="tab-btn" data-league="Serie B">🥈 Serie B</button>
-    <button class="tab-btn" data-league="Serie C">🥉 Serie C</button>
-    <button class="tab-btn" data-league="Under 23">⚡ Under 23</button>
-    <button class="tab-btn" data-league="Primavera">🌱 Primavera</button>
+    <button type="button" class="tab-btn active" data-league="ALL">🌍 Tutti</button>
+    <button type="button" class="tab-btn" data-league="Serie A">🇮🇹 Serie A</button>
+    <button type="button" class="tab-btn" data-league="Serie B">🥈 Serie B</button>
+    <button type="button" class="tab-btn" data-league="Serie C">🥉 Serie C</button>
+    <button type="button" class="tab-btn" data-league="Under 23">⚡ Under 23</button>
+    <button type="button" class="tab-btn" data-league="Primavera">🌱 Primavera</button>
   </div>
 
   <div class="filters">
@@ -653,7 +658,7 @@
   <div class="players-grid" id="playersGrid"></div>
 
   <div class="panel" style="margin-top:22px;">
-    <h2>📈 Portafoglio Azioni in BitGoal (<span id="sharesCount">0</span> quote)</h2>
+    <h2>📈 Portafoglio BitGoal (<span id="sharesCount">0</span> BitGoal)</h2>
     <div class="bets-history" id="sharesHistory"></div>
   </div>
 
@@ -664,6 +669,7 @@
 
 </div>
 
+<!-- POPUP / MODAL GIOCATORE -->
 <div class="modal-backdrop" id="targetModal">
   <div class="modal">
     <div class="modal-head">
@@ -674,7 +680,7 @@
           <div id="modalPlayerMeta" style="font-size:0.8rem; color:var(--muted);">Squadra • Lega</div>
         </div>
       </div>
-      <button id="closeTargetModal" style="padding:6px 10px;">✖</button>
+      <button type="button" id="closeTargetModal" style="padding:6px 10px;">✖</button>
     </div>
 
     <div class="stats-bar" id="modalLiveStats"></div>
@@ -683,22 +689,23 @@
 
     <div style="font-size:0.84rem; color:var(--muted);" id="stakeLabel">Punta <strong>Crediti</strong> sul target live:</div>
     <div class="stake-selector" id="stakeSelector">
-      <button class="stake-btn selected" data-stake="1">1 CR</button>
-      <button class="stake-btn" data-stake="2">2 CR</button>
-      <button class="stake-btn" data-stake="5">5 CR</button>
-      <button class="stake-btn" data-stake="10">10 CR</button>
-      <button class="stake-btn" data-stake="25">25 CR</button>
+      <button type="button" class="stake-btn selected" data-stake="1">1 CR</button>
+      <button type="button" class="stake-btn" data-stake="2">2 CR</button>
+      <button type="button" class="stake-btn" data-stake="5">5 CR</button>
+      <button type="button" class="stake-btn" data-stake="10">10 CR</button>
+      <button type="button" class="stake-btn" data-stake="25">25 CR</button>
     </div>
 
     <div class="target-list" id="targetList"></div>
   </div>
 </div>
 
+<!-- POPUP / MODAL PUBBLICITA -->
 <div class="modal-backdrop" id="adModal">
   <div class="modal">
     <div class="modal-head">
       <h3>📺 Sponsor — +15 Crediti</h3>
-      <button id="cancelAdBtn" class="btn-danger" style="padding:5px 10px; font-size:0.8rem;">✖</button>
+      <button type="button" id="cancelAdBtn" class="btn-danger" style="padding:5px 10px; font-size:0.8rem;">✖</button>
     </div>
 
     <div class="ad-screen">
@@ -713,7 +720,7 @@
       <div id="adTimerText" style="font-weight:800; color:#fde68a; font-size:0.95rem;">15s</div>
     </div>
 
-    <button id="claimAdRewardBtn" class="btn-green" style="width:100%; padding:12px;" disabled>
+    <button type="button" id="claimAdRewardBtn" class="btn-green" style="width:100%; padding:12px;" disabled>
       ⏳ +15 Crediti
     </button>
   </div>
@@ -727,12 +734,12 @@
       liveSync: "📡 Live Sync",
       credits: "Crediti",
       bitgoals: "BitGoal",
-      walletTitle: "💼 Portafoglio Doppio: Crediti (Target/Quote) & BitGoal (Azioni)",
-      walletDesc: "Usa i Crediti per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i BitGoal per comprare o vendere le Azioni Giocatore.",
-      creditsHint: "Saldo disponibile per puntate sulle quote live.",
-      bitgoalsHint: "Valuta azioni stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.",
+      walletTitle: "💼 Portafoglio Doppio: Crediti (Target/Quote) & BitGoal",
+      walletDesc: "Usa i Crediti per giocare i target sulle partite live (Campionato, Champions, Europa League, Conference, Coppa Italia, Nazionali) e i BitGoal per comprare o vendere i BitGoal Giocatore.",
+      creditsHint: "Saldo disponibile per puntate sulle quote live e sfide con amici.",
+      bitgoalsHint: "Valuta BitGoal stile mercato: cresce o scende con coppe, nazionali, forma, gol, assist e infortuni.",
       myPlayersTitle: "👤 I tuoi giocatori (BitGoal + Crediti)",
-      noMyPlayers: "Non hai ancora investito in nessun giocatore (usa BitGoal per le azioni o Crediti per i target).",
+      noMyPlayers: "Non hai ancora investito in nessun giocatore (usa BitGoal o Crediti per i target).",
       manageBtn: "📈 Grafico & Gestisci",
       adBtn: "📺 +15 Crediti (Pubblicità)",
       convToBg: "🔄 10 Crediti → 10 BitGoal",
@@ -741,9 +748,9 @@
       searchPh: "🔍 Cerca giocatore, squadra o ruolo...",
       allRoles: "Tutti i ruoli",
       allTeams: "Tutte le squadre",
-      openModal: "🎯 Target & Quote",
-      buyShare: "+1 Azione",
-      noShares: "Nessuna quota acquistata in BitGoal.",
+      openModal: "🎯 Target & BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "Nessun BitGoal acquistato.",
       noBets: "Nessuna scheda giocata in Crediti.",
       injured: "Infortunato",
       hot: "In forma live",
@@ -753,12 +760,12 @@
       liveSync: "📡 Live Sync",
       credits: "Credits",
       bitgoals: "BitGoal",
-      walletTitle: "💼 Dual Wallet: Credits (Targets/Odds) & BitGoal (Shares)",
-      walletDesc: "Use Credits for live targets across League, UCL, UEL, UECL, Coppa Italia and National Teams, and BitGoal to trade Player Shares.",
-      creditsHint: "Balance available for live target bets.",
-      bitgoalsHint: "Share currency: moves with cups, national teams, form, goals, assists and injuries.",
+      walletTitle: "💼 Dual Wallet: Credits (Targets/Odds) & BitGoal",
+      walletDesc: "Use Credits for live targets across League, UCL, UEL, UECL, Coppa Italia and National Teams, and BitGoal to trade Player BitGoals.",
+      creditsHint: "Balance available for live target bets and friend duels.",
+      bitgoalsHint: "BitGoal market currency: moves with cups, national teams, form, goals, assists and injuries.",
       myPlayersTitle: "👤 Your Invested Players (BitGoal + Credits)",
-      noMyPlayers: "You haven't invested in any player yet (use BitGoal for shares or Credits for targets).",
+      noMyPlayers: "You haven't invested in any player yet (use BitGoal or Credits for targets).",
       manageBtn: "📈 Chart & Manage",
       adBtn: "📺 +15 Credits (Ad)",
       convToBg: "🔄 10 Credits → 10 BitGoal",
@@ -767,9 +774,9 @@
       searchPh: "🔍 Search player, team or position...",
       allRoles: "All positions",
       allTeams: "All teams",
-      openModal: "🎯 Targets & Share",
-      buyShare: "+1 Share",
-      noShares: "No player shares owned yet.",
+      openModal: "🎯 Targets & BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "No player BitGoals owned yet.",
       noBets: "No credit target slips placed yet.",
       injured: "Injured",
       hot: "Hot form",
@@ -779,10 +786,10 @@
       liveSync: "📡 Live Sync",
       credits: "Créditos",
       bitgoals: "BitGoal",
-      walletTitle: "💼 Doble Cartera: Créditos (Cuotas) y BitGoal (Acciones)",
-      walletDesc: "Usa Créditos para objetivos en vivo (Liga, Champions, Europa League, Conference, Coppa, Selecciones) y BitGoal para Acciones.",
-      creditsHint: "Saldo disponible para pronósticos en vivo.",
-      bitgoalsHint: "Moneda de acciones: sube o baja según copas, selecciones, forma, goles, asistencias y lesiones.",
+      walletTitle: "💼 Doble Cartera: Créditos (Cuotas) y BitGoal",
+      walletDesc: "Usa Créditos para objetivos en vivo (Liga, Champions, Europa League, Conference, Coppa, Selecciones) y BitGoal para negociar jugadores.",
+      creditsHint: "Saldo disponible para pronósticos y duelos con amigos.",
+      bitgoalsHint: "Moneda BitGoal: sube o baja según copas, selecciones, forma, goles, asistencias y lesiones.",
       myPlayersTitle: "👤 Tus Jugadores (BitGoal + Créditos)",
       noMyPlayers: "Aún no has invertido en ningún jugador.",
       manageBtn: "📈 Gráfico y Gestionar",
@@ -793,9 +800,9 @@
       searchPh: "🔍 Buscar jugador, equipo o rol...",
       allRoles: "Todos los roles",
       allTeams: "Todos los equipos",
-      openModal: "🎯 Objetivos y Acción",
-      buyShare: "+1 Acción",
-      noShares: "Aún no tienes acciones.",
+      openModal: "🎯 Objetivos y BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "Aún no tienes BitGoal.",
       noBets: "Aún no hay jugadas con Créditos.",
       injured: "Lesionado",
       hot: "En racha",
@@ -805,10 +812,10 @@
       liveSync: "📡 Live Sync",
       credits: "Crédits",
       bitgoals: "BitGoal",
-      walletTitle: "💼 Double Portefeuille : Crédits (Cotes) & BitGoal (Actions)",
-      walletDesc: "Utilisez les Crédits pour les cibles live (Ligue, LDC, C3, C4, Coupe, Sélections) et les BitGoal pour les Actions.",
-      creditsHint: "Solde pour les pronostics en direct.",
-      bitgoalsHint: "Devise des actions : varie selon coupes, sélections, forme, buts, passes et blessures.",
+      walletTitle: "💼 Double Portefeuille : Crédits (Cotes) & BitGoal",
+      walletDesc: "Utilisez les Crédits pour les cibles live (Ligue, LDC, C3, C4, Coupe, Sélections) et les BitGoal pour trader les joueurs.",
+      creditsHint: "Solde pour les pronostics et duels entre amis.",
+      bitgoalsHint: "Devise BitGoal : varie selon coupes, sélections, forme, buts, passes et blessures.",
       myPlayersTitle: "👤 Vos Joueurs (BitGoal + Crédits)",
       noMyPlayers: "Vous n'avez encore investi sur aucun joueur.",
       manageBtn: "📈 Graphique & Gérer",
@@ -819,9 +826,9 @@
       searchPh: "🔍 Rechercher joueur, club ou poste...",
       allRoles: "Tous les postes",
       allTeams: "Toutes les équipes",
-      openModal: "🎯 Cibles & Action",
-      buyShare: "+1 Action",
-      noShares: "Aucune action détenue.",
+      openModal: "🎯 Cibles & BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "Aucun BitGoal détenu.",
       noBets: "Aucun pari en Crédits.",
       injured: "Blessé",
       hot: "En forme",
@@ -831,10 +838,10 @@
       liveSync: "📡 Live Sync",
       credits: "Credits",
       bitgoals: "BitGoal",
-      walletTitle: "💼 Doppel-Wallet: Credits (Quoten) & BitGoal (Aktien)",
-      walletDesc: "Nutze Credits für Live-Ziele (Liga, CL, EL, Conference, Pokal, Nationalteams) und BitGoal für Spieler-Aktien.",
-      creditsHint: "Guthaben für Live-Quoten.",
-      bitgoalsHint: "Aktienwährung: reagiert auf Pokale, Nationalteams, Form, Tore, Vorlagen und Verletzungen.",
+      walletTitle: "💼 Doppel-Wallet: Credits (Quoten) & BitGoal",
+      walletDesc: "Nutze Credits für Live-Ziele (Liga, CL, EL, Conference, Pokal, Nationalteams) und BitGoal für Spieler-Anteile.",
+      creditsHint: "Guthaben für Live-Quoten und Freunde-Duelle.",
+      bitgoalsHint: "BitGoal-Währung: reagiert auf Pokale, Nationalteams, Form, Tore, Vorlagen und Verletzungen.",
       myPlayersTitle: "👤 Deine Spieler (BitGoal + Credits)",
       noMyPlayers: "Noch in keinen Spieler investiert.",
       manageBtn: "📈 Chart & Verwalten",
@@ -845,9 +852,9 @@
       searchPh: "🔍 Spieler, Verein oder Position suchen...",
       allRoles: "Alle Positionen",
       allTeams: "Alle Vereine",
-      openModal: "🎯 Ziele & Aktie",
-      buyShare: "+1 Aktie",
-      noShares: "Noch keine Aktien im Depot.",
+      openModal: "🎯 Ziele & BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "Noch keine BitGoal im Depot.",
       noBets: "Noch keine Credit-Scheine.",
       injured: "Verletzt",
       hot: "Topform",
@@ -857,10 +864,10 @@
       liveSync: "📡 Live Sync",
       credits: "クレジット",
       bitgoals: "BitGoal",
-      walletTitle: "💼 デュアルウォレット：クレジット（オッズ）＆ BitGoal（株）",
-      walletDesc: "リーグ・CL・EL・ECL・カップ戦・代表戦のライブ目標にクレジット、選手株取引にBitGoalを使用します。",
+      walletTitle: "💼 デュアルウォレット：クレジット（オッズ）＆ BitGoal",
+      walletDesc: "リーグ・CL・EL・ECL・カップ戦・代表戦のライブ目標にクレジット、選手取引にBitGoalを使用します。",
       creditsHint: "ライブターゲット賭け用の残高。",
-      bitgoalsHint: "カップ戦・代表戦・調子・得点・アシスト・怪我で変動する株式通貨。",
+      bitgoalsHint: "カップ戦・代表戦・調子・得点・アシスト・怪我で変動する通貨。",
       myPlayersTitle: "👤 保有・投資中の選手（BitGoal + クレジット）",
       noMyPlayers: "まだ投資している選手はいません。",
       manageBtn: "📈 チャート＆管理",
@@ -871,9 +878,9 @@
       searchPh: "🔍 選手・クラブ・ポジションを検索...",
       allRoles: "全ポジション",
       allTeams: "全クラブ",
-      openModal: "🎯 目標＆株価",
-      buyShare: "+1 株",
-      noShares: "保有している選手株はありません。",
+      openModal: "🎯 目標＆BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "保有しているBitGoalはありません。",
       noBets: "クレジットの予想履歴はありません。",
       injured: "負傷中",
       hot: "好調",
@@ -883,10 +890,10 @@
       liveSync: "📡 Live Sync",
       credits: "积分",
       bitgoals: "BitGoal",
-      walletTitle: "💼 双钱包：积分（赔率目标）与 BitGoal（球员股票）",
-      walletDesc: "联赛、欧冠、欧联、欧协联、杯赛及国家队实时目标用积分；球员股票交易用 BitGoal。",
-      creditsHint: "用于实时目标预测的余额。",
-      bitgoalsHint: "球员股票货币：随杯赛、国家队、状态、进球、助攻和伤病动态波动。",
+      walletTitle: "💼 双钱包：积分（赔率目标）与 BitGoal",
+      walletDesc: "联赛、欧冠、欧联、欧协联、杯赛及国家队实时目标用积分；球员交易用 BitGoal。",
+      creditsHint: "用于实时目标预测与好友对战的余额。",
+      bitgoalsHint: "BitGoal 货币：随杯赛、国家队、状态、进球、助攻和伤病动态波动。",
       myPlayersTitle: "👤 已投资球员（BitGoal + 积分）",
       noMyPlayers: "暂未投资任何球员。",
       manageBtn: "📈 走势图与管理",
@@ -897,9 +904,9 @@
       searchPh: "🔍 搜索球员、球队或位置...",
       allRoles: "所有位置",
       allTeams: "所有球队",
-      openModal: "🎯 目标与股票",
-      buyShare: "+1 股",
-      noShares: "暂未持有球员股票。",
+      openModal: "🎯 目标与 BitGoal",
+      buyShare: "+1 BitGoal",
+      noShares: "暂未持有 BitGoal。",
       noBets: "暂无积分预测记录。",
       injured: "伤停",
       hot: "火热状态",
@@ -918,10 +925,10 @@
 
   // --- AMICI & SFIDE GIOCATORE VS GIOCATORE ---
   const DIRECTORY_USERS = {
-    "TS-4821-BR": { code: "TS-4821-BR", name: "Marco (Brescia)", avatar: "🦁" },
-    "TS-2759-RM": { code: "TS-2759-RM", name: "Giulia (Roma)", avatar: "🐺" },
-    "TS-9104-MI": { code: "TS-9104-MI", name: "Luca (Milano)", avatar: "⚡" },
-    "TS-6318-TO": { code: "TS-6318-TO", name: "Sofia (Torino)", avatar: "🎯" }
+    "TS-4821-BR": { code: "TS-4821-BR", name: "Marco (Brescia)", avatar: "🦁", credits: 45 },
+    "TS-2759-RM": { code: "TS-2759-RM", name: "Giulia (Roma)", avatar: "🐺", credits: 50 },
+    "TS-9104-MI": { code: "TS-9104-MI", name: "Luca (Milano)", avatar: "⚡", credits: 60 },
+    "TS-6318-TO": { code: "TS-6318-TO", name: "Sofia (Torino)", avatar: "🎯", credits: 40 }
   };
 
   function generateUserCode() {
@@ -939,6 +946,12 @@
   let friendsList = JSON.parse(localStorage.getItem("ts_friends") || JSON.stringify([
     DIRECTORY_USERS["TS-4821-BR"]
   ]));
+  // Assicura che ogni amico abbia il saldo Crediti salvato
+  friendsList = friendsList.map(f => ({
+    ...f,
+    credits: typeof f.credits === "number" ? f.credits : 45
+  }));
+
   let sentFriendRequests = JSON.parse(localStorage.getItem("ts_sent_friend_reqs") || "[]");
   let incomingFriendRequests = JSON.parse(localStorage.getItem("ts_incoming_friend_reqs") || JSON.stringify([
     DIRECTORY_USERS["TS-2759-RM"]
@@ -1048,7 +1061,7 @@
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
   }
 
   function applyLanguageUI() {
@@ -1092,7 +1105,7 @@
     credits -= 10;
     bitgoals += 10;
     saveState();
-    showToast("🔄 Convertiti 10 Crediti in 10 BitGoal per le azioni!");
+    showToast("🔄 Convertiti 10 Crediti in 10 BitGoal!");
   });
 
   document.getElementById("convertToCrBtn").addEventListener("click", () => {
@@ -1106,6 +1119,7 @@
     showToast("🔄 Convertiti 10 BitGoal in 8 Crediti per i target!");
   });
 
+  // --- POPUP PUBBLICITA ---
   const adSecondsTotal = 15;
   let adSecondsWatched = 0;
   let adInterval = null;
@@ -1142,11 +1156,16 @@
     }, 1000);
   });
 
-  document.getElementById("cancelAdBtn").addEventListener("click", () => {
+  function closeAdPopup() {
     clearInterval(adInterval);
     adCompleted = false;
     adSessionToken = null;
     adModal.classList.remove("open");
+  }
+
+  document.getElementById("cancelAdBtn").addEventListener("click", closeAdPopup);
+  adModal.addEventListener("click", (e) => {
+    if (e.target === adModal) closeAdPopup();
   });
 
   claimAdRewardBtn.addEventListener("click", () => {
@@ -1158,6 +1177,131 @@
     adModal.classList.remove("open");
     showToast("🎉 +15 Crediti!");
   });
+
+  // --- POPUP TARGET & BITGOAL GIOCATORE ---
+  const targetModal = document.getElementById("targetModal");
+
+  function closeTargetPopup() {
+    currentPlayer = null;
+    targetModal.classList.remove("open");
+  }
+
+  document.getElementById("closeTargetModal").addEventListener("click", closeTargetPopup);
+  targetModal.addEventListener("click", (e) => {
+    if (e.target === targetModal) closeTargetPopup();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (targetModal.classList.contains("open")) closeTargetPopup();
+      if (adModal.classList.contains("open")) closeAdPopup();
+    }
+  });
+
+  document.getElementById("stakeSelector").addEventListener("click", (e) => {
+    const btn = e.target.closest(".stake-btn");
+    if (!btn) return;
+    document.querySelectorAll("#stakeSelector .stake-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedStake = Number(btn.dataset.stake) || 1;
+    if (currentPlayer) openPlayerModal(currentPlayer);
+  });
+
+  function openPlayerModal(player) {
+    currentPlayer = player;
+    const st = ensurePlayerStats(player);
+    const key = playerKey(player);
+    const pos = portfolioShares[key] || { qty: 0, avgPrice: st.sharePrice };
+    const isUp = st.trendPct >= 0;
+
+    const modalAvatar = document.getElementById("modalAvatar");
+    modalAvatar.style.background = player.bg || "#1e3a8a";
+    modalAvatar.innerHTML = `${player.face}<span class="avatar-sub">${player.badge}</span>`;
+
+    document.getElementById("modalPlayerName").textContent = player.name;
+    document.getElementById("modalPlayerMeta").textContent = `${player.team} • ${player.league} • ${player.role}`;
+
+    document.getElementById("modalLiveStats").innerHTML = `
+      <span>⚽ Gol: <strong>${st.goals}</strong></span>
+      <span>🎯 Assist: <strong>${st.assists}</strong></span>
+      <span>🛡️ CS: <strong>${st.cleanSheets}</strong></span>
+      <span>🧤 Parate: <strong>${st.saves}</strong></span>
+      <span>🏆 MVP: <strong>${st.mvp}</strong></span>
+      <span>📡 ${st.lastEvent}</span>
+    `;
+
+    const pnl = pos.qty > 0 ? Math.round((st.sharePrice - pos.avgPrice) * pos.qty * 10) / 10 : 0;
+    const pnlSign = pnl >= 0 ? "+" : "";
+
+    document.getElementById("shareBox").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:0.95rem; color:#fde68a;">
+            🪙 Quotazione BitGoal: ${st.sharePrice} BG
+            <span class="${isUp ? "badge-up" : "badge-down"}">(${st.trendPct >= 0 ? "+" : ""}${st.trendPct}%)</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+            Posseduti: <strong>${pos.qty}/10 BitGoal</strong> ${pos.qty > 0 ? `• Media: ${pos.avgPrice} BG • P&L: <strong>${pnlSign}${pnl} BG</strong>` : ""}
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-gold" id="modalBuyShareBtn" ${pos.qty >= 10 || bitgoals < st.sharePrice ? "disabled" : ""}>+1 BitGoal (${st.sharePrice} BG)</button>
+          <button type="button" class="btn-danger" id="modalSellShareBtn" ${pos.qty <= 0 ? "disabled" : ""}>Vendi 1 (+${st.sharePrice} BG)</button>
+        </div>
+      </div>
+      <div class="chart-wrap">${buildChartSVG(st.history, isUp, false)}</div>
+    `;
+
+    document.getElementById("modalBuyShareBtn").addEventListener("click", () => buyShare(player));
+    document.getElementById("modalSellShareBtn").addEventListener("click", () => sellShare(player));
+
+    const targets = getTargetsForPlayer(player);
+    const targetList = document.getElementById("targetList");
+    targetList.innerHTML = "";
+
+    targets.forEach(tg => {
+      const potentialWin = Math.round(selectedStake * tg.mult * 10) / 10;
+      const row = document.createElement("div");
+      row.className = "target-item" + (tg.locked ? " locked" : "");
+      row.innerHTML = `
+        <div>
+          <div class="target-title">${tg.emoji} ${tg.title}</div>
+          <div class="target-sub">${tg.sub} • Vincita potenziale: <strong>${potentialWin} Crediti</strong></div>
+        </div>
+        <button type="button" class="btn-blue" ${tg.locked || credits < selectedStake ? "disabled" : ""}>
+          ${tg.locked ? "Chiuso" : `Gioca ${selectedStake} CR`}
+        </button>
+      `;
+
+      const betBtn = row.querySelector("button");
+      if (!tg.locked) {
+        betBtn.addEventListener("click", () => {
+          if (credits < selectedStake) {
+            showToast("⚠️ Crediti insufficienti!");
+            return;
+          }
+          credits = Math.round((credits - selectedStake) * 10) / 10;
+          activeBets.unshift({
+            id: "BET_" + Date.now(),
+            playerName: player.name,
+            team: player.team,
+            targetTitle: `${tg.emoji} ${tg.title}`,
+            stake: selectedStake,
+            mult: tg.mult,
+            potentialWin,
+            status: "IN CORSO"
+          });
+          saveState();
+          openPlayerModal(player);
+          showToast(`🎟️ Giocati ${selectedStake} Crediti su ${player.name} (${tg.title})!`);
+        });
+      }
+
+      targetList.appendChild(row);
+    });
+
+    targetModal.classList.add("open");
+  }
 
   async function startPayPalCheckout(amountPair, euroPrice) {
     const msgEl = document.getElementById("paypalMessage");
@@ -1403,11 +1547,11 @@
     const pos = portfolioShares[key] || { qty: 0, avgPrice: price, playerName: player.name, team: player.team, league: player.league, face: player.face };
 
     if (pos.qty >= 10) {
-      showToast("⚠️ Max 10");
+      showToast("⚠️ Max 10 BitGoal per giocatore");
       return;
     }
     if (bitgoals < price) {
-      showToast(`⚠️ ${price} BitGoal`);
+      showToast(`⚠️ Servono ${price} BitGoal`);
       return;
     }
 
@@ -1420,7 +1564,7 @@
 
     saveState();
     if (currentPlayer) openPlayerModal(currentPlayer);
-    showToast(`📈 +1 ${player.name} (${price} BG)`);
+    showToast(`📈 +1 BitGoal ${player.name} (${price} BG)`);
   }
 
   function sellShare(player) {
@@ -1437,7 +1581,7 @@
 
     saveState();
     if (currentPlayer) openPlayerModal(currentPlayer);
-    showToast(`💰 -1 ${player.name} (+${price} BG)`);
+    showToast(`💰 -1 BitGoal ${player.name} (+${price} BG)`);
   }
 
   function buildChartSVG(history, isUp, compact = false) {
@@ -1481,433 +1625,705 @@
     { name: "Carlos Augusto", team: "Inter", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇧🇷", bg: "#1d4ed8" },
     { name: "Tomás Palacios", team: "Inter", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇦🇷", bg: "#1e3a8a" },
     { name: "Matteo Darmian", team: "Inter", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🔄", bg: "#1d4ed8" },
-    { name: "Leonardo Bovio", team: "Inter", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#1e3a8a" },
-    { name: "Leon Jakirović", team: "Inter", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇭🇷", bg: "#1d4ed8" },
-    { name: "Francesco Stante", team: "Inter", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#1e3a8a" },
     { name: "Nicolò Barella", team: "Inter", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🔋", bg: "#1d4ed8" },
     { name: "Hakan Çalhanoğlu", team: "Inter", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#1e3a8a" },
     { name: "Curtis Jones", team: "Inter", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#1d4ed8" },
     { name: "Piotr Zieliński", team: "Inter", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🇵🇱", bg: "#1e3a8a" },
     { name: "Petar Sučić", team: "Inter", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇭🇷", bg: "#1d4ed8" },
-    { name: "Aleksandar Stanković", team: "Inter", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#1e3a8a" },
     { name: "Henrikh Mkhitaryan", team: "Inter", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🧠", bg: "#1d4ed8" },
-    { name: "Luis Henrique", team: "Inter", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "💨", bg: "#1e3a8a" },
-    { name: "Kristjan Asllani", team: "Inter", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇦🇱", bg: "#1d4ed8" },
-    { name: "Andy Diouf", team: "Inter", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#1e3a8a" },
     { name: "Marcus Thuram", team: "Inter", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#1d4ed8" },
     { name: "Lautaro Martínez", team: "Inter", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "©️", bg: "#1e3a8a" },
     { name: "Ange-Yoan Bonny", team: "Inter", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💪🏾", bg: "#1d4ed8" },
     { name: "Francesco Pio Esposito", team: "Inter", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⚽", bg: "#1e3a8a" },
-    { name: "Matteo Lavelli", team: "Inter", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⚽", bg: "#1d4ed8" },
-    { name: "Mattia Mosconi", team: "Inter", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#1e3a8a" },
 
     { name: "Mike Maignan", team: "Milan", league: "Serie A", role: "POR", face: "👨🏾‍🦱", badge: "🧤", bg: "#991b1b" },
     { name: "Marco Sportiello", team: "Milan", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#7f1d1d" },
-    { name: "Lorenzo Torriani", team: "Milan", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#b91c1c" },
     { name: "Koni De Winter", team: "Milan", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#991b1b" },
     { name: "Mario Gila", team: "Milan", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "⚡", bg: "#7f1d1d" },
     { name: "Strahinja Pavlović", team: "Milan", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🧱", bg: "#b91c1c" },
     { name: "Matteo Gabbia", team: "Milan", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#991b1b" },
     { name: "Davide Bartesaghi", team: "Milan", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#7f1d1d" },
     { name: "Pervis Estupiñán", team: "Milan", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇪🇨", bg: "#b91c1c" },
-    { name: "Emerson Royal", team: "Milan", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#991b1b" },
-    { name: "Filippo Terracciano", team: "Milan", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🔄", bg: "#7f1d1d" },
-    { name: "Edoardo Vladimirov", team: "Milan", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#b91c1c" },
-    { name: "Amadou Diawara", team: "Milan", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#991b1b" },
     { name: "Luka Modrić", team: "Milan", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🎩", bg: "#7f1d1d" },
     { name: "Adrien Rabiot", team: "Milan", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🔋", bg: "#b91c1c" },
     { name: "Ardon Jashari", team: "Milan", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇨🇭", bg: "#991b1b" },
     { name: "Yunus Musah", team: "Milan", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇺🇸", bg: "#7f1d1d" },
     { name: "Ruben Loftus-Cheek", team: "Milan", league: "Serie A", role: "CEN", face: "👨🏾‍🦲", badge: "💪🏾", bg: "#b91c1c" },
-    { name: "Alexis Saelemaekers", team: "Milan", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇧🇪", bg: "#991b1b" },
-    { name: "Ismaël Bennacer", team: "Milan", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇩🇿", bg: "#7f1d1d" },
-    { name: "Tommaso Pobega", team: "Milan", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "⚡", bg: "#b91c1c" },
-    { name: "Christian Comotto", team: "Milan", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#991b1b" },
-    { name: "Omari Hutchinson", team: "Milan", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#7f1d1d" },
-    { name: "Alphadjo Cissé", team: "Milan", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔥", bg: "#b91c1c" },
-    { name: "Samuel Chukwueze", team: "Milan", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🌪️", bg: "#991b1b" },
     { name: "Christian Pulisic", team: "Milan", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚡", bg: "#7f1d1d" },
     { name: "Gonçalo Ramos", team: "Milan", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#b91c1c" },
     { name: "Francesco Camarda", team: "Milan", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#991b1b" },
-    { name: "Noah Okafor", team: "Milan", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇨🇭", bg: "#7f1d1d" },
-    { name: "Luka Jović", team: "Milan", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇷🇸", bg: "#b91c1c" },
+    { name: "Samuel Chukwueze", team: "Milan", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🌪️", bg: "#991b1b" },
 
     { name: "Guglielmo Vicario", team: "Juventus", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#334155" },
     { name: "Mattia Perin", team: "Juventus", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1e293b" },
-    { name: "Carlo Pinsoglio", team: "Juventus", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#334155" },
-    { name: "Kamil Grabara", team: "Juventus", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1e293b" },
-    { name: "Zeki Çelik", team: "Juventus", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇹🇷", bg: "#334155" },
     { name: "Gleison Bremer", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#1e293b" },
     { name: "Jhon Lucumí", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#334155" },
     { name: "Andrea Cambiaso", team: "Juventus", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🔄", bg: "#1e293b" },
     { name: "Pierre Kalulu", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#334155" },
     { name: "Federico Gatti", team: "Juventus", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "⚔️", bg: "#1e293b" },
-    { name: "Juan Cabal", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇨🇴", bg: "#334155" },
-    { name: "Jonas Rouhi", team: "Juventus", league: "Serie A", role: "DIF", face: "👦🏾", badge: "🇸🇪", bg: "#1e293b" },
-    { name: "Lloyd Kelly", team: "Juventus", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#334155" },
     { name: "Manuel Locatelli", team: "Juventus", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🧭", bg: "#1e293b" },
-    { name: "Pape Matar Sarr", team: "Juventus", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#334155" },
-    { name: "Weston McKennie", team: "Juventus", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇺🇸", bg: "#1e293b" },
     { name: "Teun Koopmeiners", team: "Juventus", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🎯", bg: "#334155" },
-    { name: "Douglas Luiz", team: "Juventus", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#1e293b" },
-    { name: "Nicolò Fagioli", team: "Juventus", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#334155" },
-    { name: "Arthur Melo", team: "Juventus", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#1e293b" },
     { name: "Khéphren Thuram", team: "Juventus", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#334155" },
-    { name: "Francisco Conceição", team: "Juventus", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💨", bg: "#1e293b" },
     { name: "Kenan Yıldız", team: "Juventus", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⭐", bg: "#334155" },
+    { name: "Francisco Conceição", team: "Juventus", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💨", bg: "#1e293b" },
     { name: "Randal Kolo Muani", team: "Juventus", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#1e293b" },
     { name: "Nick Woltemade", team: "Juventus", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🗼", bg: "#334155" },
-    { name: "Nicolás González", team: "Juventus", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇦🇷", bg: "#1e293b" },
-    { name: "Timothy Weah", team: "Juventus", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇺🇸", bg: "#334155" },
-    { name: "Samuel Mbangula", team: "Juventus", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#1e293b" },
-    { name: "Edon Zhegrova", team: "Juventus", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🪄", bg: "#334155" },
-    { name: "Kerim Alajbegović", team: "Juventus", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🌟", bg: "#1e293b" },
-    { name: "Jérémie Boga", team: "Juventus", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#334155" },
 
     { name: "Alex Meret", team: "Napoli", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0284c7" },
     { name: "Vanja Milinković-Savić", team: "Napoli", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0369a1" },
-    { name: "Nikita Contini", team: "Napoli", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0284c7" },
     { name: "Giovanni Di Lorenzo", team: "Napoli", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "©️", bg: "#0369a1" },
     { name: "Amir Rrahmani", team: "Napoli", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🧱", bg: "#0284c7" },
-    { name: "Benoît Badiashile", team: "Napoli", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#0369a1" },
     { name: "Sam Beukema", team: "Napoli", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇳🇱", bg: "#0284c7" },
     { name: "Mathías Olivera", team: "Napoli", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇺🇾", bg: "#0369a1" },
-    { name: "Leonardo Spinazzola", team: "Napoli", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "⚡", bg: "#0284c7" },
-    { name: "Rafa Marín", team: "Napoli", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇪🇸", bg: "#0369a1" },
-    { name: "Pasquale Mazzocchi", team: "Napoli", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🔄", bg: "#0284c7" },
-    { name: "Lorenzo Favasuli", team: "Napoli", league: "Serie A", role: "DIF", face: "👦🏻", badge: "⚡", bg: "#0369a1" },
-    { name: "Luca Marianucci", team: "Napoli", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#0284c7" },
     { name: "Kevin De Bruyne", team: "Napoli", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🪄", bg: "#0369a1" },
     { name: "Frank Anguissa", team: "Napoli", league: "Serie A", role: "CEN", face: "👨🏿‍🦱", badge: "🔋", bg: "#0284c7" },
     { name: "Stanislav Lobotka", team: "Napoli", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎛️", bg: "#0369a1" },
     { name: "Scott McTominay", team: "Napoli", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "💥", bg: "#0284c7" },
-    { name: "Billy Gilmour", team: "Napoli", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🎯", bg: "#0369a1" },
-    { name: "Matteo Politano", team: "Napoli", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
-    { name: "Michael Folorunsho", team: "Napoli", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "💪🏾", bg: "#0369a1" },
-    { name: "Jens Cajuste", team: "Napoli", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇸🇪", bg: "#0284c7" },
-    { name: "Antonio Vergara", team: "Napoli", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🎯", bg: "#0369a1" },
     { name: "David Neres", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🪄", bg: "#0284c7" },
     { name: "Rasmus Højlund", team: "Napoli", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🔥", bg: "#0369a1" },
     { name: "Lorenzo Lucca", team: "Napoli", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🗼", bg: "#0284c7" },
     { name: "Noa Lang", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#0369a1" },
-    { name: "Alisson Santos", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#0284c7" },
-    { name: "Giovanni Simeone", team: "Napoli", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#0369a1" },
-    { name: "Alessio Zerbin", team: "Napoli", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💨", bg: "#0284c7" },
-    { name: "Giovane Nascimento", team: "Napoli", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#0369a1" },
 
     { name: "Marco Carnesecchi", team: "Atalanta", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1d4ed8" },
-    { name: "Rui Patrício", team: "Atalanta", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1e40af" },
-    { name: "Francesco Rossi", team: "Atalanta", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1d4ed8" },
     { name: "Giorgio Scalvini", team: "Atalanta", league: "Serie A", role: "DIF", face: "👦🏻", badge: "⭐", bg: "#1e40af" },
     { name: "Isak Hien", team: "Atalanta", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇸🇪", bg: "#1d4ed8" },
-    { name: "Thomas Kristensen", team: "Atalanta", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇩🇰", bg: "#1e40af" },
     { name: "Raoul Bellanova", team: "Atalanta", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🚂", bg: "#1d4ed8" },
-    { name: "Davide Zappacosta", team: "Atalanta", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "⚡", bg: "#1e40af" },
-    { name: "Sead Kolašinac", team: "Atalanta", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "💪🏻", bg: "#1d4ed8" },
-    { name: "Ben Godfrey", team: "Atalanta", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", bg: "#1e40af" },
-    { name: "Rafael Tolói", team: "Atalanta", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "©️", bg: "#1d4ed8" },
-    { name: "Lorenzo Bernasconi", team: "Atalanta", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#1e40af" },
-    { name: "Odilon Kossounou", team: "Atalanta", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#1d4ed8" },
-    { name: "Franck Kessié", team: "Atalanta", league: "Serie A", role: "CEN", face: "👨🏿‍🦱", badge: "🔋", bg: "#1e40af" },
     { name: "Éderson", team: "Atalanta", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚙️", bg: "#1d4ed8" },
-    { name: "Mario Pašalić", team: "Atalanta", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🎯", bg: "#1e40af" },
     { name: "Lazar Samardžić", team: "Atalanta", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🪄", bg: "#1d4ed8" },
-    { name: "Gianluca Gaetano", team: "Atalanta", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "✨", bg: "#1e40af" },
-    { name: "Ibrahim Sulemana", team: "Atalanta", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇬🇭", bg: "#1d4ed8" },
-    { name: "Marco Brescianini", team: "Atalanta", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "⚡", bg: "#1e40af" },
-    { name: "Eljif Elmas", team: "Atalanta", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "⚡", bg: "#1d4ed8" },
-    { name: "Nicola Zalewski", team: "Atalanta", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇵🇱", bg: "#1e40af" },
     { name: "Charles De Ketelaere", team: "Atalanta", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🇧🇪", bg: "#1d4ed8" },
     { name: "Gianluca Scamacca", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "💥", bg: "#1e40af" },
-    { name: "Nikola Krstović", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "⚽", bg: "#1d4ed8" },
     { name: "Giacomo Raspadori", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#1e40af" },
-    { name: "Jonathan Rowe", team: "Atalanta", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#1d4ed8" },
-    { name: "Nicolò Zaniolo", team: "Atalanta", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#1e40af" },
-    { name: "Vanja Vlahović", team: "Atalanta", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🌟", bg: "#1d4ed8" },
-    { name: "Kamaldeen Sulemana", team: "Atalanta", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#1d4ed8" },
 
     { name: "Mile Svilar", team: "Roma", league: "Serie A", role: "POR", face: "👱🏻‍♂️", badge: "🧤", bg: "#9a3412" },
-    { name: "Mat Ryan", team: "Roma", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#7c2d12" },
-    { name: "Pierluigi Gollini", team: "Roma", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#9a3412" },
-    { name: "Giorgio De Marzi", team: "Roma", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#7c2d12" },
     { name: "Gianluca Mancini", team: "Roma", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "⚔️", bg: "#9a3412" },
     { name: "Evan Ndicka", team: "Roma", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#7c2d12" },
-    { name: "Mario Hermoso", team: "Roma", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#9a3412" },
-    { name: "Nahuel Molina", team: "Roma", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇦🇷", bg: "#7c2d12" },
-    { name: "Wesley", team: "Roma", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#9a3412" },
-    { name: "Saud Abdulhamid", team: "Roma", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇸🇦", bg: "#7c2d12" },
-    { name: "Buba Sangaré", team: "Roma", league: "Serie A", role: "DIF", face: "👦🏾", badge: "🌟", bg: "#9a3412" },
-    { name: "Devyne Rensch", team: "Roma", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#7c2d12" },
-    { name: "Edoardo Lulli", team: "Roma", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#9a3412" },
-    { name: "Daniele Ghilardi", team: "Roma", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🛡️", bg: "#7c2d12" },
-    { name: "Leonardo Balerdi", team: "Roma", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇦🇷", bg: "#9a3412" },
-    { name: "Konstantinos Koulierakis", team: "Roma", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇬🇷", bg: "#7c2d12" },
-    { name: "Bryan Cristante", team: "Roma", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#9a3412" },
     { name: "Manu Koné", team: "Roma", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#7c2d12" },
     { name: "Lorenzo Pellegrini", team: "Roma", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "©️", bg: "#9a3412" },
     { name: "Niccolò Pisilli", team: "Roma", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#7c2d12" },
-    { name: "Leandro Paredes", team: "Roma", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇦🇷", bg: "#9a3412" },
-    { name: "Enzo Le Fée", team: "Roma", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇫🇷", bg: "#7c2d12" },
-    { name: "Tommaso Baldanzi", team: "Roma", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🪄", bg: "#9a3412" },
-    { name: "Marten de Roon", team: "Roma", league: "Serie A", role: "CEN", face: "🧔🏻‍♂️", badge: "🔋", bg: "#7c2d12" },
     { name: "Paulo Dybala", team: "Roma", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎭", bg: "#9a3412" },
-    { name: "Donyell Malen", team: "Roma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#7c2d12" },
     { name: "Matías Soulé", team: "Roma", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#9a3412" },
-    { name: "Eldor Shomurodov", team: "Roma", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇺🇿", bg: "#7c2d12" },
-    { name: "Tammy Abraham", team: "Roma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🗼", bg: "#9a3412" },
-    { name: "Rodrigo Mora", team: "Roma", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇵🇹", bg: "#7c2d12" },
-    { name: "Santiago Castro", team: "Roma", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#9a3412" },
+    { name: "Donyell Malen", team: "Roma", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#7c2d12" },
 
     { name: "Christos Mandas", team: "Lazio", league: "Serie A", role: "POR", face: "🧑🏻", badge: "🧤", bg: "#0ea5e9" },
-    { name: "Alessio Furlanetto", team: "Lazio", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0284c7" },
-    { name: "Davide Renzetti", team: "Lazio", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#0ea5e9" },
-    { name: "Josip Šutalo", team: "Lazio", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇭🇷", bg: "#0284c7" },
-    { name: "Diogo Leite", team: "Lazio", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇵🇹", bg: "#0ea5e9" },
-    { name: "Alfonso Pedraza", team: "Lazio", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇪🇸", bg: "#0284c7" },
-    { name: "Adam Marušić", team: "Lazio", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#0ea5e9" },
-    { name: "Luca Pellegrini", team: "Lazio", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🛡️", bg: "#0284c7" },
-    { name: "Elseid Hysaj", team: "Lazio", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇦🇱", bg: "#0ea5e9" },
-    { name: "Samuel Gigot", team: "Lazio", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#0284c7" },
-    { name: "Rasmus Provstgaard", team: "Lazio", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇩🇰", bg: "#0ea5e9" },
-    { name: "Romano Floriani Mussolini", team: "Lazio", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🛡️", bg: "#0284c7" },
-    { name: "Manuel Lazzari", team: "Lazio", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "💨", bg: "#0ea5e9" },
-    { name: "Danilho Doekhi", team: "Lazio", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#0284c7" },
-    { name: "Filipe Bordon", team: "Lazio", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇧🇷", bg: "#0ea5e9" },
     { name: "Nuno Tavares", team: "Lazio", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🚀", bg: "#0284c7" },
     { name: "Davide Frattesi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "💥", bg: "#0ea5e9" },
     { name: "Nicolò Rovella", team: "Lazio", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#0284c7" },
-    { name: "Kenneth Taylor", team: "Lazio", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🇳🇱", bg: "#0ea5e9" },
-    { name: "Gaetano Castrovilli", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
-    { name: "Reda Belahyane", team: "Lazio", league: "Serie A", role: "CEN", face: "👦🏾", badge: "🇲🇦", bg: "#0ea5e9" },
-    { name: "Fisayo Dele-Bashiru", team: "Lazio", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "⚡", bg: "#0284c7" },
-    { name: "Danilo Cataldi", team: "Lazio", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
     { name: "Mattia Zaccagni", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "©️", bg: "#0ea5e9" },
     { name: "Albert Guðmundsson", team: "Lazio", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🪄", bg: "#0284c7" },
-    { name: "Andrea Pinamonti", team: "Lazio", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#0ea5e9" },
-    { name: "Gustav Isaksen", team: "Lazio", league: "Serie A", role: "ATT", face: "👦🏻", badge: "💨", bg: "#0284c7" },
-    { name: "Tijjani Noslin", team: "Lazio", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#0284c7" },
-    { name: "Loum Tchaouna", team: "Lazio", league: "Serie A", role: "ATT", face: "👦🏾", badge: "🇫🇷", bg: "#0ea5e9" },
-    { name: "Valentín Castellanos", team: "Lazio", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇦🇷", bg: "#0284c7" },
-    { name: "Matteo Cancellieri", team: "Lazio", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚡", bg: "#0284c7" },
 
     { name: "Jean Butez", team: "Como", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0284c7" },
-    { name: "Emil Audero", team: "Como", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0369a1" },
-    { name: "Mauro Vigorito", team: "Como", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#0284c7" },
-    { name: "Yan Couto", team: "Como", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#0369a1" },
-    { name: "Trevoh Chalobah", team: "Como", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#0284c7" },
-    { name: "Marc-Oliver Kempf", team: "Como", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🧱", bg: "#0369a1" },
-    { name: "Álex Valle", team: "Como", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇪🇸", bg: "#0284c7" },
-    { name: "Edoardo Goldaniga", team: "Como", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#0369a1" },
-    { name: "Ignace Van der Brempt", team: "Como", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇧🇪", bg: "#0284c7" },
-    { name: "Jacobo Ramón", team: "Como", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇪🇸", bg: "#0369a1" },
-    { name: "Kaiki", team: "Como", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#0284c7" },
-    { name: "Ivan Smolčić", team: "Como", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇭🇷", bg: "#0369a1" },
-    { name: "Willy Kambwala", team: "Como", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#0284c7" },
-    { name: "Alberto Dossena", team: "Como", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#0369a1" },
-    { name: "Máximo Perrone", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇦🇷", bg: "#0284c7" },
-    { name: "Lucas Da Cunha", team: "Como", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "©️", bg: "#0369a1" },
     { name: "Nico Paz", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🪄", bg: "#0284c7" },
     { name: "Martin Baturina", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🎯", bg: "#0369a1" },
-    { name: "Matthias Braunöder", team: "Como", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇦🇹", bg: "#0284c7" },
-    { name: "Yannik Engelhardt", team: "Como", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇩🇪", bg: "#0369a1" },
-    { name: "Luis Milla", team: "Como", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#0284c7" },
-    { name: "Samuele Ricci", team: "Como", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#0369a1" },
-    { name: "Maxence Caqueret", team: "Como", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇫🇷", bg: "#0284c7" },
     { name: "Assane Diao", team: "Como", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#0369a1" },
     { name: "Moise Kean", team: "Como", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#0284c7" },
-    { name: "Anastasios Douvikas", team: "Como", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "⚽", bg: "#0369a1" },
-    { name: "Ali Jasim", team: "Como", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇮🇶", bg: "#0284c7" },
-    { name: "Alieu Fadera", team: "Como", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#0369a1" },
-    { name: "Mattia Liberali", team: "Como", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🌟", bg: "#0284c7" },
-    { name: "Jesús Rodríguez", team: "Como", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇪🇸", bg: "#0369a1" },
-
-    { name: "Wladimiro Falcone", team: "Lecce", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#b45309" },
-    { name: "Christian Früchtl", team: "Lecce", league: "Serie A", role: "POR", face: "👱🏻‍♂️", badge: "🧤", bg: "#92400e" },
-    { name: "Jasper Samooja", team: "Lecce", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#b45309" },
-    { name: "Marco Bleve", team: "Lecce", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#92400e" },
-    { name: "Borna Borbei", team: "Lecce", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#b45309" },
-    { name: "Kialonda Gaspar", team: "Lecce", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#92400e" },
-    { name: "Antonino Gallo", team: "Lecce", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🎯", bg: "#b45309" },
-    { name: "Danilo Veiga", team: "Lecce", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇵🇹", bg: "#92400e" },
-    { name: "Gaby Jean", team: "Lecce", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇫🇷", bg: "#b45309" },
-    { name: "Matías Pérez", team: "Lecce", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#92400e" },
-    { name: "Corrie Ndaba", team: "Lecce", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#b45309" },
-    { name: "Tiago Gabriel", team: "Lecce", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇵🇹", bg: "#92400e" },
-    { name: "Lassana Coulibaly", team: "Lecce", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#b45309" },
-    { name: "Medon Berisha", team: "Lecce", league: "Serie A", role: "CEN", face: "👦🏻", badge: "⚡", bg: "#92400e" },
-    { name: "Youssef Maleh", team: "Lecce", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇲🇦", bg: "#b45309" },
-    { name: "Balthazar Pierret", team: "Lecce", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇫🇷", bg: "#92400e" },
-    { name: "Hamza Rafia", team: "Lecce", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇹🇳", bg: "#b45309" },
-    { name: "Oumar Ngom", team: "Lecce", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#92400e" },
-    { name: "Willem Geubbels", team: "Lecce", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚽", bg: "#b45309" },
-    { name: "Tete Morente", team: "Lecce", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇪🇸", bg: "#92400e" },
-    { name: "Nicola Sansone", team: "Lecce", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#b45309" },
-    { name: "Nikola Štulić", team: "Lecce", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇷🇸", bg: "#92400e" },
-    { name: "Bénie Traoré", team: "Lecce", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#b45309" },
 
     { name: "Łukasz Skorupski", team: "Bologna", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#991b1b" },
-    { name: "Federico Ravaglia", team: "Bologna", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#1e3a8a" },
-    { name: "Nicola Bagnolini", team: "Bologna", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#991b1b" },
-    { name: "Martin Vitík", team: "Bologna", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇨🇿", bg: "#1e3a8a" },
-    { name: "Nicolò Casale", team: "Bologna", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#991b1b" },
-    { name: "Arthur Theate", team: "Bologna", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇧🇪", bg: "#1e3a8a" },
-    { name: "Nadir Zortea", team: "Bologna", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "⚡", bg: "#991b1b" },
-    { name: "Rahim Alhassane", team: "Bologna", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "💨", bg: "#1e3a8a" },
-    { name: "Torbjørn Heggem", team: "Bologna", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇳🇴", bg: "#991b1b" },
-    { name: "Eivind Helland", team: "Bologna", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#1e3a8a" },
-    { name: "Matteo Darmian", team: "Bologna", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "⚽", bg: "#991b1b" },
-    { name: "Charalampos Lykogiannis", team: "Bologna", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇬🇷", bg: "#1e3a8a" },
-    { name: "Stefan Posch", team: "Bologna", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇦🇹", bg: "#991b1b" },
-    { name: "Nikola Moro", team: "Bologna", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇭🇷", bg: "#1e3a8a" },
-    { name: "Mikel Amondarain", team: "Bologna", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#991b1b" },
-    { name: "Marco Libra", team: "Bologna", league: "Serie A", role: "CEN", face: "👦🏻", badge: "✨", bg: "#1e3a8a" },
-    { name: "Michel Aebischer", team: "Bologna", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🇨🇭", bg: "#991b1b" },
-    { name: "Kacper Urbański", team: "Bologna", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇵🇱", bg: "#1e3a8a" },
     { name: "Giovanni Fabbian", team: "Bologna", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🎯", bg: "#991b1b" },
-    { name: "Federico Bernardeschi", team: "Bologna", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#1e3a8a" },
-    { name: "Samuel Mbangula", team: "Bologna", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#991b1b" },
-    { name: "Jens Odgaard", team: "Bologna", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🇩🇰", bg: "#1e3a8a" },
     { name: "Riccardo Orsolini", team: "Bologna", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#991b1b" },
-    { name: "Roberto Piccoli", team: "Bologna", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#1e3a8a" },
-    { name: "Nicolò Cambiaghi", team: "Bologna", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💨", bg: "#991b1b" },
-    { name: "Artem Dovbyk", team: "Bologna", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇺🇦", bg: "#1e3a8a" },
-    { name: "Benjamín Domínguez", team: "Bologna", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#991b1b" },
     { name: "Santiago Castro", team: "Bologna", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#1e3a8a" },
 
-    { name: "Filip Stanković", team: "Venezia", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#047857" },
-    { name: "Lorenzo Montipò", team: "Venezia", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#065f46" },
-    { name: "Redouane Halhal", team: "Venezia", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#047857" },
-    { name: "Matías Moreno", team: "Venezia", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇦🇷", bg: "#065f46" },
-    { name: "Juan Jesus", team: "Venezia", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#047857" },
-    { name: "Ridgeciano Haps", team: "Venezia", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#065f46" },
-    { name: "Joël Schingtienne", team: "Venezia", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🇧🇪", bg: "#047857" },
-    { name: "Armel Bella-Kotchap", team: "Venezia", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🧱", bg: "#065f46" },
-    { name: "Richie Sagrado", team: "Venezia", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🌟", bg: "#047857" },
-    { name: "Pasquale Mazzocchi", team: "Venezia", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🔄", bg: "#065f46" },
-    { name: "Ale Gomes", team: "Venezia", league: "Serie A", role: "DIF", face: "👦🏻", badge: "✨", bg: "#047857" },
-    { name: "Antonio Candela", team: "Venezia", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "⚡", bg: "#065f46" },
-    { name: "Antoine Hainaut", team: "Venezia", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇫🇷", bg: "#047857" },
-    { name: "Kike Pérez", team: "Venezia", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇪🇸", bg: "#065f46" },
-    { name: "Simon Sohm", team: "Venezia", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇨🇭", bg: "#047857" },
-    { name: "Gianluca Busio", team: "Venezia", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇺🇸", bg: "#065f46" },
-    { name: "Lamine Fanne", team: "Venezia", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#047857" },
-    { name: "Þórir Jóhann Helgason", team: "Venezia", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🇮🇸", bg: "#065f46" },
-    { name: "Toma Bašić", team: "Venezia", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇭🇷", bg: "#047857" },
-    { name: "Matteo Dagasso", team: "Venezia", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#065f46" },
-    { name: "Kornel Lisman", team: "Venezia", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇵🇱", bg: "#047857" },
-    { name: "Toni Fernández", team: "Venezia", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🇪🇸", bg: "#065f46" },
-    { name: "Hans Nicolussi Caviglia", team: "Venezia", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🎯", bg: "#047857" },
-    { name: "John Yeboah", team: "Venezia", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#065f46" },
-    { name: "Akor Adams", team: "Venezia", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🔥", bg: "#047857" },
-    { name: "Albion Rrahmani", team: "Venezia", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#065f46" },
-    { name: "Andrea Adorante", team: "Venezia", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#047857" },
-    { name: "Lion Lauberbach", team: "Venezia", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "🇩🇪", bg: "#065f46" },
-    { name: "Gaetano Oristanio", team: "Venezia", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🪄", bg: "#047857" },
-
-    { name: "Demba Thiam", team: "Monza", league: "Serie A", role: "POR", face: "👨🏾‍🦱", badge: "🧤", bg: "#dc2626" },
-    { name: "Semuel Pizzignacco", team: "Monza", league: "Serie A", role: "POR", face: "🧑🏻", badge: "🧤", bg: "#b91c1c" },
-    { name: "Arvid Brorsson", team: "Monza", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇸🇪", bg: "#dc2626" },
-    { name: "Lorenzo Lucchesi", team: "Monza", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#b91c1c" },
-    { name: "Andrea Carboni", team: "Monza", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🧱", bg: "#dc2626" },
-    { name: "Samuele Birindelli", team: "Monza", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "⚡", bg: "#b91c1c" },
-    { name: "Luca Ravanelli", team: "Monza", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#dc2626" },
-    { name: "Filippo Delli Carri", team: "Monza", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🧱", bg: "#b91c1c" },
-    { name: "Adam Bakoune", team: "Monza", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#dc2626" },
-    { name: "Samuele Capolupo", team: "Monza", league: "Serie A", role: "DIF", face: "👦🏻", badge: "✨", bg: "#b91c1c" },
-    { name: "Jan Ziółkowski", team: "Monza", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇵🇱", bg: "#dc2626" },
-    { name: "Saba Goglichidze", team: "Monza", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🇬🇪", bg: "#b91c1c" },
-    { name: "Hernani", team: "Monza", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇧🇷", bg: "#dc2626" },
-    { name: "Matteo Pessina", team: "Monza", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "©️", bg: "#b91c1c" },
-    { name: "Andrea Colpani", team: "Monza", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🎯", bg: "#dc2626" },
-    { name: "Pedro Obiang", team: "Monza", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#b91c1c" },
-    { name: "Leonardo Colombo", team: "Monza", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#dc2626" },
-    { name: "Michael Folorunsho", team: "Monza", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "💪🏾", bg: "#b91c1c" },
-    { name: "Paulo Azzi", team: "Monza", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#dc2626" },
-    { name: "Andrea Petagna", team: "Monza", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "💪🏻", bg: "#b91c1c" },
-    { name: "Dany Mota", team: "Monza", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🔥", bg: "#dc2626" },
-    { name: "Mirko Marić", team: "Monza", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🇭🇷", bg: "#b91c1c" },
-    { name: "Keita Baldé", team: "Monza", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#dc2626" },
-    { name: "Agustín Álvarez", team: "Monza", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇺🇾", bg: "#b91c1c" },
-    { name: "Patrick Ciurria", team: "Monza", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#dc2626" },
-    { name: "Gustavo Varela", team: "Monza", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🔥", bg: "#b91c1c" },
-    { name: "Cyril Ngonge", team: "Monza", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "⚡", bg: "#dc2626" },
-
-    { name: "Lorenzo Palmisani", team: "Frosinone", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#ca8a04" },
-    { name: "Eldin Lolic", team: "Frosinone", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#1d4ed8" },
-    { name: "Matteo Pisseri", team: "Frosinone", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#ca8a04" },
-    { name: "Anthony Oyono", team: "Frosinone", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#1d4ed8" },
-    { name: "Ilario Monterisi", team: "Frosinone", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🛡️", bg: "#ca8a04" },
-    { name: "Gabriele Calvani", team: "Frosinone", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🧱", bg: "#1d4ed8" },
-    { name: "Gabriele Bracaglia", team: "Frosinone", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🌟", bg: "#ca8a04" },
-    { name: "Giorgio Cittadini", team: "Frosinone", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🛡️", bg: "#1d4ed8" },
-    { name: "Riccardo Marchizza", team: "Frosinone", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "©️", bg: "#ca8a04" },
-    { name: "Jacopo Gelli", team: "Frosinone", league: "Serie A", role: "DIF", face: "👦🏻", badge: "✨", bg: "#1d4ed8" },
-    { name: "Niccolò Corrado", team: "Frosinone", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🎯", bg: "#ca8a04" },
-    { name: "Jérémy Oyono", team: "Frosinone", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "💨", bg: "#1d4ed8" },
-    { name: "Nadir Zortea", team: "Frosinone", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "⚡", bg: "#ca8a04" },
-    { name: "Kevin Akpoguma", team: "Frosinone", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#1d4ed8" },
-    { name: "Giacomo Calò", team: "Frosinone", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#ca8a04" },
-    { name: "Īlias Koutsoupias", team: "Frosinone", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🇬🇷", bg: "#1d4ed8" },
-    { name: "Matteo Cichella", team: "Frosinone", league: "Serie A", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#ca8a04" },
-    { name: "Filippo Grosso", team: "Frosinone", league: "Serie A", role: "CEN", face: "👦🏻", badge: "✨", bg: "#1d4ed8" },
-    { name: "Ben Lhassine Kone", team: "Frosinone", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🔋", bg: "#ca8a04" },
-    { name: "Florian Grillitsch", team: "Frosinone", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇦🇹", bg: "#1d4ed8" },
-    { name: "Jonathan Schmid", team: "Frosinone", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇫🇷", bg: "#ca8a04" },
-    { name: "Farès Ghedjemis", team: "Frosinone", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "💨", bg: "#1d4ed8" },
-    { name: "Antonio Raimondo", team: "Frosinone", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⚽", bg: "#ca8a04" },
-    { name: "Giorgi Kvernadze", team: "Frosinone", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇬🇪", bg: "#1d4ed8" },
-    { name: "Francesco Gelli", team: "Frosinone", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🔥", bg: "#ca8a04" },
-    { name: "Massimo Zilli", team: "Frosinone", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🎯", bg: "#1d4ed8" },
-    { name: "Edoardo Vergani", team: "Frosinone", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#ca8a04" },
-    { name: "Oliver Bobcek", team: "Frosinone", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🔥", bg: "#1d4ed8" },
-    { name: "Daniel Bîrligea", team: "Frosinone", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🇷🇴", bg: "#ca8a04" },
-
     { name: "David de Gea", team: "Fiorentina", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#5b21b6" },
-    { name: "Pietro Terracciano", team: "Fiorentina", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#6d28d9" },
-    { name: "Tommaso Martinelli", team: "Fiorentina", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#5b21b6" },
-    { name: "Dodô", team: "Fiorentina", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "⚡", bg: "#6d28d9" },
     { name: "Pietro Comuzzo", team: "Fiorentina", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🛡️", bg: "#5b21b6" },
-    { name: "Luca Ranieri", team: "Fiorentina", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "©️", bg: "#6d28d9" },
-    { name: "Robin Gosens", team: "Fiorentina", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🚂", bg: "#5b21b6" },
-    { name: "Marin Pongračić", team: "Fiorentina", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇭🇷", bg: "#6d28d9" },
-    { name: "Matías Moreno", team: "Fiorentina", league: "Serie A", role: "DIF", face: "👦🏻", badge: "🇦🇷", bg: "#5b21b6" },
-    { name: "Nicolò Fagioli", team: "Fiorentina", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🧠", bg: "#6d28d9" },
-    { name: "Rolando Mandragora", team: "Fiorentina", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "💣", bg: "#5b21b6" },
-    { name: "Yacine Adli", team: "Fiorentina", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🪄", bg: "#6d28d9" },
-    { name: "Amir Richardson", team: "Fiorentina", league: "Serie A", role: "CEN", face: "👨🏾‍🦱", badge: "🇲🇦", bg: "#5b21b6" },
-    { name: "Edoardo Bove", team: "Fiorentina", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🔥", bg: "#6d28d9" },
-    { name: "Moise Kean", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👨🏿‍🦱", badge: "🕺🏿", bg: "#5b21b6" },
-    { name: "Albert Guðmundsson", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "❄️", bg: "#6d28d9" },
     { name: "Franco Mastantuono", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🇦🇷", bg: "#5b21b6" },
-    { name: "Mateo Pellegrino", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#6d28d9" },
-    { name: "Lucas Beltrán", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👦🏻", badge: "🎯", bg: "#5b21b6" },
-    { name: "Riccardo Sottil", team: "Fiorentina", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "💨", bg: "#5b21b6" },
-    { name: "Christian Kouamé", team: "Fiorentina", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇨🇮", bg: "#6d28d9" },
-    { name: "Roberto Piccoli", team: "Fiorentina", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "⚽", bg: "#5b21b6" },
-
-    { name: "Nicola Leali", team: "Genoa", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#7f1d1d" },
-    { name: "Daniele Sommariva", team: "Genoa", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#991b1b" },
-    { name: "Franz Stolz", team: "Genoa", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#7f1d1d" },
-    { name: "Johan Vásquez", team: "Genoa", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🇲🇽", bg: "#991b1b" },
-    { name: "Koni De Winter", team: "Genoa", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🛡️", bg: "#7f1d1d" },
-    { name: "Aarón Martín", team: "Genoa", league: "Serie A", role: "DIF", face: "🧑🏻", badge: "🎯", bg: "#991b1b" },
-    { name: "Mattia Bani", team: "Genoa", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "©️", bg: "#7f1d1d" },
-    { name: "Alessandro Vogliacco", team: "Genoa", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🛡️", bg: "#991b1b" },
-    { name: "Stefano Sabelli", team: "Genoa", league: "Serie A", role: "DIF", face: "🧔🏻", badge: "🔄", bg: "#7f1d1d" },
-    { name: "Emil Holm", team: "Genoa", league: "Serie A", role: "DIF", face: "👱🏻‍♂️", badge: "🇸🇪", bg: "#991b1b" },
+    { name: "Wladimiro Falcone", team: "Lecce", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#b45309" },
+    { name: "Filip Stanković", team: "Venezia", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#047857" },
+    { name: "Andrea Colpani", team: "Monza", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "🎯", bg: "#dc2626" },
+    { name: "Antonio Raimondo", team: "Frosinone", league: "Serie A", role: "ATT", face: "👦🏻", badge: "⚽", bg: "#ca8a04" },
     { name: "Morten Frendrup", team: "Genoa", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🔋", bg: "#7f1d1d" },
-    { name: "Milan Badelj", team: "Genoa", league: "Serie A", role: "CEN", face: "🧔🏻‍♂️", badge: "🧭", bg: "#991b1b" },
-    { name: "Fabio Miretti", team: "Genoa", league: "Serie A", role: "CEN", face: "👦🏻", badge: "✨", bg: "#7f1d1d" },
-    { name: "Emil Bohinen", team: "Genoa", league: "Serie A", role: "CEN", face: "👱🏻‍♂️", badge: "🇳🇴", bg: "#991b1b" },
-    { name: "Gastón Pereiro", team: "Genoa", league: "Serie A", role: "CEN", face: "🧔🏻", badge: "🇺🇾", bg: "#7f1d1d" },
-    { name: "Patrizio Masini", team: "Genoa", league: "Serie A", role: "CEN", face: "🧑🏻", badge: "⚡", bg: "#991b1b" },
-    { name: "Milutin Osmajić", team: "Genoa", league: "Serie A", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#7f1d1d" },
-    { name: "Lorenzo Colombo", team: "Genoa", league: "Serie A", role: "ATT", face: "👱🏻‍♂️", badge: "⚽", bg: "#991b1b" },
-    { name: "Jeff Ekhator", team: "Genoa", league: "Serie A", role: "ATT", face: "👦🏾", badge: "🌟", bg: "#7f1d1d" },
-    { name: "Caleb Ekuban", team: "Genoa", league: "Serie A", role: "ATT", face: "👨🏾‍🦱", badge: "🇬🇭", bg: "#991b1b" },
-    { name: "Vitinha", team: "Genoa", league: "Serie A", role: "ATT", face: "🧑🏻", badge: "🇵🇹", bg: "#7f1d1d" },
+    { name: "Yerry Mina", team: "Cagliari", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🗼", bg: "#881337" },
 
-    { name: "Simone Scuffet", team: "Cagliari", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#881337" },
-    { name: "Alen Sherri", team: "Cagliari", league: "Serie A", role: "POR", face: "🧔🏻", badge: "🧤", bg: "#9f1239" },
-    { name: "Giuseppe Cioci", team: "Cagliari", league: "Serie A", role: "POR", face: "👦🏻", badge: "🧤", bg: "#881337" },
-    { name: "Yerry Mina", team: "Cagliari", league: "Serie A", role: "DIF", face: "👨🏾‍🦱", badge: "🗼",
+    // --- SERIE B / SERIE C / UNDER 23 / PRIMAVERA ---
+    { name: "Matteo Brunori", team: "Palermo", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "⚽", bg: "#be185d" },
+    { name: "Sebastiano Desplanches", team: "Palermo", league: "Serie B", role: "POR", face: "👦🏻", badge: "🧤", bg: "#9d174d" },
+    { name: "Domenico Berardi", team: "Sassuolo", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#15803d" },
+    { name: "Kristian Thorstvedt", team: "Sassuolo", league: "Serie B", role: "CEN", face: "👱🏻‍♂️", badge: "🇳🇴", bg: "#166534" },
+    { name: "Salvatore Esposito", team: "Spezia", league: "Serie B", role: "CEN", face: "🧔🏻", badge: "🎯", bg: "#334155" },
+    { name: "Matteo Tramoni", team: "Pisa", league: "Serie B", role: "ATT", face: "🧑🏻", badge: "⚡", bg: "#1d4ed8" },
+    { name: "Gennaro Tutino", team: "Sampdoria", league: "Serie B", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#1e40af" },
+    { name: "Franco Vázquez", team: "Cremonese", league: "Serie B", role: "CEN", face: "🧔🏻", badge: "🪄", bg: "#991b1b" },
+
+    { name: "Facundo Lescano", team: "Trapani", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "⚽", bg: "#7f1d1d" },
+    { name: "Roberto Inglese", team: "Catania", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🔥", bg: "#0284c7" },
+    { name: "Claudio Morra", team: "Vicenza", league: "Serie C", role: "ATT", face: "🧔🏻", badge: "🎯", bg: "#b91c1c" },
+    { name: "Emanuele Cicerelli", team: "Ternana", league: "Serie C", role: "ATT", face: "🧑🏻", badge: "⚡", bg: "#15803d" },
+
+    { name: "Vasilije Adžić", team: "Juventus Next Gen", league: "Under 23", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#1e293b" },
+    { name: "Simone Pafundi", team: "Juventus Next Gen", league: "Under 23", role: "ATT", face: "👦🏻", badge: "🪄", bg: "#334155" },
+    { name: "Kevin Zeroli", team: "Milan Futuro", league: "Under 23", role: "CEN", face: "👦🏾", badge: "©️", bg: "#991b1b" },
+    { name: "Alex Jiménez", team: "Milan Futuro", league: "Under 23", role: "DIF", face: "👦🏻", badge: "⚡", bg: "#7f1d1d" },
+    { name: "Vanja Vlahović U23", team: "Atalanta U23", league: "Under 23", role: "ATT", face: "👦🏻", badge: "🔥", bg: "#1d4ed8" },
+
+    { name: "Thomas Berenbruch", team: "Inter Primavera", league: "Primavera", role: "CEN", face: "👦🏻", badge: "🌟", bg: "#1d4ed8" },
+    { name: "Matteo Cocchi", team: "Inter Primavera", league: "Primavera", role: "DIF", face: "👦🏻", badge: "🚀", bg: "#1e3a8a" },
+    { name: "Mattia Mannini", team: "Roma Primavera", league: "Primavera", role: "CEN", face: "👦🏻", badge: "⚡", bg: "#9a3412" },
+    { name: "Lorenzo Venturino", team: "Genoa Primavera", league: "Primavera", role: "ATT", face: "👦🏻", badge: "✨", bg: "#7f1d1d" }
+  ];
+
+  document.getElementById("rosterCounter").textContent = `(${PLAYERS.length})`;
+
+  // --- FUNZIONI AMICI & SFIDA GIOCATORE VS GIOCATORE ---
+  function getPlayerByKey(key) {
+    return PLAYERS.find(p => playerKey(p) === key) || PLAYERS[0];
+  }
+
+  function populateDuelSelectors() {
+    const friendSel = document.getElementById("duelFriendSelect");
+    const myPlayerSel = document.getElementById("duelMyPlayerSelect");
+    const friendPlayerSel = document.getElementById("duelFriendPlayerSelect");
+    const goalSel = document.getElementById("duelGoalSelect");
+
+    const prevFriend = friendSel.value;
+    const prevMyPlayer = myPlayerSel.value;
+    const prevFriendPlayer = friendPlayerSel.value;
+    const prevGoal = goalSel.value;
+
+    // 1. Popola amici
+    friendSel.innerHTML = "";
+    if (friendsList.length === 0) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "Nessun amico collegato (aggiungine uno sopra)";
+      friendSel.appendChild(opt);
+    } else {
+      friendsList.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f.code;
+        opt.textContent = `${f.avatar || "👤"} ${f.name} [${f.code}] — ${f.credits} CR`;
+        friendSel.appendChild(opt);
+      });
+      if (prevFriend && friendsList.some(f => f.code === prevFriend)) {
+        friendSel.value = prevFriend;
+      }
+    }
+
+    // 2. Popola tutti i giocatori selezionabili (tuo giocatore e giocatore dell'amico)
+    const sortedPlayers = [...PLAYERS].sort((a, b) => a.name.localeCompare(b.name));
+    myPlayerSel.innerHTML = "";
+    friendPlayerSel.innerHTML = "";
+
+    sortedPlayers.forEach((p, idx) => {
+      const st = ensurePlayerStats(p);
+      const k = playerKey(p);
+      const label = `${p.face} ${p.name} (${p.team} • ${p.role} • ${st.sharePrice} BG)`;
+
+      const opt1 = document.createElement("option");
+      opt1.value = k;
+      opt1.textContent = label;
+      myPlayerSel.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = k;
+      opt2.textContent = label;
+      friendPlayerSel.appendChild(opt2);
+
+      if (idx === 1 && !prevFriendPlayer) {
+        friendPlayerSel.value = k;
+      }
+    });
+
+    if (prevMyPlayer && sortedPlayers.some(p => playerKey(p) === prevMyPlayer)) {
+      myPlayerSel.value = prevMyPlayer;
+    }
+    if (prevFriendPlayer && sortedPlayers.some(p => playerKey(p) === prevFriendPlayer)) {
+      friendPlayerSel.value = prevFriendPlayer;
+    }
+
+    // 3. Popola obiettivi
+    goalSel.innerHTML = "";
+    DUEL_GOALS.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = g.id;
+      opt.textContent = `${g.emoji} ${g.label} (Quota improbabilità ${g.improbabilityMult.toFixed(2)}x)`;
+      goalSel.appendChild(opt);
+    });
+    if (prevGoal && DUEL_GOALS.some(g => g.id === prevGoal)) {
+      goalSel.value = prevGoal;
+    }
+
+    updateDuelPreview();
+  }
+
+  function updateDuelPreview() {
+    const previewBox = document.getElementById("duelPreviewBox");
+    const friendCode = document.getElementById("duelFriendSelect").value;
+    const friend = friendsList.find(f => f.code === friendCode);
+    const myP = getPlayerByKey(document.getElementById("duelMyPlayerSelect").value);
+    const frP = getPlayerByKey(document.getElementById("duelFriendPlayerSelect").value);
+    const goal = DUEL_GOALS.find(g => g.id === document.getElementById("duelGoalSelect").value) || DUEL_GOALS[0];
+    const myStake = Math.max(1, Number(document.getElementById("duelStakeInput").value) || 5);
+    const frStake = Math.max(1, Number(document.getElementById("duelFriendStakeInput").value) || 5);
+
+    const winPayout = Math.round((myStake * goal.improbabilityMult + frStake) * 10) / 10;
+
+    if (!friend) {
+      previewBox.innerHTML = `⚠️ Aggiungi o accetta almeno un amico qui sopra per avviare la sfida immediata.`;
+      return;
+    }
+
+    previewBox.innerHTML = `
+      ⚔️ <strong>${myP.name}</strong> (tuo) vs <strong>${frP.name}</strong> (${friend.name})<br/>
+      🎯 Obiettivo comune: <strong>${goal.emoji} ${goal.label}</strong> • Quota improbabilità: <strong>${goal.improbabilityMult.toFixed(2)}x</strong><br/>
+      🎟️ Se vinci tu: incassi <strong>${winPayout} Crediti</strong> (tua quota ${Math.round(myStake * goal.improbabilityMult * 10) / 10} CR + <strong>${frStake} Crediti sottratti automaticamente a ${friend.name}</strong>).<br/>
+      💸 Se vince ${friend.name}: i tuoi <strong>${myStake} Crediti</strong> vengono assegnati automaticamente a ${friend.name}.
+    `;
+  }
+
+  ["duelFriendSelect", "duelMyPlayerSelect", "duelFriendPlayerSelect", "duelGoalSelect", "duelStakeInput", "duelFriendStakeInput"].forEach(id => {
+    document.getElementById(id).addEventListener("change", updateDuelPreview);
+    document.getElementById(id).addEventListener("input", updateDuelPreview);
+  });
+
+  document.getElementById("copyMyCodeBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(myFriendCode);
+      showToast(`📋 Codice copiato: ${myFriendCode}`);
+    } catch (_) {
+      showToast(`📋 Il tuo codice: ${myFriendCode}`);
+    }
+  });
+
+  document.getElementById("sendFriendReqBtn").addEventListener("click", () => {
+    const input = document.getElementById("friendSearchInput");
+    const rawCode = input.value.trim().toUpperCase();
+    if (!rawCode) {
+      showToast("⚠️ Inserisci un codice amico (es. TS-9104-MI).");
+      return;
+    }
+    if (rawCode === myFriendCode) {
+      showToast("⚠️ Non puoi aggiungere il tuo stesso codice.");
+      return;
+    }
+    if (friendsList.some(f => f.code === rawCode)) {
+      showToast("✅ Questo amico è già nella tua lista!");
+      return;
+    }
+
+    // Se è nella directory o segue il formato TS-XXXX-XX, l'amico riceve e accetta subito per giocare immediatamente
+    let userObj = DIRECTORY_USERS[rawCode];
+    if (!userObj) {
+      if (!/^TS-\d{4}-[A-Z]{2}$/.test(rawCode)) {
+        showToast("⚠️ Formato codice non valido. Usa TS-XXXX-XX (es. TS-9104-MI).");
+        return;
+      }
+      userObj = {
+        code: rawCode,
+        name: `Amico ${rawCode.slice(3, 7)}`,
+        avatar: "⚽",
+        credits: 50
+      };
+    }
+
+    friendsList.push({ ...userObj });
+    incomingFriendRequests = incomingFriendRequests.filter(r => r.code !== rawCode);
+    sentFriendRequests = sentFriendRequests.filter(c => c !== rawCode);
+    input.value = "";
+    saveState();
+    showToast(`🤝 Richiesta ricevuta e accettata da ${userObj.name}! Potete giocare subito!`);
+  });
+
+  function settleDuel(duel, winnerSide) {
+    if (duel.status === "CONCLUSA") return;
+    duel.status = "CONCLUSA";
+    duel.winnerSide = winnerSide;
+
+    const friendObj = friendsList.find(f => f.code === duel.friendCode);
+
+    if (winnerSide === "ME") {
+      // L'amico perde: gli vengono sottratti automaticamente i Crediti e accreditati a te + quota improbabilità
+      if (friendObj) {
+        friendObj.credits = Math.max(0, Math.round((friendObj.credits - duel.friendStake) * 10) / 10);
+      }
+      const totalWon = Math.round((duel.myStake * duel.mult + duel.friendStake) * 10) / 10;
+      credits = Math.round((credits + totalWon) * 10) / 10;
+      duel.resultText = `🏆 HAI VINTO! +${totalWon} Crediti (${duel.friendStake} CR sottratti a ${duel.friendName})`;
+      showToast(`🏆 Vittoria! +${totalWon} Crediti (${duel.friendStake} CR presi da ${duel.friendName})!`);
+    } else {
+      // Tu perdi: i tuoi Crediti puntati vanno automaticamente all'amico
+      if (friendObj) {
+        friendObj.credits = Math.round((friendObj.credits + duel.myStake) * 10) / 10;
+      }
+      duel.resultText = `❌ HA VINTO ${duel.friendName}! I tuoi ${duel.myStake} Crediti sono stati trasferiti a ${duel.friendName}`;
+      showToast(`❌ Ha vinto ${duel.friendName}! ${duel.myStake} Crediti trasferiti all'amico.`);
+    }
+  }
+
+  function advanceActiveDuels(silent = false) {
+    let changed = false;
+    playerDuels.forEach(duel => {
+      if (duel.status !== "IN CORSO") return;
+      changed = true;
+      const myGain = Math.random() < 0.58 ? 1 : 0;
+      const frGain = Math.random() < 0.54 ? 1 : 0;
+      duel.myProgress += myGain;
+      duel.friendProgress += frGain;
+
+      if (duel.myProgress >= duel.stepsNeeded && duel.myProgress >= duel.friendProgress) {
+        settleDuel(duel, "ME");
+      } else if (duel.friendProgress >= duel.stepsNeeded) {
+        settleDuel(duel, "FRIEND");
+      }
+    });
+    if (changed && !silent) {
+      saveState();
+    }
+  }
+
+  document.getElementById("startDuelBtn").addEventListener("click", () => {
+    const friendCode = document.getElementById("duelFriendSelect").value;
+    const friend = friendsList.find(f => f.code === friendCode);
+    if (!friend) {
+      showToast("⚠️ Seleziona o aggiungi prima un amico!");
+      return;
+    }
+
+    const myPlayerKey = document.getElementById("duelMyPlayerSelect").value;
+    const friendPlayerKey = document.getElementById("duelFriendPlayerSelect").value;
+    if (!myPlayerKey || !friendPlayerKey) {
+      showToast("⚠️ Seleziona entrambi i giocatori!");
+      return;
+    }
+
+    const myP = getPlayerByKey(myPlayerKey);
+    const frP = getPlayerByKey(friendPlayerKey);
+    const goal = DUEL_GOALS.find(g => g.id === document.getElementById("duelGoalSelect").value) || DUEL_GOALS[0];
+    const myStake = Math.max(1, Number(document.getElementById("duelStakeInput").value) || 5);
+    const friendStake = Math.max(1, Number(document.getElementById("duelFriendStakeInput").value) || 5);
+
+    if (credits < myStake) {
+      showToast(`⚠️ Non hai abbastanza Crediti (servono ${myStake} CR).`);
+      return;
+    }
+    if (friend.credits < friendStake) {
+      showToast(`⚠️ ${friend.name} ha solo ${friend.credits} Crediti disponibili.`);
+      return;
+    }
+
+    // Scala la tua puntata all'avvio della sfida
+    credits = Math.round((credits - myStake) * 10) / 10;
+
+    const newDuel = {
+      id: "DUEL_" + Date.now(),
+      friendCode: friend.code,
+      friendName: friend.name,
+      myPlayerName: myP.name,
+      myPlayerTeam: myP.team,
+      friendPlayerName: frP.name,
+      friendPlayerTeam: frP.team,
+      goalLabel: `${goal.emoji} ${goal.label}`,
+      mult: goal.improbabilityMult,
+      stepsNeeded: goal.stepsNeeded,
+      myProgress: 0,
+      friendProgress: 0,
+      myStake,
+      friendStake,
+      status: "IN CORSO",
+      resultText: ""
+    };
+
+    playerDuels.unshift(newDuel);
+    saveState();
+    showToast(`⚔️ Sfida inviata e accettata da ${friend.name}! ${myP.name} vs ${frP.name} LIVE!`);
+  });
+
+  document.getElementById("simulateDuelTickBtn").addEventListener("click", () => {
+    const hasActive = playerDuels.some(d => d.status === "IN CORSO");
+    if (!hasActive) {
+      showToast("ℹ️ Nessuna sfida attiva al momento. Avviane una qui sopra!");
+      return;
+    }
+    advanceActiveDuels(false);
+  });
+
+  function renderFriendsUI() {
+    document.getElementById("myFriendCodeDisplay").textContent = myFriendCode;
+    document.getElementById("friendsCount").textContent = friendsList.length;
+
+    // Richieste in arrivo
+    const reqBox = document.getElementById("friendRequestsBox");
+    if (incomingFriendRequests.length === 0) {
+      reqBox.innerHTML = `<span style="color:var(--muted);">Nessuna richiesta in sospeso.</span>`;
+    } else {
+      reqBox.innerHTML = incomingFriendRequests.map(req => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--card-2); padding:6px 10px; border-radius:8px; margin-top:4px;">
+          <span>📩 Richiesta da <strong>${req.name}</strong> (${req.code})</span>
+          <button type="button" class="btn-green" data-accept-code="${req.code}" style="padding:4px 9px; font-size:0.76rem;">✅ Accetta</button>
+        </div>
+      `).join("");
+
+      reqBox.querySelectorAll("[data-accept-code]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.acceptCode;
+          const found = incomingFriendRequests.find(r => r.code === code);
+          if (found && !friendsList.some(f => f.code === code)) {
+            friendsList.push({ ...found, credits: found.credits || 50 });
+          }
+          incomingFriendRequests = incomingFriendRequests.filter(r => r.code !== code);
+          saveState();
+          showToast(`🤝 Amicizia accettata con ${found ? found.name : code}!`);
+        });
+      });
+    }
+
+    // Lista amici collegati
+    const listBox = document.getElementById("friendsListBox");
+    if (friendsList.length === 0) {
+      listBox.innerHTML = `<span style="font-size:0.82rem; color:var(--muted);">Nessun amico collegato.</span>`;
+    } else {
+      listBox.innerHTML = friendsList.map(f => `
+        <div class="friend-chip">
+          <span>${f.avatar || "👤"} <strong>${f.name}</strong></span>
+          <span style="color:var(--muted); font-size:0.75rem;">${f.code}</span>
+          <span class="badge badge-share">🎟️ ${f.credits} CR</span>
+        </div>
+      `).join("");
+    }
+
+    populateDuelSelectors();
+
+    // Storico sfide
+    document.getElementById("duelsCount").textContent = playerDuels.length;
+    const duelsBox = document.getElementById("duelsHistoryBox");
+    if (playerDuels.length === 0) {
+      duelsBox.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">Nessuna sfida avviata. Seleziona amico, i due giocatori e clicca "Invia Richiesta & Gioca Subito".</div>`;
+    } else {
+      duelsBox.innerHTML = playerDuels.map(d => `
+        <div class="bet-row">
+          <div>
+            <strong>⚔️ ${d.myPlayerName}</strong> (Tu: ${d.myProgress}/${d.stepsNeeded}) vs <strong>${d.friendPlayerName}</strong> (${d.friendName}: ${d.friendProgress}/${d.stepsNeeded})<br/>
+            <span style="font-size:0.78rem; color:var(--muted);">
+              Obiettivo: ${d.goalLabel} (${d.mult}x) • Tua puntata: ${d.myStake} CR • Amico: ${d.friendStake} CR
+            </span>
+            ${d.resultText ? `<div style="margin-top:4px; font-weight:700; color:${d.winnerSide === "ME" ? "#86efac" : "#fca5a5"};">${d.resultText}</div>` : ""}
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${d.status === "IN CORSO" ? `
+              <button type="button" class="btn-green" data-win-duel="${d.id}" style="padding:5px 9px; font-size:0.76rem;">⚡ Gioca Ora</button>
+            ` : `<span class="badge">${d.status}</span>`}
+          </div>
+        </div>
+      `).join("");
+
+      duelsBox.querySelectorAll("[data-win-duel]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const duel = playerDuels.find(x => x.id === btn.dataset.winDuel);
+          if (!duel || duel.status !== "IN CORSO") return;
+          duel.myProgress += 1;
+          duel.friendProgress += Math.random() < 0.45 ? 1 : 0;
+          if (duel.myProgress >= duel.stepsNeeded && duel.myProgress >= duel.friendProgress) {
+            settleDuel(duel, "ME");
+          } else if (duel.friendProgress >= duel.stepsNeeded) {
+            settleDuel(duel, "FRIEND");
+          } else {
+            showToast(`⚡ Azione live! ${duel.myPlayerName} ${duel.myProgress}/${duel.stepsNeeded} — ${duel.friendPlayerName} ${duel.friendProgress}/${duel.stepsNeeded}`);
+          }
+          saveState();
+        });
+      });
+    }
+  }
+
+  // --- FILTRI & RENDERING GIOCATORI ---
+  function populateTeamFilter() {
+    const teamSel = document.getElementById("teamFilter");
+    const currentVal = teamSel.value;
+    const teams = [...new Set(
+      PLAYERS
+        .filter(p => currentLeague === "ALL" || p.league === currentLeague)
+        .map(p => p.team)
+    )].sort();
+
+    teamSel.innerHTML = `<option value="ALL">${t("allTeams")}</option>`;
+    teams.forEach(team => {
+      const opt = document.createElement("option");
+      opt.value = team;
+      opt.textContent = team;
+      teamSel.appendChild(opt);
+    });
+    if (teams.includes(currentVal)) teamSel.value = currentVal;
+  }
+
+  document.getElementById("leagueTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    document.querySelectorAll("#leagueTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentLeague = btn.dataset.league;
+    populateTeamFilter();
+    renderPlayers();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderPlayers);
+  document.getElementById("roleFilter").addEventListener("change", renderPlayers);
+  document.getElementById("teamFilter").addEventListener("change", renderPlayers);
+
+  function renderPlayers() {
+    const grid = document.getElementById("playersGrid");
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const role = document.getElementById("roleFilter").value;
+    const team = document.getElementById("teamFilter").value;
+
+    const filtered = PLAYERS.filter(p => {
+      if (currentLeague !== "ALL" && p.league !== currentLeague) return false;
+      if (role !== "ALL" && p.role !== role) return false;
+      if (team !== "ALL" && p.team !== team) return false;
+      if (q && !(
+        p.name.toLowerCase().includes(q) ||
+        p.team.toLowerCase().includes(q) ||
+        p.role.toLowerCase().includes(q) ||
+        p.league.toLowerCase().includes(q)
+      )) return false;
+      return true;
+    });
+
+    grid.innerHTML = "";
+    filtered.forEach(player => {
+      const st = ensurePlayerStats(player);
+      const key = playerKey(player);
+      const owned = (portfolioShares[key] && portfolioShares[key].qty) || 0;
+      const isUp = st.trendPct >= 0;
+
+      const card = document.createElement("div");
+      card.className = "player-card";
+      card.innerHTML = `
+        <div>
+          <div class="player-header">
+            <div class="avatar-box" style="background:${player.bg || "#1e3a8a"};">
+              ${player.face}
+              <span class="avatar-sub">${player.badge}</span>
+            </div>
+            <div class="player-info">
+              <h3>${player.name}</h3>
+              <div class="player-meta">${player.team} • ${player.league} • <strong>${player.role}</strong></div>
+            </div>
+          </div>
+
+          <div class="badge-row">
+            <span class="badge badge-share">🪙 ${st.sharePrice} BG <span class="${isUp ? "badge-up" : "badge-down"}">(${st.trendPct >= 0 ? "+" : ""}${st.trendPct}%)</span></span>
+            <span class="badge badge-comp">${st.lastComp}</span>
+            ${st.injured ? `<span class="badge badge-inj">🚑 ${t("injured")}</span>` : st.formBoost > 1.05 ? `<span class="badge badge-hot">🔥 ${t("hot")}</span>` : `<span class="badge">${t("normal")}</span>`}
+            ${owned > 0 ? `<span class="badge badge-hot">📦 ${owned}/10 BG</span>` : ""}
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="font-size:0.76rem; color:var(--muted);">
+            ⚽ ${st.goals} • 🎯 ${st.assists} • 🛡️ ${st.cleanSheets}
+          </div>
+          <div class="sparkline-box">${buildChartSVG(st.history, isUp, true)}</div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn-blue open-player-btn">${t("openModal")}</button>
+          <button type="button" class="btn-gold quick-buy-btn" ${owned >= 10 || bitgoals < st.sharePrice ? "disabled" : ""}>${t("buyShare")} (${st.sharePrice})</button>
+        </div>
+      `;
+
+      card.querySelector(".open-player-btn").addEventListener("click", () => openPlayerModal(player));
+      card.querySelector(".quick-buy-btn").addEventListener("click", () => buyShare(player));
+      grid.appendChild(card);
+    });
+  }
+
+  function renderMyInvestedPlayers() {
+    const grid = document.getElementById("myPlayersGrid");
+    const investedKeys = new Set(Object.keys(portfolioShares));
+    activeBets.forEach(b => {
+      const p = PLAYERS.find(x => x.name === b.playerName && x.team === b.team);
+      if (p) investedKeys.add(playerKey(p));
+    });
+
+    const list = [...investedKeys].map(k => getPlayerByKey(k));
+    document.getElementById("myPlayersCount").textContent = list.length;
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div style="font-size:0.83rem; color:var(--muted);">${t("noMyPlayers")}</div>`;
+      return;
+    }
+
+    grid.innerHTML = "";
+    list.forEach(p => {
+      const st = ensurePlayerStats(p);
+      const pos = portfolioShares[playerKey(p)];
+      const isUp = st.trendPct >= 0;
+
+      const card = document.createElement("div");
+      card.className = "invested-card";
+      card.innerHTML = `
+        <div class="invested-top">
+          <div>
+            <strong>${p.face} ${p.name}</strong>
+            <div style="font-size:0.76rem; color:var(--muted);">${p.team} • ${p.league}</div>
+          </div>
+          <div class="sparkline-box">${buildChartSVG(st.history, isUp, true)}</div>
+        </div>
+        <div class="invested-metrics">
+          <span class="badge badge-share">🪙 ${st.sharePrice} BG (${st.trendPct >= 0 ? "+" : ""}${st.trendPct}%)</span>
+          ${pos ? `<span class="badge badge-hot">📦 ${pos.qty} BitGoal (media ${pos.avgPrice} BG)</span>` : ""}
+        </div>
+        <button type="button" class="btn-blue" style="padding:6px 10px; font-size:0.8rem;">${t("manageBtn")}</button>
+      `;
+      card.querySelector("button").addEventListener("click", () => openPlayerModal(p));
+      grid.appendChild(card);
+    });
+  }
+
+  function renderShares() {
+    const box = document.getElementById("sharesHistory");
+    const entries = Object.entries(portfolioShares);
+    const totalQty = entries.reduce((acc, [, pos]) => acc + pos.qty, 0);
+    document.getElementById("sharesCount").textContent = totalQty;
+
+    if (entries.length === 0) {
+      box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">${t("noShares")}</div>`;
+      return;
+    }
+
+    box.innerHTML = "";
+    entries.forEach(([key, pos]) => {
+      const p = getPlayerByKey(key);
+      const st = ensurePlayerStats(p);
+      const val = Math.round(pos.qty * st.sharePrice * 10) / 10;
+      const row = document.createElement("div");
+      row.className = "bet-row";
+      row.innerHTML = `
+        <div>
+          <strong>${pos.face || "⚽"} ${pos.playerName}</strong> (${pos.team}) — <strong>${pos.qty} BitGoal</strong>
+          <div style="font-size:0.76rem; color:var(--muted);">Prezzo medio: ${pos.avgPrice} BG • Attuale: ${st.sharePrice} BG • Valore: <strong>${val} BG</strong></div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-blue" style="padding:5px 9px; font-size:0.76rem;">Gestisci</button>
+          <button type="button" class="btn-danger" style="padding:5px 9px; font-size:0.76rem;">Vendi 1</button>
+        </div>
+      `;
+      row.querySelector(".btn-blue").addEventListener("click", () => openPlayerModal(p));
+      row.querySelector(".btn-danger").addEventListener("click", () => sellShare(p));
+      box.appendChild(row);
+    });
+  }
+
+  function renderBets() {
+    const box = document.getElementById("betsHistory");
+    document.getElementById("betsCount").textContent = activeBets.length;
+
+    if (activeBets.length === 0) {
+      box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">${t("noBets")}</div>`;
+      return;
+    }
+
+    box.innerHTML = activeBets.map(b => `
+      <div class="bet-row">
+        <div>
+          <strong>${b.playerName}</strong> (${b.team}) — ${b.targetTitle}
+          <div style="font-size:0.76rem; color:var(--muted);">Puntata: ${b.stake} Crediti • Quota: ${b.mult}x • Vincita potenziale: <strong>${b.potentialWin} Crediti</strong></div>
+        </div>
+        <span class="badge badge-hot">${b.status}</span>
+      </div>
+    `).join("");
+  }
+
+  // Avvio iniziale
+  PLAYERS.forEach(ensurePlayerStats);
+  saveState();
+</script>
+</body>
+</html>
